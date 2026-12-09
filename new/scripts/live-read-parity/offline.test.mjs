@@ -59,7 +59,13 @@ test("all six real transports: loopback TLS, routes/auth, no redirects, bounded 
     if (mode === "oversize") { response.end("x".repeat(CAP + 1)); return; }
     if (mode === "invalid-json") { response.end("private-invalid"); return; }
     const root = request.url.startsWith("/wapi/v2.14/?");
-    const scalar = new URL(request.url, "https://fixture.invalid").searchParams.get("_return_fields") === "name,is_default";
+    const params = new URL(request.url, "https://fixture.invalid").searchParams;
+    if ((mode === "http-anchor" && !params.has("is_default"))
+      || (mode === "http-true" && params.get("is_default") === "true")
+      || (mode === "http-false" && params.get("is_default") === "false")) {
+      response.writeHead(400); response.end("private-error"); return;
+    }
+    const scalar = params.get("_return_fields") === "name,is_default";
     const item = { name: mode === "view" ? "wrong" : env.WAPI_LAB_VIEW, _ref: "private-ref" };
     if (scalar && mode !== "missing-flag") item.is_default = mode === "false" ? false
       : mode === "mistyped-flag" ? "true" : true;
@@ -67,7 +73,8 @@ test("all six real transports: loopback TLS, routes/auth, no redirects, bounded 
     if (mode === "private-key") item.privateKey = "private-value";
     response.setHeader("Content-Type", "application/json");
     response.end(JSON.stringify(root ? { requested_version: mode === "version" ? "2.13" : "2.14", supported_objects: ["grid"] }
-      : [item]));
+      : params.has("is_default") && (mode === "empty-filter"
+        || (mode !== "ignored-filter" && params.get("is_default") !== String(item.is_default))) ? [] : [item]));
   });
   await new Promise(r => server.listen(0, "127.0.0.1", r));
   const target = `127.0.0.1:${server.address().port}`;
@@ -151,8 +158,35 @@ test("all six real transports: loopback TLS, routes/auth, no redirects, bounded 
         for (const secret of [env.WAPI_USERNAME, env.WAPI_PASSWORD, env.WAPI_LAB_VIEW, "private-ref"]) {
           assert.ok(!JSON.stringify(scalar).includes(secret));
         }
+        seen.length = 0;
+        const search = await runLanguage(language, env, loopbackRun, "view-boolean-search");
+        assert.equal(search.outcome, "passed", `${language}: Boolean search ${scalarMode}`);
+        assert.equal(seen.length, 3);
+        assert.deepEqual(search.requests.map(x => x.count), scalarMode === "false" ? [1, 0, 1] : [1, 1, 0]);
+        for (let i = 0; i < 3; i++) {
+          const url = new URL(seen[i].url, "https://fixture.invalid");
+          assert.equal(url.pathname, "/wapi/v2.14/view");
+          assert.deepEqual(Object.fromEntries(url.searchParams), {
+            name: env.WAPI_LAB_VIEW, ...(i ? { is_default: String(i === 1) } : {}),
+            _max_results: "2", _return_fields: "name,is_default",
+          });
+          assert.equal(seen[i].method, "GET");
+          assert.equal(seen[i].auth, `Basic ${Buffer.from(`${env.WAPI_USERNAME}:${env.WAPI_PASSWORD}`).toString("base64")}`);
+        }
+        for (const secret of [env.WAPI_USERNAME, env.WAPI_PASSWORD, env.WAPI_LAB_VIEW, "private-ref"]) {
+          assert.ok(!JSON.stringify(search).includes(secret));
+        }
       }
       seen.length = 0; mode = "ok";
+      for (const [failure, count] of [["http-anchor", 1], ["http-true", 2], ["http-false", 3],
+        ["empty-filter", 2], ["ignored-filter", 3]]) {
+        mode = failure; seen.length = 0;
+        const failed = await runLanguage(language, env, loopbackRun, "view-boolean-search");
+        assert.equal(failed.outcome, "failed", `${language}: Boolean search ${failure}`);
+        assert.equal(seen.length, count, `${language}: stop without fallback/retry`);
+        assert.ok(!JSON.stringify(failed).includes("private-error"));
+      }
+      mode = "ok"; seen.length = 0;
       assert.equal((await runLanguage(language, { ...env, WAPI_ALLOW_INSECURE_TLS: "0" }, loopbackRun, "view-scalar")).outcome, "failed");
       assert.equal(seen.length, 0);
       for (const failure of ["redirect", "oversize", "invalid-json", "view", "hang", "missing-flag", "mistyped-flag", "extra", "private-key"]) {
@@ -191,13 +225,20 @@ test("all six real transports: loopback TLS, routes/auth, no redirects, bounded 
       ["array-item", "[[]]", false],
     ];
     for (const language of ["python", "go", "powershell", "rust"]) {
-      for (const [label, body, accepted] of cases) {
+      for (const index of [2, 3, 4]) {
+      const filteredCases = index === 2 ? cases : [
+        ["zero-items", "[]", true],
+        ["matching", JSON.stringify([{ ...item, is_default: index === 3 }]), true],
+        ["mismatching", JSON.stringify([{ ...item, is_default: index !== 3 }]), false],
+        ...cases.filter(([label]) => !["true", "false", "zero-items"].includes(label)).map(([label, body]) => [label, body, false]),
+      ];
+      for (const [label, body, accepted] of filteredCases) {
         nativeBody = body;
         seen.length = 0;
-        const spec = invocation(language, env, 2);
-        const local = loopbackSpec(spec.command, spec.args, { env: safeEnv(env, 2) });
+        const spec = invocation(language, env, index);
+        const local = loopbackSpec(spec.command, spec.args, { env: safeEnv(env, index) });
         const observed = await observeChild(local.command, local.args, local.options);
-        const context = `${language}: native scalar ${label}`;
+        const context = `${language}: native index ${index} ${label}`;
         assert.equal(observed.failure, undefined, `${context}: bounded observer`);
         assert.equal(observed.signal, null, `${context}: normal exit`);
         assert.ok(Number.isInteger(observed.code), `${context}: actual exit code`);
@@ -213,8 +254,10 @@ test("all six real transports: loopback TLS, routes/auth, no redirects, bounded 
         const url = new URL(seen[0].url, "https://fixture.invalid");
         assert.equal(url.pathname, "/wapi/v2.14/view", `${context}: scalar route`);
         assert.deepEqual(Object.fromEntries(url.searchParams), {
-          name: env.WAPI_LAB_VIEW, _max_results: "2", _return_fields: "name,is_default",
+          name: env.WAPI_LAB_VIEW, ...(index >= 3 ? { is_default: String(index === 3) } : {}),
+          _max_results: "2", _return_fields: "name,is_default",
         }, `${context}: scalar query`);
+      }
       }
     }
   } finally {

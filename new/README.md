@@ -886,6 +886,14 @@ with registry lock entries unchanged. A PowerShell truncated-JSON gap was
 caught and repaired before live reads; initial failure evidence remains.
 No general parser/duplicate-key-policy, SDK, DNS or broad field-parity claim.
 
+The opt-in `--case view-boolean-search` plan adds no writes: anchor, then
+true/false equality filters, three GETs per language. All 18 live GET200s agreed
+on counts `[1,1,0]`. Lowercase Boolean URI literals were accepted for this
+lab query; local docs establish equality/AND, not literal spellings.
+Empty results expose no invented view/Boolean; errors or contradictions stop
+without retry/fallback. Pair consistency is shared harness logic, not four
+independent native sequence validators. Existing baseline/scalar cases remain.
+
 The separate [notification/endpoint schema batch](../ENDPOINT_SCHEMA_LAB_REVIEW.md)
 returned five HTTP200 responses and 89 top-level field names. Its three
 endpoint log-level declarations contain ERROR/WARNING/INFO/DEBUG, without

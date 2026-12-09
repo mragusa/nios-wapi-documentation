@@ -192,6 +192,62 @@ Public parser references checked before implementation:
 - [JsonDocument data access](https://github.com/dotnet/docs/blob/main/docs/standard/serialization/system-text-json/snippets/how-to/csharp/JsonDocumentDataAccess.cs)
 - [Exact serde_json 1.0.154](https://github.com/serde-rs/json/blob/v1.0.154/README.md)
 
+## Boolean equality search: matching and empty results
+
+The separate opt-in `view-boolean-search` case performs three serial GETs per
+language: exact configured-view scalar anchor, that name AND `is_default=true`,
+then that name AND `is_default=false`. All request name/is_default, capped at
+two results. The anchor establishes the value; the harness requires one row
+for the matching filter and zero for its complement.
+
+The authorized live batch completed **18 GET200s** with identical normalized
+sequences across all six paths: counts **[1,1,0]**, anchor `isDefault:true`.
+The empty result reports `empty-array`, `exactViewMatched:false` and no
+invented Boolean. No mutation, fixture, new dependency or refreshed cleanup
+audit was involved.
+
+Local `view.html:796–809` establishes Bool/equality search; `index.html:813–828`
+establishes exact matching and AND semantics. The docs inspected do **not**
+specify Boolean URI literal spellings. Lowercase `true`/`false` were explicit
+candidate probes, now observed accepted for this query on this appliance.
+Alternate spellings, an actual false-anchor view, other fields/operators and
+general search behavior were not live-tested.
+
+Raw WAPI index source SHA-256:
+`5887a3ac0b2528bca839fee5ec1b6ae82d1dec23c2d6d9853c8e69af91a009c0`.
+The view source hash remains the one recorded above.
+
+From `new/`, the zero-appliance-call plan is:
+
+```bash
+node scripts/live-read-parity/harness.mjs --case view-boolean-search
+```
+
+Actual execution additionally requires `--run` and the existing secure
+configuration/authorization. The fifteen-second language deadline and body/
+transport controls are unchanged. An HTTP error or contradictory sequence
+stops without retry, alternate spelling or fallback. A contradiction does not
+establish its cause; reads are not a transactional snapshot.
+
+Native guards accept zero/one rows only for filtered indices3/4. Any returned
+row must match the configured name and queried Boolean; scalar index2 still
+requires exactly one. Four native per-response guards and the shared Node
+validator remain distinct from **shared harness** anchor/complement checking.
+Bash/cURL remain shared-validator paths.
+
+Full tests/validation/provenance and whitespace/protected-path checks passed.
+Loopback tests exercise true and false anchors across all six transports,
+exact decoded queries/auth/redaction, HTTP stops at requests1/2/3, ignored/
+empty contradictory filters and direct-child filtered rejection before stdout.
+The real false-anchor behavior remains loopback evidence only.
+
+Additional ignored evidence:
+
+- `cp-view-boolean-search-source-context.nuon`
+- `cp-view-boolean-search-reconciled-checks.nuon`
+- `cp-view-boolean-search-invocation.nuon`
+- `cp-view-boolean-search-independent-proof.nuon`
+
 ## Public API verification
 
 Parent Context7 queries checked the Python, .NET, Go, cURL and reqwest API

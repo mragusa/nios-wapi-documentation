@@ -49,6 +49,7 @@ not exhaustive API or operational verification.
 | CP-28-SDK-LIVE-01 | Verified | One real SDK method/builder/decode exact-view GET200 with custom bounded HTTP; stock requestor/adoption/old failure cause unproven |
 | CP-28-SCALAR-01 | Verified | Six exact-view scalar GET200s agree through shared Boolean validator; no independent native decoder/SDK/write/DNS parity claim |
 | CP-28-NATIVE-JSON-01 | Verified | Four native index2 guards reject independently before stdout; six live summaries match. General parser/SDK/write/DNS parity remains open |
+| CP-28-BOOL-SEARCH-01 | Verified | Six paths/18GET200s agree on exact-view Boolean filters including empty complement; alternate syntax/general search/snapshot behavior remains open |
 | CP-08 | Committed | Exact approval received; two preview item-enum relocations applied; five remaining diagnostics, 58 unchanged shapes, 345 contexts preserved; identify commit by CP-08 in Git history |
 | CP-10-ACTIVE-01 | In Progress | Endpoint log-level9 exact proposal verified/pending approval; current contract unchanged. Residual159 / 85 source fields / 70 keys; live-testing permission is not schema approval |
 

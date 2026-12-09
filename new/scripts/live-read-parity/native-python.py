@@ -27,13 +27,15 @@ def request_spec(env):
     if len(view) > 256 or any(ord(c) < 32 or ord(c) == 127 for c in view):
         raise ValueError()
     index = env["WAPI_READ_INDEX"]
-    if index not in ("0", "1", "2") or env.get("WAPI_ALLOW_INSECURE_TLS", "0") not in ("", "0", "1"):
+    if index not in ("0", "1", "2", "3", "4") or env.get("WAPI_ALLOW_INSECURE_TLS", "0") not in ("", "0", "1"):
         raise ValueError()
     route = "/wapi/v2.14/?_schema=1&_schema_version=2" if index == "0" else (
         "/wapi/v2.14/view?name=" + urllib.parse.quote(view, safe="")
         + "&_max_results=2&_return_fields=name")
-    if index == "2":
+    if index in ("2", "3", "4"):
         route += ",is_default"
+    if index in ("3", "4"):
+        route += "&is_default=" + ("true" if index == "3" else "false")
     authorization = "Basic " + base64.b64encode((user + ":" + password).encode()).decode("ascii")
     return urllib.request.Request("https://" + HOST + route, headers={"Authorization": authorization}, method="GET")
 
@@ -57,14 +59,18 @@ def fetch(env, opener=None):
         body = response.read(CAP + 1)
         if len(body) > CAP:
             raise ValueError()
-        if env["WAPI_READ_INDEX"] == "2":
+        index = env["WAPI_READ_INDEX"]
+        if index in ("2", "3", "4"):
             value = json.loads(body.decode("utf-8", errors="strict"))
-            if (type(value) is not list or len(value) != 1
-                    or type(value[0]) is not dict
-                    or set(value[0]) - {"name", "is_default", "_ref"}
-                    or value[0].get("name") != (env.get("WAPI_LAB_VIEW") or "default")
-                    or type(value[0].get("is_default")) is not bool):
+            if type(value) is not list or len(value) > 1 or (index == "2" and len(value) != 1):
                 raise ValueError()
+            for row in value:
+                if (type(row) is not dict
+                        or set(row) - {"name", "is_default", "_ref"}
+                        or row.get("name") != (env.get("WAPI_LAB_VIEW") or "default")
+                        or type(row.get("is_default")) is not bool
+                        or (index in ("3", "4") and row["is_default"] != (index == "3"))):
+                    raise ValueError()
         return body + b"\n200"
 
 

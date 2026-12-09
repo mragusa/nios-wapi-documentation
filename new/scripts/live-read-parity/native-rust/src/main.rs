@@ -29,6 +29,9 @@ fn perform() -> Result<(), ()> {
             .query(&[("name", view.as_str()), ("_max_results", "2"), ("_return_fields", "name")]),
         "2" => client.get("https://10.113.21.86/wapi/v2.14/view")
             .query(&[("name", view.as_str()), ("_max_results", "2"), ("_return_fields", "name,is_default")]),
+        "3" | "4" => client.get("https://10.113.21.86/wapi/v2.14/view")
+            .query(&[("name", view.as_str()), ("_max_results", "2"), ("_return_fields", "name,is_default"),
+                ("is_default", if get("WAPI_READ_INDEX") == "3" { "true" } else { "false" })]),
         _ => return Err(()),
     };
     let response = request.basic_auth(user, Some(password)).send().map_err(|_| ())?;
@@ -37,15 +40,19 @@ fn perform() -> Result<(), ()> {
     if status == 200 {
         response.take(CAP + 1).read_to_end(&mut bytes).map_err(|_| ())?;
         if bytes.len() as u64 > CAP { return Err(()); }
-        if get("WAPI_READ_INDEX") == "2" {
+        let index = get("WAPI_READ_INDEX");
+        if matches!(index.as_str(), "2" | "3" | "4") {
             let value = serde_json::from_slice::<serde_json::Value>(&bytes).map_err(|_| ())?;
             let items = value.as_array().ok_or(())?;
-            if items.len() != 1 { return Err(()); }
-            let item = items[0].as_object().ok_or(())?;
-            if item.get("name").and_then(|value| value.as_str()) != Some(view.as_str())
-                || item.get("is_default").and_then(|value| value.as_bool()).is_none()
-                || item.keys().any(|key| !matches!(key.as_str(), "name" | "is_default" | "_ref"))
-            { return Err(()); }
+            if items.len() > 1 || (index == "2" && items.len() != 1) { return Err(()); }
+            for row in items {
+                let item = row.as_object().ok_or(())?;
+                if item.get("name").and_then(|value| value.as_str()) != Some(view.as_str())
+                    || item.get("is_default").and_then(|value| value.as_bool()).is_none()
+                    || (index != "2" && item.get("is_default").and_then(|value| value.as_bool()) != Some(index == "3"))
+                    || item.keys().any(|key| !matches!(key.as_str(), "name" | "is_default" | "_ref"))
+                { return Err(()); }
+            }
         }
     }
     let mut output = std::io::stdout().lock();

@@ -42,7 +42,7 @@ of server support.
 | Canary prerequisites | Four required schema fields each on zone_auth and record:a; unique configured view | Metadata, not exhaustive field-value acceptance |
 | Canary | Owned A updates, AAAA/CNAME/MX CRUD and [TXT literal readback](OWNED_TXT_CANARY.md); earlier proofs retained | Other values/fields, encoding boundaries, connectivity, DNS/mail semantics, host/RPZ/copy/delivery remain open |
 | Independent cleanup | Latest ninety exact identities freshly absent across twenty runs | Not whole-appliance or future absence |
-| Languages | [Baseline/scalar reads](LIVE_READ_PARITY.md) agree; four native scalar guards independently exercised, shared outer validation | General parser equivalence, six independent decoders, other routes/writes, SDK/examples and broad parity |
+| Languages | [Scalar and Boolean-filter reads](LIVE_READ_PARITY.md) agree, including empty complement; four native per-response guards and shared sequence validation | General parser/search equivalence, six independent decoders, other routes/writes, SDK/examples and broad parity |
 | SDK method | [One pinned Go SDK exact-view GET200](GO_SDK_GUARDED_READ.md), real builder/method/decoding and bounded custom HTTP | Stock requestor, adoption, old failure cause and generated-model parity |
 
 ## Review buckets

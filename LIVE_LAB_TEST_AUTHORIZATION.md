@@ -325,3 +325,19 @@ The subsequent six GET200s matched normalized summaries, `isDefault:true`.
 No mutation, fixture or cleanup audit was added/refreshed.
 This is four native scalar guards, not six decoders, general parser-policy
 equivalence, SDK/DNS behavior or broader field parity. All blocks remain.
+
+## Read-only Boolean search probes
+
+The next [Boolean-search case](LIVE_READ_PARITY.md) used an exact configured
+view anchor followed by name AND is_defaulttrue/false queries, three GETs per
+language, no fixtures or writes. Local docs establish equality and AND, but
+not URI literal spelling; lowercase strings were explicit acceptance probes.
+Any HTTP error/contradiction stops without retry or alternative syntax.
+
+Full checks passed before execution. All18GETs returned200 and equal normalized
+counts `[1,1,0]`, anchortrue. Empty complement reported no matched view or
+Boolean. This is observed lab behavior, not alternate-spelling/general search
+or snapshot consistency proof. Four native guards check individual responses;
+anchor/complement consistency is shared harness validation.
+No cleanup audit was refreshed; earlier90absent/20runs remains historical.
+All existing TLS, operational and approval boundaries remain.

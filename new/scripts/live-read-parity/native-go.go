@@ -43,8 +43,13 @@ func requestSpec(env func(string) string) (*http.Request, bool, error) {
 	case "0":
 	case "1":
 		route = "/wapi/v2.14/view?name=" + url.QueryEscape(view) + "&_max_results=2&_return_fields=name"
-	case "2":
+	case "2", "3", "4":
 		route = "/wapi/v2.14/view?name=" + url.QueryEscape(view) + "&_max_results=2&_return_fields=name,is_default"
+		if env("WAPI_READ_INDEX") == "3" {
+			route += "&is_default=true"
+		} else if env("WAPI_READ_INDEX") == "4" {
+			route += "&is_default=false"
+		}
 	default:
 		return nil, false, bad
 	}
@@ -90,7 +95,8 @@ func main() {
 	if err != nil {
 		os.Exit(1)
 	}
-	if status == 200 && os.Getenv("WAPI_READ_INDEX") == "2" {
+	index := os.Getenv("WAPI_READ_INDEX")
+	if status == 200 && (index == "2" || index == "3" || index == "4") {
 		view := os.Getenv("WAPI_LAB_VIEW")
 		if view == "" {
 			view = "default"
@@ -100,21 +106,23 @@ func main() {
 			os.Exit(1)
 		}
 		rows, ok := value.([]any)
-		if !ok || len(rows) != 1 {
+		if !ok || len(rows) > 1 || (index == "2" && len(rows) != 1) {
 			os.Exit(1)
 		}
-		row, ok := rows[0].(map[string]any)
-		if !ok {
-			os.Exit(1)
-		}
-		name, nameOK := row["name"].(string)
-		_, boolOK := row["is_default"].(bool)
-		if !nameOK || name != view || !boolOK {
-			os.Exit(1)
-		}
-		for key := range row {
-			if key != "name" && key != "is_default" && key != "_ref" {
+		for _, item := range rows {
+			row, ok := item.(map[string]any)
+			if !ok {
 				os.Exit(1)
+			}
+			name, nameOK := row["name"].(string)
+			flag, boolOK := row["is_default"].(bool)
+			if !nameOK || name != view || !boolOK || (index != "2" && flag != (index == "3")) {
+				os.Exit(1)
+			}
+			for key := range row {
+				if key != "name" && key != "is_default" && key != "_ref" {
+					os.Exit(1)
+				}
 			}
 		}
 	}

@@ -119,7 +119,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-26 | Verify controlled negative searches | P2 | Not started | CP-23/24; actual errors, no assumed HTTP status | M |
 | CP-27 | Verify query encoding/escaping | P1 | In progress | Bounded generated regex URLs first; no client/live claims | L |
 | CP-27-ENCODING-01 | Verify generated regex query semantics offline | P1 | Committed | Preserve source field/pattern/bounds; locate commit by checkpoint ID | M |
-| CP-28 | Verify cross-language request parity | P2 | In progress | Six transport paths, four native scalar guards, one guarded SDK GET; general parser/stock SDK/generated-example/broad parity open | C |
+| CP-28 | Verify cross-language request parity | P2 | In progress | Six paths, native guards, Boolean matching/empty search and one guarded SDK GET; general parser/stock SDK/examples/broad parity open | C |
 | CP-28-REQUEST-01 | Compare one representative six-language read group | P2 | Committed | Source contract only; locate commit by checkpoint ID | M |
 | CP-28-GO-CAPTURE-01 | Establish one pinned SDK-built request capture | P2 | Committed | Direct builder only; locate commit by checkpoint ID | M |
 | CP-28-GO-METHOD-01 | Exercise SDK GetObject with an in-memory requestor | P2 | Committed | Real SDK method, synthetic response; locate commit by checkpoint ID | M |
@@ -3063,6 +3063,56 @@ The 6,151 preview entries and 26 operational targets are not the active
   protected canary/auditor/source/contract/SDK paths unchanged. Evidence:
   `cp-native-scalar-final-doc-checks.nuon`. Reviewed code/tests unchanged
   after corrected integrated checks and subsequent live reads.
+
+## CP-28 — Read-only Boolean equality search
+
+- Continued from `19f3062d`. No canary expansion/mutations/newdependencies.
+  Separate `--case view-boolean-search` plan, explicit --run: indices2/3/4,
+  exactconfiguredname scalaranchor then is_defaulttrue/false AND thatname,
+  projectionname,is_default/maxresults2. Three serialGETs perlanguage18total,
+  unchanged15sbudget/body/transport controls. Baseline/scalar cases retained.
+- Primaryview.html796–809 Bool/search=; index.html813–828 exactmatching/AND.
+  SourceSHAindex
+  `5887a3ac0b2528bca839fee5ec1b6ae82d1dec23c2d6d9853c8e69af91a009c0`;
+  view `b56a47e428ed33cbb6081ec590db3962e4ee2056a59f3e72c086a62fe76816c9`.
+  Localdocs do NOTspecifyBooleanURIspelling. Lowercasetrue/falseexplicit
+  acceptanceprobes, never inferred guaranteed fromJSONpayloadsyntax.
+  OnHTTPerrorstopbatch, noalternate spelling/retry/fallback.
+- Nativefourclient closedguards extendindices3/4, accept0/1rows onlyfiltered;
+  anyrowexactview/actualBooleanmatchingquery/allowedkeys. Scalar2still1row.
+  Pair consistency is SHAREDharnesslogic: anchorbool requires1matchingrow/
+  0complement. Empty emitsfieldshapeempty-array, exactViewMatchedfalse,
+  noBoolean. No inventeddata or independentnativepair-check claim.
+- Disjointnative4file/harness3file lanes; parent reviewedproduceddiffs.
+  Corrected emptyresult metadata duringreview before integratedchecks.
+  Syntax/unitchecks passed; optionalrustfmt component absent, noinstallation.
+  Parent full `npm test`, `npm run validate`, `npm run provenance:generate`,
+  whitespace/protectedpath checks exited0. Cargo manifests/lock unchanged.
+- Real sixtransportloopback covers bothanchorvalues/queryauth/encoding/
+  redaction, positive/emptycomplements, HTTPerrorsatrequests1/2/3 and
+  ignored/contradictoryemptyfilters stopwithoutfollowups. Directnativechild
+  casesfiltered0/1accepted, mismatched/malformedbeforestdout rejection;
+  originalindex2zero/truncation guards retained. Real falseanchor untested.
+- One authorized livebatch exited0:18GET200s, allsix normalizedsequences
+  equalcounts[1,1,0], anchorisDefaulttrue. Parent independently verified
+  exactlanguageorder/requestcounts/queries/complementresults and absence
+  ofBoolean/matchinemptyresult. LowercaseBooleanURIvalues acceptedforTHIS
+  appliance/query; alternate spellings/general searchbehavior notproven.
+- Result: [LIVE_READ_PARITY.md](LIVE_READ_PARITY.md). Ignored evidence:
+  `cp-view-boolean-search-source-context.nuon`,
+  `cp-view-boolean-search-reconciled-checks.nuon`,
+  `cp-view-boolean-search-invocation.nuon`,
+  `cp-view-boolean-search-independent-proof.nuon`.
+- No mutation/newfixture/refreshedcleanupproof. Earlier90absent/20runs remains
+  historicalTXT observation. No transactional snapshot/cause-of-contradiction,
+  generalparser/SDK/write/DNS/broadcoverage claim. Active2.13.7, history,
+  explicitblocks/TLSexception and separate approvals unchanged.
+- Completion lookup:
+  `git log -1 --format='%h %s' --grep='verify bounded Boolean view search'`.
+- Final ten-file Markdown lint, provenance and whitespace checks exited0;
+  protected canary/auditor/source/contract/SDK/dependency paths unchanged.
+  Evidence: `cp-view-boolean-search-final-doc-checks.nuon`. Reviewed code/tests
+  unchanged after passing integrated checks and live probes.
 
 ## Safety and completion controls
 

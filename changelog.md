@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### CP-28 - Read-only Boolean equality search
+
+- Added separate anchor/true/false search case, preserving baseline/scalar behavior and limits; no retries, fallback or mutation.
+- Full checks and loopback true/false-anchor matrices passed. All 18 live GET200s agreed on counts `[1,1,0]`; empty results carry no invented Boolean/match.
+- Lowercase URI literals were observed accepted for this lab query, not established by source docs or generalized to other syntax/search/snapshot semantics. Pair consistency remains shared harness logic.
+
 ### CP-28 - Four native scalar JSON guards
 
 - Added index2-only native JSON/type guards in Python, Go, PowerShell and Rust; Node remains a second validator, Bash/cURL retain shared validation.

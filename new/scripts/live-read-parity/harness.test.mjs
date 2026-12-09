@@ -9,6 +9,66 @@ const env = { PATH: process.env.PATH, WAPI_HOST: HOST, WAPI_USERNAME: "offline-u
 const wire = body => Buffer.from(JSON.stringify(body) + "\n200");
 const schema = { requested_version: "2.14", supported_objects: ["grid", "network"] };
 
+test("Boolean search filtered shapes, redaction and complementary anchor consistency", async () => {
+  for (const index of [3, 4]) {
+    const flag = index === 3;
+    const item = { name: env.WAPI_LAB_VIEW, is_default: flag, _ref: "private-ref" };
+    for (const rows of [[], [item]]) {
+      const result = summarize(wire(rows), index, env.WAPI_LAB_VIEW);
+      assert.equal(result.count, rows.length);
+      assert.equal(result.query.is_default, String(flag));
+      assert.equal(Object.hasOwn(result, "isDefault"), rows.length === 1);
+      assert.equal(result.exactViewMatched, rows.length === 1);
+      assert.equal(result.fieldKeyShape, rows.length ? "name-and-boolean-is_default-with-optional-ref" : "empty-array");
+      for (const secret of [env.WAPI_LAB_VIEW, "private-ref"]) assert.ok(!JSON.stringify(result).includes(secret));
+    }
+    for (const rows of [{}, [null], [[]], [true], [item, item],
+      [{ ...item, name: "foreign" }], [{ ...item, extra: true }],
+      [{ name: item.name }], [{ is_default: flag }],
+      ...[!flag, null, "true", 1, {}, []].map(is_default => [{ ...item, is_default }])]) {
+      assert.throws(() => summarize(wire(rows), index, env.WAPI_LAB_VIEW));
+    }
+    assert.throws(() => summarize(Buffer.from(JSON.stringify([item]).slice(0, -1) + "\n200"), index, env.WAPI_LAB_VIEW));
+  }
+  for (const anchor of [true, false]) {
+    for (const language of ["curl", "bash", "python", "powershell", "go", "rust"]) {
+      const indices = [];
+      let previous = 15000;
+      const result = await runLanguage(language, env, async (_command, _args, options) => {
+        const index = Number(options.env.WAPI_READ_INDEX);
+        indices.push(index);
+        assert.ok(options.timeout <= previous); previous = options.timeout;
+        const rows = index === 2 || anchor === (index === 3)
+          ? [{ name: env.WAPI_LAB_VIEW, is_default: anchor }] : [];
+        return { ok: true, bytes: wire(rows) };
+      }, "view-boolean-search");
+      assert.equal(result.outcome, "passed");
+      assert.deepEqual(indices, [2, 3, 4]);
+    }
+    for (const failAt of [2, 3, 4]) {
+      let calls = 0;
+      const result = await runLanguage("curl", env, async (_command, _args, options) => {
+        calls++;
+        const index = Number(options.env.WAPI_READ_INDEX);
+        if (index === failAt) return { ok: true, bytes: Buffer.from("private\n400") };
+        return { ok: true, bytes: wire(index === 2 || anchor === (index === 3)
+          ? [{ name: env.WAPI_LAB_VIEW, is_default: anchor }] : []) };
+      }, "view-boolean-search");
+      assert.equal(result.outcome, "failed");
+      assert.equal(calls, failAt - 1);
+    }
+    let calls = 0;
+    const contradiction = await runLanguage("curl", env, async (_command, _args, options) => {
+      calls++;
+      const index = Number(options.env.WAPI_READ_INDEX);
+      return { ok: true, bytes: wire(index === 2 ? [{ name: env.WAPI_LAB_VIEW, is_default: anchor }]
+        : anchor ? [] : [{ name: env.WAPI_LAB_VIEW, is_default: true }]) };
+    }, "view-boolean-search");
+    assert.equal(contradiction.error, "view-filter-contradiction");
+    assert.equal(calls, 2);
+  }
+});
+
 test("fixed target/version credentials and closed environment", () => {
   for (const change of [{ WAPI_HOST: "localhost" }, { WAPI_VERSION: "2.13" },
     { WAPI_USERNAME: "u:p" }, { WAPI_PASSWORD: "x\n" }, { WAPI_LAB_VIEW: "x\0" },
@@ -18,7 +78,9 @@ test("fixed target/version credentials and closed environment", () => {
   for (const key of ["HTTPS_PROXY", "NODE_OPTIONS", "BASH_ENV", "SSLKEYLOGFILE", "RUST_LOG"]) assert.equal(safe[key], undefined);
   assert.deepEqual(routes("x&z"), ["/wapi/v2.14/?_schema=1&_schema_version=2",
     "/wapi/v2.14/view?name=x%26z&_max_results=2&_return_fields=name",
-    "/wapi/v2.14/view?name=x%26z&_max_results=2&_return_fields=name,is_default"]);
+    "/wapi/v2.14/view?name=x%26z&_max_results=2&_return_fields=name,is_default",
+    "/wapi/v2.14/view?name=x%26z&is_default=true&_max_results=2&_return_fields=name,is_default",
+    "/wapi/v2.14/view?name=x%26z&is_default=false&_max_results=2&_return_fields=name,is_default"]);
 });
 
 test("scalar case: strict boolean shape, one request per language and closed selectors", async () => {
@@ -37,7 +99,7 @@ test("scalar case: strict boolean shape, one request per language and closed sel
     Array(2).fill({ name: env.WAPI_LAB_VIEW, is_default: true })]) {
     assert.throws(() => summarize(wire(value), 2, env.WAPI_LAB_VIEW));
   }
-  for (const index of [-1, 3, "2", undefined]) {
+  for (const index of [-1, 5, "2", undefined]) {
     assert.throws(() => invocation("curl", env, index));
     assert.throws(() => safeEnv(env, index === undefined ? null : index));
     assert.throws(() => summarize(wire([]), index, env.WAPI_LAB_VIEW));
@@ -60,12 +122,13 @@ test("scalar case: strict boolean shape, one request per language and closed sel
 });
 
 test("CLI dry runs and unknown/duplicate flags never preflight", async () => {
-  for (const args of [[], ["--case", "view-scalar"]]) {
+  for (const args of [[], ["--case", "view-scalar"], ["--case", "view-boolean-search"]]) {
     const result = await boundedProcess(process.execPath, [`${ROOT}/harness.mjs`, ...args], { env: safeEnv(env) });
     assert.equal(result.ok, true);
     const value = JSON.parse(result.bytes);
     assert.equal(value.mode, "dry-run");
-    assert.equal(value.requestsPerLanguage, args.length ? 1 : 2);
+    assert.equal(value.requestsPerLanguage, args[1] === "view-boolean-search" ? 3 : args.length ? 1 : 2);
+    if (args[1] === "view-boolean-search") assert.equal(value.totalRequests, 18);
   }
   for (const args of [["--unknown"], ["--run", "--run"], ["--case", "unknown"],
     ["--case", "view-scalar", "--case", "view-scalar"], ["--case"], ["--run", "--unknown"]]) {

@@ -30,6 +30,8 @@ export function routes(view) {
     "/wapi/v2.14/?_schema=1&_schema_version=2",
     `/wapi/v2.14/view?name=${encodeURIComponent(view)}&_max_results=2&_return_fields=name`,
     `/wapi/v2.14/view?name=${encodeURIComponent(view)}&_max_results=2&_return_fields=name,is_default`,
+    `/wapi/v2.14/view?name=${encodeURIComponent(view)}&is_default=true&_max_results=2&_return_fields=name,is_default`,
+    `/wapi/v2.14/view?name=${encodeURIComponent(view)}&is_default=false&_max_results=2&_return_fields=name,is_default`,
   ];
 }
 
@@ -63,7 +65,8 @@ export function summarize(bytes, index, view) {
   catch { throw Error("json-invalid"); }
   const base = { method: "GET", route: index === 0 ? "/wapi/v2.14/" : "/wapi/v2.14/view",
     query: index === 0 ? { _schema: "1", _schema_version: "2" }
-      : { name: "<configured-view>", _max_results: "2", _return_fields: index === 2 ? "name,is_default" : "name" }, status, version: VERSION };
+      : { name: "<configured-view>", ...(index >= 3 ? { is_default: String(index === 3) } : {}),
+        _max_results: "2", _return_fields: index >= 2 ? "name,is_default" : "name" }, status, version: VERSION };
   if (index === 0) {
     // Root schema object lists/field names are intentionally never returned.
     if (!value || Array.isArray(value) || typeof value !== "object"
@@ -74,12 +77,14 @@ export function summarize(bytes, index, view) {
     return { ...base, jsonKind: "object", schema: "root-v2", fieldKeyShape: "required-schema-keys-present",
       supportedVersionMatched: true, objectCount: value.supported_objects.length };
   }
-  if (index === 2) {
-    if (!Array.isArray(value) || value.length !== 1 || !value.every(x => x && typeof x === "object"
-      && !Array.isArray(x) && x.name === view && typeof x.is_default === "boolean"
-      && Object.keys(x).every(k => ["name", "is_default", "_ref"].includes(k)))) throw Error("view-shape-rejected");
-    return { ...base, jsonKind: "array", count: 1, fieldKeyShape: "name-and-boolean-is_default-with-optional-ref",
-      exactViewMatched: true, isDefault: value[0].is_default };
+  if (index >= 2) {
+    if (!Array.isArray(value) || (index === 2 ? value.length !== 1 : value.length > 1) || !value.every(x => x && typeof x === "object"
+       && !Array.isArray(x) && x.name === view && typeof x.is_default === "boolean"
+       && (index === 2 || x.is_default === (index === 3))
+       && Object.keys(x).every(k => ["name", "is_default", "_ref"].includes(k)))) throw Error("view-shape-rejected");
+    return { ...base, jsonKind: "array", count: value.length,
+      fieldKeyShape: value.length ? "name-and-boolean-is_default-with-optional-ref" : "empty-array",
+      exactViewMatched: value.length > 0, ...(value.length ? { isDefault: value[0].is_default } : {}) };
   }
   if (!Array.isArray(value) || value.length !== 1 || !value.every(x => x && typeof x === "object"
     && !Array.isArray(x) && x.name === view && Object.keys(x).every(k => k === "name" || k === "_ref"))) {
@@ -172,12 +177,13 @@ export async function prepare(env = process.env, run = boundedProcess) {
 }
 
 function checkIndex(index) {
-  if (![0, 1, 2].includes(index)) throw Error("request-index-rejected");
+  if (![0, 1, 2, 3, 4].includes(index)) throw Error("request-index-rejected");
 }
 
 function caseIndices(readCase) {
   if (readCase === "baseline") return [0, 1];
   if (readCase === "view-scalar") return [2];
+  if (readCase === "view-boolean-search") return [2, 3, 4];
   throw Error("case-rejected");
 }
 
@@ -190,7 +196,13 @@ export async function runLanguage(language, env, run = boundedProcess, readCase 
     const spec = invocation(language, env, index);
     const result = await run(spec.command, spec.args, { ...spec, env: safeEnv(env, index), timeout: remaining });
     if (!result.ok) return { language, outcome: "failed", error: result.error, requests };
-    try { requests.push(summarize(result.bytes, index, cfg.view)); }
+    try {
+      const summary = summarize(result.bytes, index, cfg.view);
+      requests.push(summary);
+      // Pair consistency is shared harness logic, not independent native evidence.
+      if (readCase === "view-boolean-search" && index >= 3
+        && summary.count !== Number(requests[0].isDefault === (index === 3))) throw Error("view-filter-contradiction");
+    }
     catch (error) { return { language, outcome: "failed", error: error.message, requests }; }
   }
   return { language, outcome: "passed", requests };
@@ -201,7 +213,7 @@ async function main() {
   let execute = false, readCase = "baseline", caseSeen = false;
   for (let i = 0; i < args.length; i++) {
     if (args[i] === "--run" && !execute) execute = true;
-    else if (args[i] === "--case" && !caseSeen && args[i + 1] === "view-scalar") {
+    else if (args[i] === "--case" && !caseSeen && ["view-scalar", "view-boolean-search"].includes(args[i + 1])) {
       caseSeen = true; readCase = args[++i];
     } else throw Error("arguments-rejected");
   }
@@ -209,6 +221,7 @@ async function main() {
     console.log(JSON.stringify({ mode: "dry-run", languages: LANGUAGES, host: HOST, version: VERSION,
       ...(caseSeen ? { case: readCase } : {}),
       methods: ["GET"], requestsPerLanguage: caseIndices(readCase).length, deadlineMs: DEADLINE, bodyCap: CAP,
+      ...(readCase === "view-boolean-search" ? { totalRequests: 18, candidateProbe: "Boolean URI spellings not specified by local source docs; stop on HTTP error without fallback" } : {}),
       transportNotes: "Bash/cURL share curl; Go/Rust direct transport, not SDK adoption; no live evidence" }));
     return;
   }

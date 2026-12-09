@@ -314,6 +314,12 @@ rejection-before-output. Bash/cURL remain shared-validator paths.
 Neither six independent decoders nor general parser-policy equivalence is
 implied. No fixture, write authority or cap increase accompanies these reads.
 
+Boolean search uses a separate anchor/true/false read sequence. Filtered
+indices3/4 permit empty results without inventing a Boolean or match; any
+returned row must satisfy its query. The shared harness checks complementary
+counts against the anchor and stops on contradictions or HTTP errors.
+This does not provide a transactional snapshot or general search-policy proof.
+
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.
 Recovery is published before result because only the manifest is a resume input.
