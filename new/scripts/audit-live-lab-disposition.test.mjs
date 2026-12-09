@@ -88,3 +88,82 @@ test("held writer lock refuses action without reclaiming", async () => {
   }), { code: "WRITER_LOCK_HELD" });
   assert.equal(actions, 0);
 });
+
+const mxManifest = () => ({ ...manifest(), profile: "canary",
+  entries: [{ type: "record:mx", name: "delta.wapi-qa-abcdefgh.invalid" }] });
+
+test("canary MX exact identity uses GET-only identity projection; absence and presence dispositions", async () => {
+  const m = mxManifest();
+  for (const present of [false, true]) {
+    let calls = 0;
+    const result = await audit({ mode: "run", manifests: [m], transport: async (route, method, data) => {
+      calls++;
+      assert.equal(method, "GET");
+      assert.equal(data, undefined);
+      const url = new URL(route, "https://example.invalid");
+      assert.equal(url.pathname, "/wapi/v2.14/record:mx");
+      assert.deepEqual(Object.fromEntries(url.searchParams), { name: m.entries[0].name,
+        view: m.view, _max_results: "2", _return_fields: "name,view,comment" });
+      return response(present ? [{ name: m.entries[0].name, view: m.view,
+        comment: m.owner, _ref: "record:mx/abc" }] : []);
+    } });
+    assert.equal(calls, 1);
+    assert.equal(result.disposition, present ? "BLOCKED" : "OBSERVED_ABSENT");
+    assert.equal(result.runs[0][present ? "present" : "absent"], 1);
+    assert.equal(result.runs[0].code, present ? "OWNED_PRESENT" : "FRESH_OBSERVATION_ONLY");
+  }
+});
+
+test("canary MX foreign ownership, references and malformed replies fail closed", async () => {
+  const m = mxManifest();
+  const owned = { name: m.entries[0].name, view: m.view, comment: m.owner, _ref: "record:mx/abc" };
+  for (const reply of [
+    response([{ ...owned, comment: "foreign" }]),
+    response([{ ...owned, name: "foreign.invalid" }]),
+    response([{ ...owned, view: "foreign" }]),
+    ...["record:a/abc", "record:mx/../abc", "record:mx/abc%20", undefined].map(_ref => response([{ ...owned, _ref }])),
+    response([owned, owned]), response({ result: [] }), response([null]),
+    { statusCode: 200, body: "[" }, { statusCode: 200, body: null },
+    { statusCode: 204, body: "[]" }, { statusCode: 500, body: "secret" }
+  ]) {
+    let calls = 0;
+    const result = await audit({ mode: "run", manifests: [m], transport: async (_route, method, data) => {
+      calls++;
+      assert.equal(method, "GET");
+      assert.equal(data, undefined);
+      return reply;
+    } });
+    assert.equal(result.disposition, "BLOCKED");
+    assert.equal(calls, 1);
+    assert.equal(result.runs[0].absent, 0);
+    assert.ok(!JSON.stringify(result).includes("secret"));
+  }
+});
+
+test("canary MX unresolved empty response remains blocked", async () => {
+  const m = mxManifest();
+  m.entries[0].unresolved = true;
+  const result = await audit({ mode: "run", manifests: [m], transport: async () => response([]) });
+  assert.equal(result.requests, 1);
+  assert.equal(result.disposition, "BLOCKED");
+  assert.equal(result.runs[0].code, "UNRESOLVED_MANIFEST");
+});
+
+test("invalid MX manifests are rejected before any request, including standard-profile MX", async () => {
+  const valid = mxManifest();
+  const invalid = [
+    { ...valid, owner: "foreign" },
+    { ...valid, profile: "standard" },
+    { ...valid, entries: [{ ...valid.entries[0], name: "delta.foreign.invalid" }] },
+    { ...valid, entries: [{ ...valid.entries[0], name: "alpha.wapi-qa-abcdefgh.invalid" }] },
+    { ...valid, entries: [valid.entries[0], { ...valid.entries[0] }] },
+    { ...valid, entries: [{ ...valid.entries[0], ref: "record:a/abc" }] },
+    { ...valid, entries: [{ ...valid.entries[0], unresolved: false }] }
+  ];
+  for (const m of invalid) {
+    let calls = 0;
+    await assert.rejects(audit({ mode: "run", manifests: [m],
+      transport: async () => { calls++; return response([]); } }));
+    assert.equal(calls, 0);
+  }
+});

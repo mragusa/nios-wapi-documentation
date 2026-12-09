@@ -132,7 +132,7 @@ export function validateManifest(m) {
   const rpIdentities = [`zone_rp|${rpSrc}`, `zone_rp|${rpDst}`,
     `record:rpz:cname|alpha.${rpSrc}`, `record:rpz:a|beta.${rpSrc}`,
     `record:rpz:cname|keep.${rpDst}`, `record:rpz:cname|alpha.${rpDst}`, `record:rpz:a|beta.${rpDst}`];
-  const identities = new Set(profile === "canary" ? [`zone_auth|${auth}`, `record:a|alpha.${auth}`, `record:aaaa|beta.${auth}`, `record:cname|gamma.${auth}`] : scenario === "rpz-copy" ? rpIdentities : scenario === "authoritative-copy" ? [
+  const identities = new Set(profile === "canary" ? [`zone_auth|${auth}`, `record:a|alpha.${auth}`, `record:aaaa|beta.${auth}`, `record:cname|gamma.${auth}`, `record:mx|delta.${auth}`] : scenario === "rpz-copy" ? rpIdentities : scenario === "authoritative-copy" ? [
     `zone_auth|${src}`, `zone_auth|${dst}`, `record:a|alpha.${src}`,
     `record:aaaa|beta.${src}`, `record:cname|keep.${dst}`,
     `record:a|alpha.${dst}`, `record:aaaa|beta.${dst}`
@@ -200,12 +200,13 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
   }
   result.profile = profile;
   if (profile === "canary") {
-    result.scope = "one disabled owned .invalid authoritative zone, one A, one AAAA and one CNAME record only";
+    result.scope = "one disabled owned .invalid authoritative zone, one A, one AAAA, one CNAME and one MX record only";
     result.plan = [
       { object: "zone_auth", methods: ["POST", "GET", "DELETE"], count: 1 },
       { object: "record:a", methods: ["POST", "GET", "PUT", "DELETE"], count: 1 },
       { object: "record:aaaa", methods: ["POST", "GET", "PUT", "DELETE"], count: 1 },
-      { object: "record:cname", methods: ["POST", "GET", "PUT", "DELETE"], count: 1 }
+      { object: "record:cname", methods: ["POST", "GET", "PUT", "DELETE"], count: 1 },
+      { object: "record:mx", methods: ["POST", "GET", "PUT", "DELETE"], count: 1 }
     ];
   }
   preflightLab(env, mode, transport);
@@ -234,8 +235,11 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
       return r;
     } catch (error) { audit.error = safe(error); throw error; }
   }
+  const projection = type => profile === "canary" && type === "record:mx" ?
+    "name,view,comment,mail_exchanger,preference" : fields(type);
   async function call(type, method = "GET", params = {}, data, ref) {
-    if (![...TYPES, ...COPY_TYPES, ...RPZ_COPY_TYPES].includes(type) || !["GET", "POST", "PUT", "DELETE"].includes(method) ||
+    if ((![...TYPES, ...COPY_TYPES, ...RPZ_COPY_TYPES].includes(type) &&
+        !(profile === "canary" && type === "record:mx")) || !["GET", "POST", "PUT", "DELETE"].includes(method) ||
         (["view", "allrpzrecords"].includes(type) && (method !== "GET" || ref)) ||
         (ref && !validRef(type, ref))) fail("ROUTE_NOT_ALLOWED");
     const route = `/wapi/${VERSION}/${ref || type}?${query(params)}`;
@@ -258,7 +262,7 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
   }
   async function list(type, params) {
     const value = decode(await call(type, "GET", { ...params, _max_results: MAX,
-      _return_fields: type === "allrpzrecords" ? "name,view,zone,comment,type,record" : fields(type) }));
+      _return_fields: type === "allrpzrecords" ? "name,view,zone,comment,type,record" : projection(type) }));
     if (!Array.isArray(value) || value.length >= MAX) fail("INVALID_OR_TRUNCATED_COLLECTION");
     return value;
   }
@@ -273,7 +277,7 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
   }
   async function readOwned(e) {
     return checkOwned(e, decode(await call(e.type, "GET",
-      { _return_fields: fields(e.type) + (profile === "canary" && e.type === "record:a" ? ",ttl,use_ttl" : "") }, undefined, e.ref)));
+      { _return_fields: projection(e.type) + (profile === "canary" && e.type === "record:a" ? ",ttl,use_ttl" : "") }, undefined, e.ref)));
   }
   async function save() { await persist(m, result); }
   // Persist uncertainty before dispatch; absence alone cannot reconcile a lost response.
@@ -339,7 +343,7 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
         let value;
         try {
           value = decode(await call(e.type, "GET",
-            { _return_fields: fields(e.type) }, undefined, ref));
+            { _return_fields: projection(e.type) }, undefined, ref));
         } catch { fail("AMBIGUOUS_UPDATE"); }
         checkOwned(e, value, false);
       }
@@ -402,7 +406,7 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
         if (e.type.startsWith("zone_") && blockedZones.has(e.name))
           fail(unresolvedZones.has(e.name) ? "CHILD_MUTATION_UNRESOLVED" : "CHILD_CLEANUP_FAILED");
         let response = e.ref ? await call(e.type, "GET",
-          { _return_fields: fields(e.type) }, undefined, e.ref) : undefined;
+          { _return_fields: projection(e.type) }, undefined, e.ref) : undefined;
         // Only a missing reference or explicit 404 permits identity reconciliation.
         if (!e.ref || response.statusCode === 404) {
           const found = await list(e.type, ownedSearch(e));
@@ -418,7 +422,7 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
               result.disposition = "human-reconciliation-required";
             }
             response = await call(e.type, "GET",
-              { _return_fields: fields(e.type) }, undefined, e.ref);
+              { _return_fields: projection(e.type) }, undefined, e.ref);
           }
         }
         if (response) {
@@ -554,7 +558,7 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
     if (String(schema.requested_version).replace(/^v/, "") !== "2.14") fail("VERSION_MISMATCH");
     const supported = new Set((schema.supported_objects || []).map(x =>
       typeof x === "string" ? x : x.name || x.object || x.type));
-    if ((profile === "canary" ? ["view", "zone_auth", "record:a", "record:aaaa", "record:cname"] : scenario === "standard" ? TYPES : scenario === "rpz-copy" ? RPZ_COPY_TYPES : COPY_TYPES).some(t => !supported.has(t))) fail("UNSUPPORTED_PREREQUISITE");
+    if ((profile === "canary" ? ["view", "zone_auth", "record:a", "record:aaaa", "record:cname", "record:mx"] : scenario === "standard" ? TYPES : scenario === "rpz-copy" ? RPZ_COPY_TYPES : COPY_TYPES).some(t => !supported.has(t))) fail("UNSUPPORTED_PREREQUISITE");
     if (mode === "recover") { result.status = "passed"; }
     else {
       const views = decode(await call("view", "GET", { _max_results: MAX, _return_fields: "name" }));
@@ -574,6 +578,8 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
         await update(beta, { ipv6addr: "2001:db8::11" });
         const gamma = await create("record:cname", `gamma.${auth}`, { canonical: `alpha.${auth}` });
         await update(gamma, { canonical: `beta.${auth}` });
+        const delta = await create("record:mx", `delta.${auth}`, { mail_exchanger: `alpha.${auth}`, preference: 10 });
+        await update(delta, { preference: 20 });
         if ((await readOwned(zone)).disable !== true) fail("ZONE_NOT_DISABLED");
         result.status = "passed";
       } else if (scenario !== "standard") {

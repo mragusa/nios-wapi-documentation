@@ -92,7 +92,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-06-ATOMIC-01 | Avoid interrupted in-place JSON replacement | P1 | Committed | Per-file only; locate commit by checkpoint ID | M |
 | CP-06-LOCK-01 | Reject overlapping cooperating CLI batches | P1 | Committed | Global local-output lock; locate commit by checkpoint ID | M |
 | CP-06-POLICY-01 | Establish manifest authority and snapshot limits | P1 | Committed | Documentation and synthetic tests only; locate commit by checkpoint ID | M |
-| CP-07 | Validate missing representative CRUD | P1 | In progress | Owned A updates, AAAA and CNAME CRUD/readback verified; other fields/values/families and multilingual writes open | L |
+| CP-07 | Validate missing representative CRUD | P1 | In progress | Owned A updates and AAAA/CNAME/MX CRUD/readback verified; other fields/values/families and multilingual writes open | L |
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
 | CP-10 | Disposition three remaining 2.14 enum nodes | P1 | In progress | Copy evidence available; restart remains non-executing | M |
@@ -2772,6 +2772,72 @@ The 6,151 preview entries and 26 operational targets are not the active
   protected source/contract/SDK/auditor paths unchanged. Evidence:
   `cp-live214-cname-canary-final-doc-checks.nuon`. No production/test edit
   followed the passing checks and pre-live review.
+
+## CP-07 — Owned MX CRUD and preference update
+
+- Continued from `41d416f8`. Added exactfifthidentity
+  `record:mx|delta.<owned-zone>`, mail_exchanger ownedalpha/preference10 create,
+  preference-only20 PUT/readback after CNAME before final disabled-parent check.
+  Canary plan/root prerequisites/identity extended; no newprofile/framework.
+- Unlike prior record extensions, MX required canary-only route admission and
+  local projection `name,view,comment,mail_exchanger,preference` at allfive
+  fields sites: collection/owned/changedref/twocleanupGETs. Other profiles'
+  fields/routes/TYPES remain unchanged. Five entries fit unchangedmax6;
+  caps64validation/32cleanup unchanged. GET-only auditor types addsMX only
+  after exactmanifest validation, unchangedidentityprojection/locks/bounds.
+- Parent read record.mx.html353–413: required FQDNstring exchanger/name,
+  no leading/trailing whitespace, required uintpreference0..65535inclusive.
+  Source SHA
+  `eb608ffb7af43a383c29e15becbc44ac079bbc5e079a544f45d97f7edbf2ae4a`.
+  Parent preservedruntimejoin ordinaryrecord:mx HTTP200: exchanger/name/
+  comment/view stringrwus,preferenceuintrwus. Values10/20fitdocumentedrange,
+  not range-behavior evidence.
+- Disjoint runner/auditor writer lanes; exact payload/order/projection,
+  create/update/delete ambiguity, ownership/ref refusal, journal publication,
+  sticky parentprotection, cleanup precedence and2/3/4/5entry zeroPUTrecovery
+  tested. Auditor exactquery/presence/absence/foreign/malformed/unresolved/
+  invalidmanifestzero-request tests added. Specialist auditor11passed.
+- Initial parent fulltests/provenance/validation/suffix checks passed, but
+  oracle pre-live attempt1 found test-only namespace collision:
+  record:mx/historical overwrote record:cname/historical in fixture adapter,
+  letting recovery pass after losing gamma fixture. Livewrites withheld.
+  Review hold and initialpassinglogs preserved, not treated as sufficient.
+- Adapter now isolates CNAME objects during MX dispatch and restores in
+  finally including throws; recovery asserts DELETE of BOTH historical refs.
+  Sharedsuffix regression read/update/delete/lostPUT added. Specialist
+  focused canary command
+  `node --test --test-reporter=tap --test-name-pattern='canary' new/scripts/live-validate-lab.test.mjs`
+  exited0,110passed per specialist. No pinned fixture change.
+- Parent reran `npm test`, `npm run validate`, `npm run provenance:generate`
+  and corrected suffix proof, allexit0. Standard/CLI/copy/RPZ suffix50989bytes
+  identical against `41d416f8ac567b9e2fe7daa514a20b6171055e93`, SHA
+  `ba8aa5b5f60a82fcfdaa8f922a15db3c18f5d0ecb0bd1cebb977d9f1a1fb268e`.
+  Oracle attempt2 clearedhold conditionalonfreshpreaudit.
+- Freshpreaudit exit0:18runs79absent/0present/0unresolved.
+  One live invocation exit0:51requests,36GET/5POST201/5PUT200/5DELETE200.
+  All APIreadback and disabled-parent assertions passed; cleanup
+  MX/CNAME/AAAA/A/zone. Healthyfake48=33validation15cleanup; actual3extraGETs
+  verify changedrefs, not retries. Independentpostaudit exit0:
+  19runs84absent/0present/0unresolved. Parent independent proof passed.
+- Result: [OWNED_MX_CANARY.md](OWNED_MX_CANARY.md). Ignored evidence:
+  `cp-live214-mx-source-runtime-context.nuon`, `cp-live214-mx-source-hash.nuon`,
+  `cp-live214-mx-canary-reconciled-checks.nuon`,
+  `cp-live214-mx-adapter-review-hold.md`,
+  `cp-live214-mx-canary-corrected-standard-proof.json`,
+  `cp-live214-mx-canary-corrected-checks.nuon`,
+  `cp-live214-mx-canary-pre-audit.nuon`, `cp-live214-mx-canary-invocation.nuon`,
+  `cp-live214-mx-canary-post-audit.nuon`,
+  `cp-live214-mx-canary-independent-proof.nuon`.
+- No maildelivery/DNS/preference-selection/range/MXTTL/search or
+  multilingual/SDK mutation parity claim. Existing blocks/TLSexception,
+  historical evidence, active2.13.7 and separate schema/adoption/publication/
+  cutover approvals unchanged.
+- Completion lookup:
+  `git log -1 --format='%h %s' --grep='verify owned MX canary'`.
+- Final ten-file Markdown lint, provenance and whitespace checks exited0;
+  protected source/contract/SDK paths unchanged. Evidence:
+  `cp-live214-mx-canary-final-doc-checks.nuon`. No production/test edits
+  followed corrected checks and cleared pre-live hold.
 
 ## Safety and completion controls
 

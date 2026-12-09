@@ -831,6 +831,13 @@ The 41-request API CRUD/readback run passed; independent post-audit observed
 seventy-nine identities absent across eighteen runs, zero retained/unresolved.
 This does not test resolution, target-existence policy, chains, CNAME TTL or search.
 
+The [MX extension](../OWNED_MX_CANARY.md) adds one owned `delta` MX record with
+unchanged owned exchanger `alpha` and preference `10 → 20` API readback.
+The 51-request run passed; independent post-audit observed eighty-four
+identities absent across nineteen runs. A test-only MX/CNAME reference collision
+was caught and repaired before live execution; original evidence was retained.
+No mail delivery, exchanger selection, numeric-range behavior, MX TTL or search claim.
+
 ### Bounded six-language read transport
 
 [The subsequent read-only pass](../LIVE_READ_PARITY.md) completed root-schema

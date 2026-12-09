@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### CP-07 - Owned MX record CRUD
+
+- Added one exact owned MX create/read and preference-only10→20 update/read, with canary-only admission/projection and GET-only auditor recognition.
+- Repaired a review-discovered test-adapter MX/CNAME collision before live execution; retained original checks/hold and reran full verification. Standard test suffix and historical proofs remain unchanged.
+- Actual51-request run passed; independent post-audit observed84identities absent across19runs, zero retained/unresolved. No mail delivery, DNS, exchanger-selection, range, MX TTL/search or broader parity claim.
+
 ### CP-07 - Owned CNAME record CRUD
 
 - Added one exact owned alias create/read and canonical-only retarget/read, reusing the disabled-zone canary and safety mechanisms; no new profile/framework or shared behavior changes.

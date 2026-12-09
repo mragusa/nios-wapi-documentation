@@ -40,8 +40,8 @@ of server support.
 | Root | Authenticated schema GET succeeded | Object names, not field behavior |
 | Schema cohort | [263 observed / one HTTP400 / sixteen blocked](LIVE_SCHEMA_INVENTORY.md); 5,153 top-level object-field entries | Unknown descriptors, nested/functions and all value/behavior tests remain open |
 | Canary prerequisites | Four required schema fields each on zone_auth and record:a; unique configured view | Metadata, not exhaustive field-value acceptance |
-| Canary | Owned A updates, AAAA CRUD and [CNAME CRUD/retarget](OWNED_CNAME_CANARY.md); earlier proofs retained | Other values/fields, connectivity, DNS semantics, host/RPZ/copy/delivery remain open |
-| Independent cleanup | Latest seventy-nine exact identities freshly absent across eighteen runs | Not whole-appliance or future absence |
+| Canary | Owned A updates, AAAA/CNAME CRUD and [MX CRUD/preference](OWNED_MX_CANARY.md); earlier proofs retained | Other values/fields, connectivity, DNS/mail semantics, host/RPZ/copy/delivery remain open |
+| Independent cleanup | Latest eighty-four exact identities freshly absent across nineteen runs | Not whole-appliance or future absence |
 | Languages | [Twelve authenticated reads across six paths](LIVE_READ_PARITY.md), equal root/view summaries | Other routes, writes, SDK/generated-example and broad behavioral parity |
 | SDK method | [One pinned Go SDK exact-view GET200](GO_SDK_GUARDED_READ.md), real builder/method/decoding and bounded custom HTTP | Stock requestor, adoption, old failure cause and generated-model parity |
 

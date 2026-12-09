@@ -255,3 +255,24 @@ found79absent/18runs, zero retained/unresolved.
 This establishes only API CRUD/retarget/readback, not DNS resolution, an
 acceptance rule for target existence, chains, CNAME TTL or search. Earlier
 proofs, target-only TLS exception and all explicit blocks remain unchanged.
+
+## Owned MX object extension
+
+The [MX extension](OWNED_MX_CANARY.md) adds one exact owned `delta` MX record,
+exchanger ownedalpha and preference10, followed by a preference-only20 PUT.
+MX route/projection admission is canary-only; the GET-only auditor adds MX
+after exact manifest validation. Shared standard/copy/RPZ paths and caps remain.
+
+Pre-live review caught a test-adapter MX/CNAME reference collision. Live
+execution was withheld until isolation/restoration and explicit historical
+DELETE assertions were added, full checks rerun and review hold cleared.
+The initial passing checks and hold remain preserved.
+
+Fresh pre-audit found79absent/18runs. The live invocation exited0 with51requests,
+five POST201/five PUT200/five DELETE200 responses; API readbacks and disabled
+parent assertions passed. Independent post-audit found84absent/19runs,
+zero retained/unresolved.
+
+This is API CRUD/preference readback, not mail delivery, DNS, preference-based
+selection, range behavior, MX TTL or search. No external receiver or blocked
+operation was used; existing TLS exception and approval boundaries remain.

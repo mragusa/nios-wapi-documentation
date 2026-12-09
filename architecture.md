@@ -289,6 +289,13 @@ same mechanisms. Only canary plan/schema/lifecycle and identity admission
 change. Canonical retargeting is checked as an API field update, not inferred
 DNS behavior; reverse insertion cleans the alias before its owned targets.
 
+The MX extension requires canary-only route admission and a local projection
+used consistently by collection/owned/reference-verification/cleanup reads.
+Other profiles retain existing admission/projection behavior. The independent
+auditor recognizes MX after exact shared manifest validation while remaining
+GET-only. Test storage adaptation isolates CNAME references so identical
+synthetic suffixes cannot mask cleanup or recovery behavior.
+
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.
 Recovery is published before result because only the manifest is a resume input.
