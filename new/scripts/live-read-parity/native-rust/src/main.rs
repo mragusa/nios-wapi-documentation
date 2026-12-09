@@ -1,0 +1,47 @@
+// Direct reqwest HTTP transport, not Infoblox SDK adoption.
+use std::{env, io::{Read, Write}, time::Duration};
+
+const CAP: u64 = 1024 * 1024;
+
+fn perform() -> Result<(), ()> {
+    let get = |key| env::var(key).unwrap_or_default();
+    if get("WAPI_HOST") != "10.113.21.86" || !["", "2.14"].contains(&get("WAPI_VERSION").as_str()) {
+        return Err(());
+    }
+    let user = get("WAPI_USERNAME");
+    let password = get("WAPI_PASSWORD");
+    let mut view = get("WAPI_LAB_VIEW");
+    if view.is_empty() { view = "default".into(); }
+    if user.is_empty() || password.is_empty() || user.contains(':')
+        || format!("{user}{password}").chars().any(|c| matches!(c, '\r'|'\n'|'\0'))
+        || view.len() > 256 || view.chars().any(|c| c < ' ' || c == '\x7f') { return Err(()); }
+    let tls = get("WAPI_ALLOW_INSECURE_TLS");
+    if !["", "0", "1"].contains(&tls.as_str()) { return Err(()); }
+    let client = reqwest::blocking::Client::builder()
+        .no_proxy().redirect(reqwest::redirect::Policy::none()).retry(reqwest::retry::never())
+        .timeout(Duration::from_secs(15)).connect_timeout(Duration::from_secs(15))
+        .danger_accept_invalid_certs(tls == "1")
+        .build().map_err(|_| ())?;
+    let request = match get("WAPI_READ_INDEX").as_str() {
+        "0" => client.get("https://10.113.21.86/wapi/v2.14/")
+            .query(&[("_schema", "1"), ("_schema_version", "2")]),
+        "1" => client.get("https://10.113.21.86/wapi/v2.14/view")
+            .query(&[("name", view.as_str()), ("_max_results", "2"), ("_return_fields", "name")]),
+        _ => return Err(()),
+    };
+    let response = request.basic_auth(user, Some(password)).send().map_err(|_| ())?;
+    let status = response.status().as_u16();
+    let mut bytes = Vec::new();
+    if status == 200 {
+        response.take(CAP + 1).read_to_end(&mut bytes).map_err(|_| ())?;
+        if bytes.len() as u64 > CAP { return Err(()); }
+    }
+    let mut output = std::io::stdout().lock();
+    output.write_all(&bytes).map_err(|_| ())?;
+    write!(output, "\n{status}").map_err(|_| ())?;
+    Ok(())
+}
+
+fn main() {
+    if perform().is_err() { std::process::exit(1); }
+}

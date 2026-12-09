@@ -84,15 +84,15 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-00 | Verify repository and evidence baseline | P0 | Validated | Read-only assessment; reconfirm at resume | S |
 | CP-01 | Preserve reviewed RPZ continuation | P0 | Committed | `1d62954e`; no schema corrections | M |
 | CP-02 | Prepare exact two-selector proposal | P0 | Committed | `820bc02e`; application still requires exact approval | M |
-| CP-03 | Establish versioned coverage/evidence inventory | P1 | In progress | Register established; full inventory still missing | L |
+| CP-03 | Establish versioned coverage/evidence inventory | P1 | In progress | Live280/local282/official278 joined; comprehensive object/field evidence matrix remains open | L |
 | CP-03-REGISTER-01 | Persist execution register and 67-section traceability | P1 | Committed | Root-document consistency; commit identified by checkpoint ID | M |
-| CP-04 | Review/extend bounded read capabilities | P1 | Not started | CP-03; no automatic live execution | M |
+| CP-04 | Review/extend bounded read capabilities | P1 | In progress | Authorized bounded root/view and canary-schema reads; broader object/field coverage open | M |
 | CP-05 | Validate selected reads by family | P1 | Not started | CP-04; authorized target and version | L |
 | CP-06 | Review CRUD safety and crash-consistent recovery | P1 | In progress | Per-file replacement and cooperating CLI lock complete; broader gaps open | M |
 | CP-06-ATOMIC-01 | Avoid interrupted in-place JSON replacement | P1 | Committed | Per-file only; locate commit by checkpoint ID | M |
 | CP-06-LOCK-01 | Reject overlapping cooperating CLI batches | P1 | Committed | Global local-output lock; locate commit by checkpoint ID | M |
 | CP-06-POLICY-01 | Establish manifest authority and snapshot limits | P1 | Committed | Documentation and synthetic tests only; locate commit by checkpoint ID | M |
-| CP-07 | Validate missing representative CRUD | P1 | Not started | CP-06 and scoped mutation authorization | L |
+| CP-07 | Validate missing representative CRUD | P1 | In progress | aeac2704 canary create/read/delete verified; PUT and broader families remain open | L |
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
 | CP-10 | Disposition three remaining 2.14 enum nodes | P1 | In progress | Copy evidence available; restart remains non-executing | M |
@@ -119,7 +119,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-26 | Verify controlled negative searches | P2 | Not started | CP-23/24; actual errors, no assumed HTTP status | M |
 | CP-27 | Verify query encoding/escaping | P1 | In progress | Bounded generated regex URLs first; no client/live claims | L |
 | CP-27-ENCODING-01 | Verify generated regex query semantics offline | P1 | Committed | Preserve source field/pattern/bounds; locate commit by checkpoint ID | M |
-| CP-28 | Verify cross-language request parity | P2 | In progress | Source construction and actual runtime capture remain separate | C |
+| CP-28 | Verify cross-language request parity | P2 | In progress | Six custom paths/twelve live root-view GETs; SDK/generated-example and broad behavior parity remain separate | C |
 | CP-28-REQUEST-01 | Compare one representative six-language read group | P2 | Committed | Source contract only; locate commit by checkpoint ID | M |
 | CP-28-GO-CAPTURE-01 | Establish one pinned SDK-built request capture | P2 | Committed | Direct builder only; locate commit by checkpoint ID | M |
 | CP-28-GO-METHOD-01 | Exercise SDK GetObject with an in-memory requestor | P2 | Committed | Real SDK method, synthetic response; locate commit by checkpoint ID | M |
@@ -2370,6 +2370,62 @@ The 6,151 preview entries and 26 operational targets are not the active
   and exact-view reads in six languages; label shared Bash/cURL transport.
   Completion lookup:
   `git log -1 --format='%h %s' --grep='validate guarded WAPI 2.14 lab canary'`.
+
+## CP-28 — Six-language bounded live reads
+
+- Continued from clean `aeac2704`. User's expanded test approval and target-only
+  TLS exception remain bounded by explicit blocks; no new mutation in this pass.
+  Result record: [LIVE_READ_PARITY.md](LIVE_READ_PARITY.md).
+- Added `new/scripts/live-read-parity/` with fixed .86/v2.14 root-schema and
+  exact-view routes. Credentials only environment/cURL stdin, not argv/source/
+  terminal. Private bounded child bodies discarded after shape validation;
+  reports exclude raw bodies, headers, references and view names.
+- Six serial language paths, two GETs each sharing a fifteen-second per-language
+  deadline, one-MiB body cap; no redirect/proxy/retry/mutation. Bash/cURL share
+  transport, Python urllib, PowerShell .NET, Go net/http, Rust pinned cached
+  reqwest0.12.28. Direct HTTP is not SDK adoption or generated-example execution.
+- All native/offline compiles precede requests, missing caches/runtimes fail
+  closed. Build outputs moved outside scripts because provenance recursively
+  hashes scripts without honoring ignore patterns. No provenance behavior change.
+- Seven new offline tests: six harness tests and one real-client matrix using
+  ephemeral loopback HTTPS and closed source-copy injection. Tests cover
+  exact routes/auth, strict certificate rejection, scoped exceptions, caps,
+  deadlines, wrong JSON/version/view, redirects and redaction. No production
+  target-selector bypass.
+- Parent Context7 verified HTTP API patterns for five libraries. Specialist
+  tool catalog lacked Context7; parent retrieval supplied the evidence.
+  Latest-only reqwest fallback was rejected for version-sensitive claims;
+  exact0.12.28 builder/retry docs independently fetched. Public links in result.
+- Full `npm test` passed, including new seven-test lane. Initial validation
+  failed scanner on hardcoded fake test password. Replaced with in-memory
+  generated fixture without altering scanner; six affected tests and full
+  validation then exited0. Unchanged loopback evidence reused, provenance
+  regenerated. Oracle code gate cleared bounded read-only execution.
+- Actual live invocation exited0: twelve GET200 responses, all six root
+  counts280 and view counts1. Parent independently compared all normalized
+  summaries for equality, method/version/routes/counts and TLS exception.
+  No mutation, blocked-object, delivery, restart or customer-record reads.
+- Ignored evidence:
+  `cp-live214-read-parity-reconciled-checks.nuon`,
+  `cp-live214-read-parity-fixture-followup.nuon`,
+  `cp-live214-six-language-read-parity.nuon`,
+  `cp-live214-six-language-read-parity-proof.nuon`.
+- Independent local-only inventory join exited0: live280 names all map to
+  local282 parsed headings; all278 pinned official names map to both.
+  Root-only vs official: request/record:dtclbdn; local-only vs live:
+  hsm:safenetgroup/hsm:thalesgroup. No source refresh or field completeness claim.
+  Sixteen conservatively blocked names; remaining264 unreviewed.
+  [LIVE_LAB_COVERAGE.md](LIVE_LAB_COVERAGE.md), ignored
+  `cp-live214-static-coverage-join.nuon`.
+- Next bounded batch candidate: schema-only notification/rest/template/rule,
+  syslog and DXL metadata. No object data/configuration/connectivity/delivery
+  implied. PUT, SDK parity, generated examples, broad field/value coverage,
+  standard-profile ambiguity, trustedTLS and CP06 wider guarantees remain open.
+- Completion lookup:
+  `git log -1 --format='%h %s' --grep='verify bounded six-language live reads'`.
+- Final ten-file configured Markdown lint, provenance and whitespace checks
+  exited0. Protected sources/contracts/prior lab runners and approvals unchanged;
+  current contract SHA remains `d04e1d95b2a49f525b8a4b23e911c1a316eb863257385d787d7149250d54765f`.
 
 ## Safety and completion controls
 

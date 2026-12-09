@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### CP-28 - Bounded six-language live reads
+
+- Added fixed-target root/view read adapters for cURL, Bash, Python, PowerShell, Go and Rust; credentials remain out of argv/output, requests are serial/deadline/body bounded, and redirects/proxies/retries are disabled.
+- Offline actual-client loopback matrix, native builds, full tests and validation passed. Replaced a fake hardcoded test password with an in-memory generated fixture; no scanner exemption.
+- Twelve authorized GETs returned HTTP200 with equal sanitized summaries (280 objects, one exact view). Bash/cURL share transport; direct Go/Rust HTTP does not adopt an SDK or resolve older SDK failures.
+- Added independent coverage joins and retained explicit blocks, trusted-TLS and broad object/field/runtime-parity limits. No mutations or delivery.
+
 ### Expanded WAPI 2.14 lab validation — bounded first pass
 
 - Recorded broad read/write testing permission with existing explicit blocks and a separate TLS exception restricted to `10.113.21.86`; trusted TLS attempts retained their self-signed-certificate failures.

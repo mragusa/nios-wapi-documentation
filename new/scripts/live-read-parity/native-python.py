@@ -1,0 +1,64 @@
+"""Direct stdlib transport. Stdout is a private bounded IPC pipe to harness.mjs."""
+import base64
+import os
+import ssl
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+
+CAP = 1024 * 1024
+HOST = "10.113.21.86"
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def request_spec(env):
+    if env.get("WAPI_HOST") != HOST or (env.get("WAPI_VERSION") or "2.14") != "2.14":
+        raise ValueError()
+    user, password = env["WAPI_USERNAME"], env["WAPI_PASSWORD"]
+    if not user or not password or ":" in user or any(c in user + password for c in "\r\n\0"):
+        raise ValueError()
+    view = env.get("WAPI_LAB_VIEW") or "default"
+    if len(view) > 256 or any(ord(c) < 32 or ord(c) == 127 for c in view):
+        raise ValueError()
+    index = env["WAPI_READ_INDEX"]
+    if index not in ("0", "1") or env.get("WAPI_ALLOW_INSECURE_TLS", "0") not in ("", "0", "1"):
+        raise ValueError()
+    route = "/wapi/v2.14/?_schema=1&_schema_version=2" if index == "0" else (
+        "/wapi/v2.14/view?name=" + urllib.parse.quote(view, safe="")
+        + "&_max_results=2&_return_fields=name")
+    authorization = "Basic " + base64.b64encode((user + ":" + password).encode()).decode("ascii")
+    return urllib.request.Request("https://" + HOST + route, headers={"Authorization": authorization}, method="GET")
+
+
+def fetch(env, opener=None):
+    request = request_spec(env)
+    if opener is None:
+        context = ssl.create_default_context()
+        if env.get("WAPI_ALLOW_INSECURE_TLS") == "1":
+            context.check_hostname = False
+            context.verify_mode = ssl.CERT_NONE
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect(),
+                                            urllib.request.HTTPSHandler(context=context))
+    try:
+        response = opener.open(request, timeout=15)
+    except urllib.error.HTTPError as error:
+        response = error
+    with response:
+        if response.status != 200:
+            return b"\n" + str(response.status).encode("ascii")
+        body = response.read(CAP + 1)
+        if len(body) > CAP:
+            raise ValueError()
+        return body + b"\n200"
+
+
+if __name__ == "__main__":
+    try:
+        sys.stdout.buffer.write(fetch(os.environ))
+    except BaseException:
+        sys.exit(1)

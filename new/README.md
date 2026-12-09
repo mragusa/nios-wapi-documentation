@@ -805,6 +805,26 @@ The first canary completed and a separate fresh audit observed all 68
 identities across 14 runs absent. That is bounded lab evidence, not general
 API, delivery or six-language parity.
 
+### Bounded six-language read transport
+
+[The subsequent read-only pass](../LIVE_READ_PARITY.md) completed root-schema
+and exact-view GETs in cURL, Bash, Python, PowerShell, Go and Rust: twelve
+HTTP200 responses with identical sanitized summaries. Bash/cURL share a
+transport; Go/Rust use direct HTTP, not an adopted SDK. This does not establish
+other-route, field-value, generated-example or mutation parity.
+
+```bash
+npm run test:live-read-parity
+npm run live:read-parity
+```
+
+The second command prints an offline plan. Explicit live `--run` requires the
+fixed `.86` target, secure credentials and WAPI version `2.14` (without `v`),
+unlike the older lab runner's `v2.14` interface. Target-only TLS exception
+settings remain explicit. Offline tests compile cached dependencies without
+downloads; missing runtimes/cache block the batch. Build output stays outside
+scripts to avoid provenance contamination.
+
 ## Live Validation
 
 Live validation is read-only by default and requires environment variables. Do not write credentials into files or shell scripts.

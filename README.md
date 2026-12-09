@@ -48,6 +48,8 @@ The implementation is functional and available for stakeholder review, but relea
 | Next family context | [Endpoint log levels](ENDPOINT_LOG_LEVEL_CONTEXT_REVIEW.md): three fields/nine nodes, source default/search/restrictions and syslog wording reviewed; no proposal or correction. |
 | Pending endpoint proposal | [Exact nine-node log-level proposal](ENDPOINT_LOG_LEVEL_ENUM_PROPOSAL.md) separates REST-labeled6 and DXL3; enum-only restrictive changes, no approval or implementation. |
 | Expanded lab testing | [Authorization and results](LIVE_LAB_TEST_AUTHORIZATION.md): scoped `.86` TLS exception, root inventory and one owned canary verified; independent fresh audit found 68 identities absent. Broad language/object/field coverage remains incomplete. |
+| Coverage boundaries | [Live lab coverage](LIVE_LAB_COVERAGE.md) joins 280 live names / 282 preserved pages / 278 official names; distinguishes schema metadata, bounded fixture behavior and untested language/object/field cases. |
+| Bounded language reads | [Six-language root/view pass](LIVE_READ_PARITY.md): twelve GET200 responses and identical sanitized summaries; shared Bash/cURL transport, no SDK adoption or broad field-parity claim. |
 | Release gates | CI choice, licensing, stakeholder approval, trusted TLS and applicable technical evidence remain outstanding. |
 
 Use [checkpoints.md](checkpoints.md) for execution state and handoffs,

@@ -38,6 +38,7 @@ not exhaustive API or operational verification.
 | CP-28-REQUEST-01 | Committed | One six-tab `record:a` read group; reviewed source hashes and default method/path/query intent only; SDK/runtime parity and connection defaults remain unverified; locate commit by checkpoint ID |
 | CP-28-GO-CAPTURE-01 | Committed | Real v2.12.0 builder matches GET/path/two query keys; empty constructed body observed; 22 unit controls and explicit offline check pass; transport/runtime parity remains open; locate commit by checkpoint ID |
 | CP-28-GO-METHOD-01 | Committed | Real SDK `GetObject` with one in-memory requestor and synthetic response; constructor zero sends, method one send, fixture decoding checked; no HTTP/server proof; locate commit by checkpoint ID |
+| CP-28-LIVE-READ-01 | Verified | Six custom language paths/twelve root-view GET200s agree; shared Bash/cURL, direct Go/Rust HTTP only. Broader SDK/generated-example/field parity remains open; locate commit in checkpoints |
 | CP-08 | Committed | Exact approval received; two preview item-enum relocations applied; five remaining diagnostics, 58 unchanged shapes, 345 contexts preserved; identify commit by CP-08 in Git history |
 | CP-10-ACTIVE-01 | In Progress | Endpoint log-level9 exact proposal verified/pending approval; current contract unchanged. Residual159 / 85 source fields / 70 keys; live-testing permission is not schema approval |
 

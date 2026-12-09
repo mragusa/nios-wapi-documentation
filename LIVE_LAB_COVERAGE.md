@@ -1,0 +1,82 @@
+# WAPI 2.14 Lab Coverage
+
+## Inventory is not executed coverage
+
+Target: `10.113.21.86`, WAPI 2.14. Authorization, TLS exception and the first
+bounded live outcome are recorded in
+[LIVE_LAB_TEST_AUTHORIZATION.md](LIVE_LAB_TEST_AUTHORIZATION.md).
+The active WAPI 2.13.7 contract and pending corrections remain separate.
+
+An independent local join of the saved live root inventory, preserved appliance
+pages and digest-checked official sources established:
+
+| Inventory | Distinct object names |
+| --- | ---: |
+| Live root-schema inventory | 280 |
+| Preserved appliance HTML headings | 282 |
+| Pinned official source inventory | 278 |
+| Root names matching local pages | 280 / 280 |
+| Official names matching root and local pages | 278 / 278 |
+
+Official source commit: `316cc8017f562d7672894f0018781d6a5b85d513`.
+Object IDs were matched exactly, including colons, using parsed headings and
+existing source indexes—not guessed from filenames.
+
+- Root-only relative to official sources: `record:dtclbdn`, `request`.
+- Local-only relative to live root: `hsm:safenetgroup`, `hsm:thalesgroup`.
+- Sixteen root names matching threat-protection/restart categories are
+  conservatively blocked. The other 264 names remain unreviewed, not
+  automatically safe for arbitrary operations.
+
+The local snapshot reader establishes heading/file inventory, not complete
+semantic field parsing. These differences do not justify deleting preserved
+pages, refreshing historical reports, changing schemas or claiming absence
+of server support.
+
+## Executed evidence
+
+| Scope | Observed evidence | Important limit |
+| --- | --- | --- |
+| Root | Authenticated schema GET succeeded | Object names, not field behavior |
+| Canary prerequisites | Four required schema fields each on zone_auth and record:a; unique configured view | Metadata, not exhaustive field-value acceptance |
+| Canary | Disabled owned zone and one A record created, read and deleted | No PUT, host, RPZ, copy or delivery |
+| Independent cleanup | 68 exact identities freshly absent across 14 runs | Not whole-appliance or future absence |
+| Languages | [Twelve authenticated reads across six paths](LIVE_READ_PARITY.md), equal root/view summaries | Other routes, writes, SDK/generated-example and broad behavioral parity |
+
+## Review buckets
+
+These are static review candidates, not reliable behavior classifications:
+
+- Existing-configuration/singleton candidates: grid, member, DNS settings,
+  views and service configuration. Do not mutate existing configurations.
+- Credential/security candidates: auth services, users/groups/roles,
+  certificates, keys and HSM-related objects. Avoid secret retrieval and
+  uncontrolled identity/security changes.
+- Outbound/delivery candidates: notification objects, syslog and DXL endpoints.
+  Configuration metadata does not authorize sending traffic to unknown receivers.
+- Ownership-capable CRUD candidates: selected record, address, network,
+  range and zone families. Dependencies and reversible fixture plans still
+  require individual review.
+- Explicitly blocked operations remain excluded regardless of name bucket.
+
+## Next bounded batches
+
+1. Six-language read-only root-schema and exact-view parity: two serial bounded
+   GETs per language, no mutation/redirect/retry, sanitized response shapes.
+   Bash/cURL share a transport and must not count as independent client stacks.
+   **Completed for these two routes only**; see the separate evidence record.
+2. Possible subsequent schema-only notification family:
+   `notification:rest:endpoint`, `notification:rest:template`,
+   `notification:rule`, `syslog:endpoint`, `dxl:endpoint`.
+   All five join to root, local pages and official sources. Request schema
+   metadata only; no object data, credential fields, connectivity or delivery.
+3. Further owned-write families only after version-specific dependency,
+   field, ownership, recovery and independent-cleanup gates.
+
+## Reproduction evidence
+
+Local `readSnapshot` and `loadSources` joins exited 0; no network or mutation
+was involved. Ignored proof:
+`new/test-results/lab-validation/cp-live214-static-coverage-join.nuon`.
+Original root inventory and canary field gates remain separate artifacts;
+their original not-run/not-probed labels are not silently rewritten.

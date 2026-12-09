@@ -126,10 +126,17 @@ Ignored evidence under `new/test-results/lab-validation/`:
 | --- | --- | --- |
 | Object inventory | 280 root-supported names | Per-object/field coverage or safe execution classification |
 | Canary | Two owned fixtures, create/read/delete and fresh absence | PUT, other values, other object families |
-| Languages | Six command runtimes installed | Six-language authenticated transport and behavioral parity |
+| Languages | [Twelve authenticated root/view reads](LIVE_READ_PARITY.md) across six paths | General behavioral parity, SDK adoption and generated examples |
 | Endpoints | Three names in root inventory | REST/syslog/DXL configuration, enum acceptance, connectivity or delivery |
 | TLS | Explicit target-only lab exception | Trusted certificate validation |
 | Recovery | Tested canary uncertainty and cooperating local lock | Distributed coordination, power-loss durability or standard-profile ambiguity repair |
 
 Next pass: bounded six-language read parity and risk-classified object/field
 batches. Do not infer coverage from inventory, installed tools or schema metadata.
+The [coverage matrix](LIVE_LAB_COVERAGE.md) records the independent local
+inventory joins and the limits of each evidence layer.
+
+The bounded six-language root/view pass subsequently completed: twelve GET200
+responses, equal normalized summaries, no mutation. Bash/cURL share transport;
+Go/Rust use direct HTTP, not an SDK. Trusted TLS and broader field/operation
+coverage remain unresolved.
