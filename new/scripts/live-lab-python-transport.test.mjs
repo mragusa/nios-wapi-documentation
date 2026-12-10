@@ -7,6 +7,7 @@ import https from "node:https";
 import { execFileSync, spawnSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { createPythonTransport } from "./live-lab-python-transport.mjs";
+import { validateNativeContext } from "./live-lab-native-transport.mjs";
 import { runLab } from "./live-validate-lab.mjs";
 import { withLabWriterLock } from "./lab-writer-lock.mjs";
 
@@ -15,7 +16,20 @@ const syntheticCredentialFixture = `noncredential-fixture-${process.pid}`;
 const env = {PATH:process.env.PATH,WAPI_HOST:"10.113.21.86",WAPI_USERNAME:"test",WAPI_PASSWORD:syntheticCredentialFixture,WAPI_LAB_MUTATION:"1"};
 const context = {env,mode:"run",runId:"abcdefgh",view:"default"};
 const root = "/wapi/v2.14/?_schema=1&_schema_version=2";
+async function copyTransport(dir, name = "transport.mjs", sharedSource) {
+  const sharedName = `${name}.native.mjs`;
+  await writeFile(path.join(dir,sharedName),sharedSource ??
+    await readFile(new URL("./live-lab-native-transport.mjs",import.meta.url),"utf8"));
+  const wrapper = await readFile(new URL("./live-lab-python-transport.mjs",import.meta.url),"utf8");
+  const modulePath = path.join(dir,name);
+  await writeFile(modulePath,wrapper.replace("./live-lab-native-transport.mjs",`./${sharedName}`));
+  return modulePath;
+}
 test("factory independently requires credentials and context", () => {
+  assert.deepEqual(validateNativeContext(context,"GO_TRANSPORT_ERROR"),
+    {protocol:1,mode:"run",runId:"abcdefgh",view:"default"});
+  assert.throws(()=>validateNativeContext({...context,runId:"foreign!"},"GO_TRANSPORT_ERROR"),
+    {code:"GO_TRANSPORT_ERROR"});
   for (const overrides of [{env:{...env,WAPI_PASSWORD:""}},{mode:"dry-run"},{runId:"foreign!"},{view:"\n"}])
     assert.throws(() => createPythonTransport({...context,...overrides}),/PYTHON_TRANSPORT_ERROR/);
   for (const overrides of [{WAPI_USERNAME:"invalid:user"},{WAPI_ALLOW_INSECURE_TLS:"yes"}])
@@ -67,7 +81,7 @@ test("native independently rejects foreign authority and malformed protocol with
 test("actual child parent hard deadline and synchronized EPIPE await death before lock cleanup", async () => {
   const dir=await mkdtemp(path.join(await realpath(tmpdir()),"lab-python-parent-"));
   try {
-    const original=await readFile(new URL("./live-lab-python-transport.mjs",import.meta.url),"utf8");
+    const original=await readFile(new URL("./live-lab-native-transport.mjs",import.meta.url),"utf8");
     for (const scenario of ["deadline","epipe"]) {
       const marker=path.join(dir,scenario+".pid");
       const source=`import os,time,pathlib,sys\n${scenario==="epipe" ? "os.close(0)\n" : ""}pathlib.Path(${JSON.stringify(marker)}).write_text(str(os.getpid()))\n${scenario==="epipe" ? 'print("READY",flush=True)\n' : ""}time.sleep(60)\n`;
@@ -79,8 +93,7 @@ test("actual child parent hard deadline and synchronized EPIPE await death befor
           `child.stdin.on("error",error => { writeFileSync(${JSON.stringify(path.join(dir,"epipe.code"))},error.code); abort(); });`)
         .replace("child.stdin.end(input);",
           'child.stdout.once("data", () => { child.stdin.end(input); });');
-      const modulePath=path.join(dir,scenario+".mjs");
-      await writeFile(modulePath,module);
+      const modulePath=await copyTransport(dir,scenario+".mjs",module);
       const {createPythonTransport:factory}=await import(pathToFileURL(modulePath));
       await assert.rejects(withLabWriterLock(dir,async()=>{
         await assert.rejects(factory(context)(root,"GET"),/PYTHON_TRANSPORT_ERROR/);
@@ -92,6 +105,37 @@ test("actual child parent hard deadline and synchronized EPIPE await death befor
       await assert.rejects(readFile(path.join(dir,".writer.lock")),{code:"ENOENT"});
       if (scenario==="epipe") assert.equal(await readFile(path.join(dir,"epipe.code"),"utf8"),"EPIPE");
     }
+  } finally { await rm(dir,{recursive:true,force:true}); }
+});
+
+test("shared close kills and awaits active child, rejects busy/closed calls, and is idempotent", async () => {
+  const dir=await mkdtemp(path.join(await realpath(tmpdir()),"lab-python-close-"));
+  try {
+    const marker=path.join(dir,"child.pid");
+    await writeFile(path.join(dir,"live-lab-python.py"),
+      `import sys,time,pathlib,os\nsys.stdin.read()\npathlib.Path(${JSON.stringify(marker)}).write_text(str(os.getpid()))\ntime.sleep(60)\n`);
+    const {createPythonTransport:factory}=await import(pathToFileURL(await copyTransport(dir)));
+    const transport=factory(context);
+    const rejected=assert.rejects(transport(root,"GET"),/PYTHON_TRANSPORT_ERROR/);
+    let pid;
+    for (let attempt=0;attempt<100;attempt++) {
+      try { pid=Number(await readFile(marker,"utf8")); break; }
+      catch (error) { if (error.code!=="ENOENT") throw error; }
+      await new Promise(resolve=>setTimeout(resolve,20));
+    }
+    assert.ok(pid,"active helper started");
+    await assert.rejects(transport(root,"GET"),/PYTHON_TRANSPORT_ERROR/);
+    await Promise.all([transport.close(),transport.close()]);
+    assert.throws(()=>process.kill(pid,0),{code:"ESRCH"});
+    await rejected;
+    await rm(marker);
+    await assert.rejects(transport(root,"GET"),/PYTHON_TRANSPORT_ERROR/);
+    await transport.close();
+    await assert.rejects(readFile(marker),{code:"ENOENT"});
+    const idle=factory(context);
+    await idle.close();
+    await assert.rejects(idle(root,"GET"),/PYTHON_TRANSPORT_ERROR/);
+    await assert.rejects(readFile(marker),{code:"ENOENT"});
   } finally { await rm(dir,{recursive:true,force:true}); }
 });
 test("actual isolated child TLS, request payloads, private HTTP status, redirects, bounds", async () => {
@@ -123,7 +167,7 @@ test("actual isolated child TLS, request payloads, private HTTP status, redirect
     const port = server.address().port;
     const native = await readFile(new URL("./live-lab-python.py",import.meta.url),"utf8");
     await writeFile(path.join(dir,"live-lab-python.py"),native.replace('HTTPSConnection("10.113.21.86", timeout=15','HTTPSConnection("127.0.0.1", port='+port+', timeout=15'));
-    await writeFile(path.join(dir,"transport.mjs"),await readFile(new URL("./live-lab-python-transport.mjs",import.meta.url)));
+    await copyTransport(dir);
     const {createPythonTransport:factory} = await import(pathToFileURL(path.join(dir,"transport.mjs")));
     await assert.rejects(factory(context)(root,"GET"),/PYTHON_TRANSPORT_ERROR/);
     assert.equal(connections,0);
@@ -164,7 +208,7 @@ test("actual isolated child TLS, request payloads, private HTTP status, redirect
 test("IPC failure envelopes and child close are mandatory", async () => {
   const dir = await mkdtemp(path.join(await realpath(tmpdir()),"lab-python-ipc-"));
   try {
-    await writeFile(path.join(dir,"transport.mjs"),await readFile(new URL("./live-lab-python-transport.mjs",import.meta.url)));
+    await copyTransport(dir);
     const {createPythonTransport:factory} = await import(pathToFileURL(path.join(dir,"transport.mjs")));
     for (const source of [
       'import sys\nsys.stdin.read()\nprint(\'{"statusCode":200,"body":""} trailing\')',
@@ -240,7 +284,7 @@ test("actual child runner journal: healthy, lost POST late landing, lost DELETE 
     const port=server.address().port;
     await writeFile(path.join(dir,"live-lab-python.py"),(await readFile(new URL("./live-lab-python.py",import.meta.url),"utf8"))
       .replace('HTTPSConnection("10.113.21.86", timeout=15','HTTPSConnection("127.0.0.1", port='+port+', timeout=15'));
-    await writeFile(path.join(dir,"transport.mjs"),await readFile(new URL("./live-lab-python-transport.mjs",import.meta.url)));
+    await copyTransport(dir);
     const {createPythonTransport:factory}=await import(pathToFileURL(path.join(dir,"transport.mjs")));
     const testEnv={...env,WAPI_ALLOW_INSECURE_TLS:"1"};
     for (const scenario of ["healthy","POST","DELETE"]) {

@@ -1,5 +1,10 @@
 # Native Python HTTP for the Owned CAA Case
 
+Subsequent [Go integration](GO_CAA_TRANSPORT.md) extracted the shared Node
+subprocess/validation boundary while preserving this synchronous Python
+factory, native helper and error code. Its expanded regression suite passed
+8 tests; the outcome below remains the original Python observation.
+
 One authorized WAPI 2.14 invocation against `10.113.21.86` passed:
 
 ```text

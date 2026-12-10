@@ -82,7 +82,7 @@
     "check:active-search-inventory": "node scripts/inventory-active-search.mjs --check",
     "test:copy-selector-proposal": "node --test scripts/prepare-copy-selector-proposal.test.mjs",
     "test:public-content": "node --test scripts/public-content.test.mjs",
-    "test:lab-validation": "node --test scripts/lab-artifact-store.test.mjs scripts/lab-writer-lock.test.mjs scripts/live-validate-lab.test.mjs scripts/audit-live-lab-disposition.test.mjs scripts/live-schema-inventory.test.mjs scripts/live-lab-python-transport.test.mjs",
+    "test:lab-validation": "node --test scripts/lab-artifact-store.test.mjs scripts/lab-writer-lock.test.mjs scripts/live-validate-lab.test.mjs scripts/audit-live-lab-disposition.test.mjs scripts/live-schema-inventory.test.mjs scripts/live-lab-python-transport.test.mjs scripts/live-lab-go-transport.test.mjs",
     "live:schema:inventory": "node scripts/live-schema-inventory.mjs",
     "live:audit:lab-disposition": "node scripts/audit-live-lab-disposition.mjs",
     "test:openapi-date-enum": "node scripts/generate-openapi-date-enum.test.mjs",

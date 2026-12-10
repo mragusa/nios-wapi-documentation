@@ -41,10 +41,10 @@ of server support.
 | Schema cohort | [263 observed / one HTTP400 / sixteen blocked](LIVE_SCHEMA_INVENTORY.md); 5,153 top-level object-field entries | Unknown descriptors, nested/functions and all value/behavior tests remain open |
 | Canary prerequisites | Four required schema fields each on zone_auth and record:a; unique configured view | Metadata, not exhaustive field-value acceptance |
 | Canary | Default checks, [SRV port subset](OWNED_SRV_CANARY.md) and [disabled CAA creation/readback/deletion](OWNED_CAA_CANARY.md); no ceiling increase | CAA updates, other values/fields, ranges, DNS/CA/service/mail behavior, multilingual writes, host/RPZ/copy/delivery remain open |
-| Independent cleanup | Latest97exact identities freshly absent across23runs | Not whole-appliance or future absence |
+| Independent cleanup | Latest99exact identities freshly absent across24runs | Not whole-appliance or future absence |
 | Languages | [Boolean search, uint/Bool view reads and networkview Boolean/string-array reads](LIVE_READ_PARITY.md) agree on sanitized types/counts; four native guards and shared validation | List contents, effective cache behavior, general parser/search equivalence, six decoders, other routes/writes, SDK/examples and broad parity |
 | SDK method | [One pinned Go SDK exact-view GET200](GO_SDK_GUARDED_READ.md), real builder/method/decoding and bounded custom HTTP | Stock requestor, adoption, old failure cause and generated-model parity |
-| Native write transport | [Python HTTP for the existing CAA subset](PYTHON_CAA_TRANSPORT.md): 16 requests, two creates/two deletes, Node safety orchestration | Not fully native workflow, updates, other cases or multilingual write parity |
+| Native write transport | [Python](PYTHON_CAA_TRANSPORT.md) and [Go HTTP](GO_CAA_TRANSPORT.md) each passed the CAA subset in 16 requests under Node safety orchestration | Not fully native workflow, SDK adoption, updates, other cases or six-language write parity |
 
 ## Review buckets
 

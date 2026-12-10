@@ -1,5 +1,16 @@
 # Live Lab Testing Authorization and Boundaries
 
+## Latest native Go HTTP observation
+
+The [Go transport](GO_CAA_TRANSPORT.md) completed one existing CAA case in
+16 requests, two creates/two deletes and zero PUTs. Node retained journals,
+ownership, locking and recovery. Its private offline build was removed.
+Independent post-audit observed 99 absent across 24 runs, zero unresolved.
+Only new disabled owned fixtures were touched; existing policy and service
+configuration were not changed. Historical Go-runner blocks remain.
+No SDK, fully native workflow, update, DNS/CA enforcement or six-language
+write-parity claim is made.
+
 ## Latest native Python HTTP observation
 
 The [Python transport](PYTHON_CAA_TRANSPORT.md) completed one existing

@@ -3343,6 +3343,60 @@ The 6,151 preview entries and 26 operational targets are not the active
 
 ## Safety and completion controls
 
+### CP-28 — Native Go HTTP for owned CAA (Pass22)
+
+- Continued from `9edde7db`; disjoint shared/Python, Go and runner lanes.
+  Minimal shared Node context/request/IPC extraction preserves synchronous
+  Python factory/path/errorcode and all previous failure assertions.
+  New asyncGo factory returns transport/close after private offline build.
+  SelectorGo restricted to sameCAAcase; result marker only, no new authority.
+- Strict Go protocol rejects duplicates/unknown/case-mismatched keys and
+  trailing JSON; independently validates exact routes/disabled payloads.
+  Fixed HTTPS, no proxy/redirect/compression/reusedconnection/retry/fallback,
+  wholecontext15s/body1MiB/UTF8/truncation checks; sharedparent17s closeawait.
+  Node retains ownership/journals/uncertainty/parentprotection/recovery.
+- Build once before HTTP underwriterlock, private ignored directory, clean
+  credential-free offline compiler env, 120s/output64KiB bounds. Outer runner
+  finally awaits disposal after journalcleanup/save and on exceptions.
+  Factory cleans on rejection; close idempotent/postclose reject. Failed
+  removal surfaces, unchangedwriterlock still releases after actionrejects.
+- InitialGo integration dependency failure retained while shared module
+  landed; same lane resumed without stubs or weakened assertions.
+  Initial focusedGo7/Python8/runner307 passed. Closingoracle found two real
+  blockers: delimiter-substring key membership accepted protocol|mode, and
+  directcompilerPIDkill missed descendants/pipes. No live calls had occurred.
+- SameGo lane repaired exactkey membership +three fabricated-key native
+  rejectioncases; detachedUnixprocessgroup kill onabort/exit (even successful)
+  with inherited/redirected descendant fixtures. Directcompilerclose before
+  directory cleanup; group-signaling failure preserves directory/fixederror.
+  Dead/zombie-only processes checked, no directory recreation before unlock.
+  FinalfocusedGo8/8, Pythonshared8/8, gofmtclean, runner307 passing.
+  Oracle repair review cleared both blockers, no others.
+- Parent read all source/test artifacts. Full `npm test`, `npm run validate`,
+  `npm run provenance:generate`, whitespace and exactten-path implementation
+  scope passed. Historical51521byte CLI suffix unchanged against9edde7db SHA
+  `51a0a967d6d1f9b6044761d299d20fbc839ced91378834cdc3a76240eea2e00d`.
+  No SDK/readparity/auditor/store/lock/dependency/cap/scenario changes.
+- Freshpreaudit23runs97absent/0present/0unresolved and zerobuilddirs.
+  ONEGoCAA invocation exited0:16requests/twoPOST201/zeroPUT/CAAthenzoneDELETE200.
+  Bothdisabled/exactCAA/ownershipreadbacks passed. Private build removed.
+  Postaudit24runs99absent/0present/0unresolved, zero remainingbuilddirs;
+  independent method/status/order/count/transport/disposition proof passed.
+- Result: [GO_CAA_TRANSPORT.md](GO_CAA_TRANSPORT.md). NativeGoHTTP onlythiscase
+  withNodesafetyorchestration, not fullynativeworkflow/SDKadoption/oldGo
+  unblocking/updatecoverage/sixlanguagewriteparity/DNSnonpublication/
+  CAenforcement. No existingpolicy/DNS/CA/receiver operations.
+  Active2.13.7/history/blocks/separateapprovals unchanged.
+- Evidence prefix `new/test-results/lab-validation/cp-go-caa-`:
+  historical-proof.json; integrated-checks/cli-plan/scope-pre-proof/pre-audit/
+  invocation/post-audit/independent-proof/closing-checks.nuon.
+  Focusedlogs `new/test-results/live-lab-go/lane-b-*` retain dependency failure,
+  pre-review passing run, process-group diagnostics and final8passing run.
+- Completion lookup:
+  `git log -1 --format='%h %s' --grep='verify native Go HTTP for owned CAA'`.
+- Closing configuredlint, both transport-note lints, secrets, provenance,
+  whitespace and Go formatting checks passed; closing-checks retained.
+
 ### CP-28 — Native Python HTTP for owned CAA (Pass21)
 
 - Continued from `2ff242d2`. Chose one-shot child per request over persistent

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### CP-28 - Native Go HTTP for the CAA subset
+
+- Added offline-built Go HTTP with a shared bounded Node subprocess boundary; preserved Python behavior and Node safety authority.
+- Repaired protocol-key and compiler-descendant cleanup blockers before live execution; focused and full checks passed.
+- One 16-request live run passed with zero PUTs and no retained build directory; independent audit observed 99 identities absent across 24 runs, zero unresolved. No SDK or historical Go-runner adoption.
+
 ### CP-28 - Native Python HTTP for the CAA subset
 
 - Added an opt-in one-shot Python transport, exact CAA authority and bounded private IPC; Node retains journals, locks and recovery.
