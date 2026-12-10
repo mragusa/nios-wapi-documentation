@@ -45,6 +45,7 @@ of server support.
 | Languages | [Boolean search, uint/Bool view reads and networkview Boolean/string-array reads](LIVE_READ_PARITY.md) agree on sanitized types/counts; four native guards and shared validation | List contents, effective cache behavior, general parser/search equivalence, six decoders, other routes/writes, SDK/examples and broad parity |
 | SDK method | [One pinned Go SDK exact-view GET200](GO_SDK_GUARDED_READ.md), real builder/method/decoding and bounded custom HTTP | Stock requestor, adoption, old failure cause and generated-model parity |
 | Native write transport | [Python](PYTHON_CAA_TRANSPORT.md) and [Go HTTP](GO_CAA_TRANSPORT.md) each passed the CAA subset in 16 requests under Node safety orchestration | Not fully native workflow, SDK adoption, updates, other cases or six-language write parity |
+| Deferred transport | [PowerShell CAA candidate](POWERSHELL_CAA_DEFERRED.md) exposed automatic DELETE replay in offline tests; not adopted | No live calls; no supported all-replay-disable guarantee established |
 
 ## Review buckets
 

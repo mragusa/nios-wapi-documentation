@@ -3343,6 +3343,45 @@ The 6,151 preview entries and 26 operational targets are not the active
 
 ## Safety and completion controls
 
+### CP-28 — PowerShell CAA write candidate deferred (Pass23)
+
+- Continued from `b3308367`. Candidate reused sharedNode IPC with independent
+  PowerShell JsonDocument/HttpClient authority/deadline checks, plus closed
+  CAA selector tests. No dependency/common/read-client change or live call.
+  Candidate runner311 tests/historical51521suffix proof passed, but actual
+  native lost-response integration found a safety blocker before adoption.
+- Parent inspected actual before/after captures: on lostCAADELETE, original
+  bodylessrequest sent CAADELETEtwice, then parentDELETE, runnerpassed.
+  LostCAAPOST sentonce (no POSTreplay claim). ExplicitemptyByteArrayContent
+  changed GET/DELETE Content-Length fromabsentto0 withoutwirebodybytes;
+  targeted lostDELETE then sentonce/no parentDELETE/runnerfailed.
+- Parent locallyverified PowerShell7.7.0/.NET11.0.0. Handlers were fresh per
+  helper. Currentruntime main source was notversion/commitmatched.
+  Publicdocsreview foundnoverified supported all-replay-disable guarantee.
+  Passing oneemptycontent variant isNOTthatguarantee. OracleNO-GOadoption:
+  defer ratherthanundocumentedflags/newcallback/socket/parser boundary.
+- Preserved full Pass23trackedpatch, exactcandidate3sourcefiles/hashes,
+  initialfailure, before/afterinstrumentedmetadata captures underignored
+  `new/test-results/pass23-deferred-powershell/`. Independent replay proof
+  and runtimeversions saved there. Originalignoredcapturepath also retained.
+  Archive relocatedsources are research material, not supported runnable
+  code; originalrelativeimports no longer resolve fromarchive.
+- ExplicitpatchremovedONLYPass23selector/4newtests/package registration,
+  preservingworking default/Python/Go source and historicaltests. No reset,
+  wholesale checkout, scannerexception or weakenedfailureassertion.
+- Result: [POWERSHELL_CAA_DEFERRED.md](POWERSHELL_CAA_DEFERRED.md). No
+  PowerShellwriteadoption/nativewriteparity claim; existingreadobservations
+  donotestablishwritesuitability. Prior99absent/24runs remains unrefreshed.
+  No DNS/CA/receiver/production/securitycontrol operations occurred.
+  Active2.13.7/history/blocks/separateapprovals remain.
+- Completion lookup:
+  `git log -1 --format='%h %s' --grep='record deferred PowerShell write replay blocker'`.
+- Parent byte comparison confirmed runner, tests and package identical to
+  b3308367; source changes zero. Restored runner307/307, fullvalidation,
+  newnote lint and whitespace passed. Prior unchanged-source fullsuite
+  evidence reused; no claim of a new fullsuite run.
+  Archive `closeout-checks.nuon` retains exact commands/results.
+
 ### CP-28 — Native Go HTTP for owned CAA (Pass22)
 
 - Continued from `9edde7db`; disjoint shared/Python, Go and runner lanes.

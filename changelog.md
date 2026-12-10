@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### CP-28 - PowerShell write candidate deferred
+
+- Offline actual-child testing observed a lost CAA DELETE being sent twice, concealing uncertainty and permitting parent deletion.
+- Preserved candidate sources, before/after captures and a targeted empty-content experiment; no supported no-replay guarantee established.
+- Removed only the unshipped candidate selector/tests/registration. No appliance calls; working Python/Go/default behavior and prior99/24 cleanup observation preserved.
+
 ### CP-28 - Native Go HTTP for the CAA subset
 
 - Added offline-built Go HTTP with a shared bounded Node subprocess boundary; preserved Python behavior and Node safety authority.
