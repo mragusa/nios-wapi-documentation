@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### CP-28 - Bounded network-view Boolean reads
+
+- Added opt-in `networkview-default` across six transport paths, with four native guards and no names requested.
+- Six live GET200 responses matched one actual Boolean `true`; no writes, retries or fallback.
+- Preserved384/380 historical offline harness/native scenarios and added156/76. Full checks passed; no general decoder, other-view or write-parity claim.
+
 ### CP-07 - Closed SRV canary subset
 
 - Added explicit three-fixture SRV case within the existing canary profile/limits, preserving default/historical authority and recovery behavior.

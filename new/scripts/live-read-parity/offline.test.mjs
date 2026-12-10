@@ -44,7 +44,7 @@ async function closeServer(server) {
 function mapInvocation(language, work, target, mode, command, args, options) {
   if (!LANGUAGES.includes(language) || !options?.env) throw Error("mapping-refused");
   const index = Number(options.env.WAPI_READ_INDEX);
-  if (!/^[0-5]$/.test(options.env.WAPI_READ_INDEX)) throw Error("mapping-refused");
+  if (!/^[0-6]$/.test(options.env.WAPI_READ_INDEX)) throw Error("mapping-refused");
   const expected = invocation(language, options.env, index);
   if (command !== expected.command || JSON.stringify(args) !== JSON.stringify(expected.args)
     || (expected.input !== undefined && options.input !== expected.input)) throw Error("mapping-refused");
@@ -130,7 +130,7 @@ test("offline helpers: invocation mapping refuses foreign commands args indices 
       { message: "mapping-refused" });
     refused("foreign-command", spec.args, options);
     refused(spec.command, [...spec.args, "foreign-arg"], options);
-    refused(spec.command, spec.args, { ...options, env: { ...options.env, WAPI_READ_INDEX: "6" } });
+    refused(spec.command, spec.args, { ...options, env: { ...options.env, WAPI_READ_INDEX: "7" } });
     if (spec.input !== undefined) {
       assert.ok(!local.options.input.includes(HOST));
       refused(spec.command, spec.args, { ...options, input: "foreign-input" });
@@ -178,7 +178,7 @@ test("all six real transports: loopback TLS, routes/auth, no redirects, bounded 
     const counts = await settleWorkers(LANGUAGES, async language => {
       const work = resolve(root, language);
       let server;
-      let harnessCalls = 0, nativeObserver = 0;
+       let harnessCalls = 0, nativeObserver = 0, networkHarness = 0, networkNative = 0;
       const runLanguage = (...args) => { harnessCalls++; return baseRunLanguage(...args); };
       try {
         await mkdir(work);
@@ -199,6 +199,11 @@ test("all six real transports: loopback TLS, routes/auth, no redirects, bounded 
           if (mode === "invalid-json") { response.end("private-invalid"); return; }
           const root = request.url.startsWith("/wapi/v2.14/?");
           const params = new URL(request.url, "https://fixture.invalid").searchParams;
+          if (request.url.startsWith("/wapi/v2.14/networkview?")) {
+            if (mode === "http-true") { response.writeHead(400); response.end("private-error"); return; }
+            response.end(JSON.stringify([{ is_default: true, _ref: "private-ref" }]));
+            return;
+          }
           if ((mode === "http-anchor" && !params.has("is_default"))
             || (mode === "http-true" && params.get("is_default") === "true")
             || (mode === "http-false" && params.get("is_default") === "false")) {
@@ -465,9 +470,73 @@ test("all six real transports: loopback TLS, routes/auth, no redirects, bounded 
           }
           }
         }
+        const networkCases = [
+          ["true", '[{"is_default":true}]', true],
+          ["ref", '[{"is_default":true,"_ref":"private-ref"}]', true],
+          ...[false, "true", 1, 0, null, [], {}].map((flag, i) =>
+            [`flag-${i}`, JSON.stringify([{ is_default: flag }]), false]),
+          ["missing", "[{}]", false], ["empty", "[]", false],
+          ["multiple", '[{"is_default":true},{"is_default":true}]', false],
+          ["object", '{"is_default":true}', false], ["null", "[null]", false],
+          ["array", "[[]]", false], ["number", "[1]", false],
+          ["extra", '[{"is_default":true,"name":"private-secret"}]', false],
+          ["malformed", '[{"is_default":!}]', false],
+          ["truncated", '[{"is_default":true}', false],
+        ];
+        const assertNetworkRequest = () => {
+          assert.equal(seen.length, 1);
+          assert.equal(seen[0].method, "GET");
+          assert.equal(seen[0].url, "/wapi/v2.14/networkview?is_default=true&_max_results=2&_return_fields=is_default");
+          assert.equal(seen[0].auth, `Basic ${Buffer.from(`${env.WAPI_USERNAME}:${env.WAPI_PASSWORD}`).toString("base64")}`);
+        };
+        // Additions are counted separately; historical scenarios remain unchanged.
+        for (const [label, body, accepted] of networkCases) {
+          nativeBody = body; seen.length = 0;
+          networkHarness++;
+          const result = await baseRunLanguage(language, env, loopbackRun, "networkview-default");
+          assert.equal(result.outcome, accepted ? "passed" : "failed", `${language}: network ${label}`);
+          assertNetworkRequest();
+          if (accepted) {
+            assert.equal(result.requests[0].isDefault, true);
+            assert.equal(result.requests[0].count, 1);
+            assert.equal(result.requests[0].exactViewMatched, undefined);
+          }
+          for (const secret of [env.WAPI_USERNAME, env.WAPI_PASSWORD, env.WAPI_LAB_VIEW, "private-ref", "private-secret"]) {
+            assert.ok(!JSON.stringify(result).includes(secret));
+          }
+          if (!["curl", "bash"].includes(language)) {
+            seen.length = 0; networkNative++;
+            const spec = invocation(language, env, 6);
+            const local = loopbackSpec(spec.command, spec.args, { env: safeEnv(env, 6) });
+            const observed = await observeChild(local.command, local.args, local.options);
+            assert.equal(observed.failure, undefined);
+            assert.equal(observed.signal, null);
+            assert.equal(observed.stderrBytes, 0);
+            if (accepted) {
+              assert.equal(observed.code, 0);
+              assert.equal(observed.stdoutBytes, Buffer.byteLength(body) + 4);
+            } else {
+              assert.notEqual(observed.code, 0);
+              assert.equal(observed.stdoutBytes, 0);
+            }
+            assertNetworkRequest();
+          }
+        }
+        nativeBody = undefined;
+        for (const failure of ["ok", "http-true", "redirect", "oversize", "invalid-json", "hang"]) {
+          mode = failure; seen.length = 0; networkHarness++;
+          const result = await baseRunLanguage(language, env, loopbackRun, "networkview-default");
+          assert.equal(result.outcome, failure === "ok" ? "passed" : "failed");
+          assertNetworkRequest();
+          assert.ok(!JSON.stringify(result).includes("private-error"));
+        }
+        seen.length = 0; mode = "ok"; networkHarness++;
+        assert.equal((await baseRunLanguage(language, { ...env, WAPI_ALLOW_INSECURE_TLS: "0" },
+          loopbackRun, "networkview-default")).outcome, "failed");
+        assert.equal(seen.length, 0);
         assert.equal(harnessCalls, 64, "worker harness call count");
         assert.equal(nativeObserver, ["curl", "bash"].includes(language) ? 0 : 95, "worker observer count");
-        return { harnessCalls, nativeObserver };
+        return { harnessCalls, nativeObserver, networkHarness, networkNative };
       } finally {
         await closeServer(server);
       }
@@ -475,6 +544,9 @@ test("all six real transports: loopback TLS, routes/auth, no redirects, bounded 
     assert.equal(counts.reduce((sum, x) => sum + x.harnessCalls, 0), 384);
     assert.equal(counts.reduce((sum, x) => sum + x.nativeObserver, 0), 380);
     console.log("offline aggregate: harnessCalls=384 nativeObserver=380");
+    assert.equal(counts.reduce((sum, x) => sum + x.networkHarness, 0), 156);
+    assert.equal(counts.reduce((sum, x) => sum + x.networkNative, 0), 76);
+    console.log("networkview additions: harnessCalls=156 nativeObserver=76");
   } finally {
     // Only this invocation's exclusively owned directory, after all workers settle.
     await rm(root, { recursive: true, force: true });

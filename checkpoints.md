@@ -3298,6 +3298,51 @@ The 6,151 preview entries and 26 operational targets are not the active
 
 ## Safety and completion controls
 
+### CP-28 — Network-view default Boolean read (Pass18)
+
+- Continued from `8a503ae5`; selected a bounded read on another object rather
+  than expanding numeric mutations. Exact opt-in `networkview-default`, index6:
+  `/wapi/v2.14/networkview?is_default=true&_max_results=2&_return_fields=is_default`.
+  Exactlyone actualBooltrue row; only projected field and optional ignoredref.
+  Names not requested, refs/rawbodies not emitted. No fallback/retry.
+- Parent inspected manual `networkview.html274–293`, SHA
+  `4e090f834485583a0418a06b0dde214fc91df2364c26eaae42bccd75ac75ec0f`;
+  defaultview/Bool/equality/nonwritable documented. Retained schema artifact
+  `schema-inventory-1796776919832-9c944c68-3c23-4fcd-807a-78f08a35b401.json`,
+  SHA `6c163bec210d10abdf391f46b4eae362432a9f7b809f6715bf526ac1d5945f89`:
+  schemaHTTP200, bool/r/s/equality. Metadata not behavior. Explorer initially
+  mistook ignored-glob absence for missing evidence; corrected using exact
+  directory listing and descriptor inspection. No missing-evidence inference retained.
+- Seven existing harness/native/test files changed; dependency pins, write
+  runners, activecontract and baseline/previous routes unchanged. Python,
+  PowerShell, Go, Rust independently guard index6; strict PowerShell parser/
+  disposal retained. Bash/cURL still share transport/Node decoding.
+- Focused harness11/11, offline4/4 and offline Go/Rust prepare passed.
+  Historical384harness/380native scenarios preserved; added156harness/76native
+  observations, counted separately, notHTTPcounts. Direct-child malformed/
+  truncated/type/value/count/key tests reject before output; loopback covers
+  route/auth/redaction/no redirects/deadline/cap/TLS.
+- Parent reconciled actual diffs, normalized indentation, then ran
+  `npm run provenance:generate`, `npm test`, `npm run validate` and
+  `git diff --check`, all exit0. Exact eight-path scope included seven source/
+  test files plus generatedprovenance. No dependencies/activecontract/write edits.
+- ONE authorized serial six-GET batch, CLI
+  `node scripts/live-read-parity/harness.mjs --run --case networkview-default`,
+  used native helper version2.14 and scoped fixed-target TLS exception.
+  Allsix HTTP200, exactlyone booltrue row each, sanitizedsummaries identical.
+  Independent method/status/count/language/summary comparison passed.
+  LowercaseURItrue accepted here, not manual-specifiedspelling.
+- No mutations or cleanup refresh; latest93absent/21runs remains priorSRV
+  observation. No othernetworkviews/fields/falsequery/write/SDK/adoption/general
+  decoder claim. Active2.13.7/operationalblocks/separateapprovals unchanged.
+- Evidence: `LIVE_READ_PARITY.md`; ignored `cp-networkview-default-{source-proof,
+  integrated-checks,scope-proof,live,independent-proof}.nuon`; focused logs
+  `new/test-results/live-read-parity/pass18-*.log`.
+- Completion lookup:
+  `git log -1 --format='%h %s' --grep='verify bounded networkview default reads'`.
+- Closing configuredlint/secrets/provenance/whitespace checks all exit0;
+  `cp-networkview-default-closing-checks.nuon`. No further live requests.
+
 Before writes, confirm the authorized target/version, exact operation profile,
 existing permissions/prerequisites, noncollision, scoped pre-state, ownership,
 intent persistence, cleanup ordering, rollback and fixed request budget.

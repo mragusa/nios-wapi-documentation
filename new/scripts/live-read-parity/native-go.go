@@ -52,6 +52,8 @@ func requestSpec(env func(string) string) (*http.Request, bool, error) {
 		}
 	case "5":
 		route = "/wapi/v2.14/view?name=" + url.QueryEscape(view) + "&_max_results=2&_return_fields=name,max_cache_ttl,use_max_cache_ttl"
+	case "6":
+		route = "/wapi/v2.14/networkview?is_default=true&_max_results=2&_return_fields=is_default"
 	default:
 		return nil, false, bad
 	}
@@ -98,7 +100,7 @@ func main() {
 		os.Exit(1)
 	}
 	index := os.Getenv("WAPI_READ_INDEX")
-	if status == 200 && (index == "2" || index == "3" || index == "4" || index == "5") {
+	if status == 200 && (index == "2" || index == "3" || index == "4" || index == "5" || index == "6") {
 		view := os.Getenv("WAPI_LAB_VIEW")
 		if view == "" {
 			view = "default"
@@ -108,13 +110,25 @@ func main() {
 			os.Exit(1)
 		}
 		rows, ok := value.([]any)
-		if !ok || len(rows) > 1 || ((index == "2" || index == "5") && len(rows) != 1) {
+		if !ok || len(rows) > 1 || ((index == "2" || index == "5" || index == "6") && len(rows) != 1) {
 			os.Exit(1)
 		}
 		for _, item := range rows {
 			row, ok := item.(map[string]any)
 			if !ok {
 				os.Exit(1)
+			}
+			if index == "6" {
+				flag, ok := row["is_default"].(bool)
+				if !ok || !flag {
+					os.Exit(1)
+				}
+				for key := range row {
+					if key != "is_default" && key != "_ref" {
+						os.Exit(1)
+					}
+				}
+				continue
 			}
 			name, nameOK := row["name"].(string)
 			if index == "5" {

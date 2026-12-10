@@ -34,6 +34,8 @@ fn perform() -> Result<(), ()> {
                 ("is_default", if get("WAPI_READ_INDEX") == "3" { "true" } else { "false" })]),
         "5" => client.get("https://10.113.21.86/wapi/v2.14/view")
             .query(&[("name", view.as_str()), ("_max_results", "2"), ("_return_fields", "name,max_cache_ttl,use_max_cache_ttl")]),
+        "6" => client.get("https://10.113.21.86/wapi/v2.14/networkview")
+            .query(&[("is_default", "true"), ("_max_results", "2"), ("_return_fields", "is_default")]),
         _ => return Err(()),
     };
     let response = request.basic_auth(user, Some(password)).send().map_err(|_| ())?;
@@ -43,12 +45,18 @@ fn perform() -> Result<(), ()> {
         response.take(CAP + 1).read_to_end(&mut bytes).map_err(|_| ())?;
         if bytes.len() as u64 > CAP { return Err(()); }
         let index = get("WAPI_READ_INDEX");
-        if matches!(index.as_str(), "2" | "3" | "4" | "5") {
+        if matches!(index.as_str(), "2" | "3" | "4" | "5" | "6") {
             let value = serde_json::from_slice::<serde_json::Value>(&bytes).map_err(|_| ())?;
             let items = value.as_array().ok_or(())?;
-            if items.len() > 1 || (matches!(index.as_str(), "2" | "5") && items.len() != 1) { return Err(()); }
+            if items.len() > 1 || (matches!(index.as_str(), "2" | "5" | "6") && items.len() != 1) { return Err(()); }
             for row in items {
                 let item = row.as_object().ok_or(())?;
+                if index == "6" {
+                    if item.get("is_default").and_then(|value| value.as_bool()) != Some(true)
+                        || item.keys().any(|key| !matches!(key.as_str(), "is_default" | "_ref"))
+                    { return Err(()); }
+                    continue;
+                }
                 if index == "5" {
                     let ttl = item.get("max_cache_ttl").and_then(|value| value.as_f64()).ok_or(())?;
                     if item.get("name").and_then(|value| value.as_str()) != Some(view.as_str())

@@ -1,5 +1,57 @@
 # Bounded Six-Language Live Reads
 
+## Additional network-view Boolean read
+
+The opt-in `--case networkview-default` adds one GET per language:
+
+```text
+/wapi/v2.14/networkview?is_default=true&_max_results=2&_return_fields=is_default
+```
+
+One authorized six-path batch returned six HTTP200 responses with matching
+sanitized summaries: exactly one object, `is_default` an actual Boolean `true`.
+Names are not requested; references and raw bodies are never emitted.
+Only `is_default` and optional ignored `_ref` keys are admitted.
+Missing, false, mistyped, extra-field, malformed or multiple-row responses fail
+without retry or fallback. Baseline requests and existing cases are unchanged.
+
+Preserved WAPI2.14 `networkview.html:274–293` documents a default network view,
+Boolean type, exact equality search and non-writable/non-updatable status.
+Manual SHA-256:
+`4e090f834485583a0418a06b0dde214fc91df2364c26eaae42bccd75ac75ec0f`.
+Retained schema batch
+`schema-inventory-1796776919832-9c944c68-3c23-4fcd-807a-78f08a35b401.json`
+SHA-256:
+`6c163bec210d10abdf391f46b4eae362432a9f7b809f6715bf526ac1d5945f89`
+observed schema HTTP200 and `bool`, `r`/`s`, `=` metadata for this field.
+That metadata alone does not prove behavior. Lowercase URI `true` was accepted
+in this batch; the inspected manual does not specify its literal spelling.
+
+Python, PowerShell, Go and Rust independently guard this response before
+emitting private response bytes to the outer validator. PowerShell retains
+strict `JsonDocument` parsing/disposal; Rust retains the approved offline parser
+pin. Bash/cURL still share cURL transport and Node decoding: this is not six
+independent decoders or SDK/generated-example adoption.
+
+Offline additions cover156harness invocations and76direct-native observations,
+including rejection, route/auth checks, redaction, TLS, redirect, size and
+deadline controls. Historical384harness/380native cases remain separately
+counted and passing. Full tests, validation, provenance and scope checks passed.
+These are scenario counts, not HTTP request counts.
+
+Ignored evidence under `new/test-results/lab-validation/`:
+`cp-networkview-default-source-proof.nuon`,
+`cp-networkview-default-integrated-checks.nuon`,
+`cp-networkview-default-scope-proof.nuon`,
+`cp-networkview-default-live.nuon`,
+`cp-networkview-default-independent-proof.nuon`.
+Focused lane logs are `new/test-results/live-read-parity/pass18-*.log`.
+
+This pass made no mutations and did not refresh the earlier93identity/21run
+cleanup observation. Other network views/fields, false searches, writes and
+general parser equivalence remain untested. Fixed-target TLS exception,
+operational blocks and active2.13.7 remain unchanged.
+
 ## Original root/name-only outcome
 
 All twelve authorized reads against `10.113.21.86`, WAPI 2.14, completed with

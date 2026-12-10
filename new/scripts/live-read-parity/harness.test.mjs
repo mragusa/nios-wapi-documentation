@@ -9,6 +9,39 @@ const env = { PATH: process.env.PATH, WAPI_HOST: HOST, WAPI_USERNAME: "offline-u
 const wire = body => Buffer.from(JSON.stringify(body) + "\n200");
 const schema = { requested_version: "2.14", supported_objects: ["grid", "network"] };
 
+test("networkview default: strict shape, isolated index six, sanitized summary", async () => {
+  const row = { is_default: true, _ref: "private-ref" };
+  const summary = summarize(wire([row]), 6, env.WAPI_LAB_VIEW);
+  assert.equal(summary.route, "/wapi/v2.14/networkview");
+  assert.deepEqual(summary.query, { is_default: "true", _max_results: "2", _return_fields: "is_default" });
+  assert.equal(summary.count, 1);
+  assert.equal(summary.isDefault, true);
+  assert.equal(summary.exactViewMatched, undefined);
+  assert.ok(!JSON.stringify(summary).includes("private-ref"));
+  for (const body of [[], [row, row], row, null, [null], [[]], [1], [{}],
+    ...[false, "true", 1, 0, null, [], {}].map(is_default => [{ is_default }]),
+    [{ ...row, name: "private-secret" }]]) {
+    assert.throws(() => summarize(wire(body), 6, env.WAPI_LAB_VIEW));
+  }
+  assert.throws(() => summarize(Buffer.from('[{"is_default":true}\n200'), 6, env.WAPI_LAB_VIEW));
+  for (const language of ["curl", "bash", "python", "powershell", "go", "rust"]) {
+    const indices = [];
+    const result = await runLanguage(language, env, async (_command, _args, options) => {
+      indices.push(options.env.WAPI_READ_INDEX);
+      return { ok: true, bytes: wire([row]) };
+    }, "networkview-default");
+    assert.equal(result.outcome, "passed");
+    assert.deepEqual(indices, ["6"]);
+  }
+  const spec = invocation("curl", env, 6);
+  assert.ok(spec.input.includes(routes(env.WAPI_LAB_VIEW)[6]));
+  const cli = await boundedProcess("node", [`${ROOT}/harness.mjs`, "--case", "networkview-default"], { env: safeEnv(process.env) });
+  assert.equal(cli.ok, true);
+  const dry = JSON.parse(cli.bytes);
+  assert.equal(dry.totalRequests, 6);
+  assert.equal(dry.requestsPerLanguage, 1);
+});
+
 test("cache TTL readback: decoded uint and boolean guards, one isolated request, redaction", async () => {
   const item = { name: env.WAPI_LAB_VIEW, max_cache_ttl: 604800, use_max_cache_ttl: true, _ref: "private-ref" };
   for (const ttl of [0, 604800, 4294967295]) for (const flag of [false, true]) {
@@ -116,7 +149,8 @@ test("fixed target/version credentials and closed environment", () => {
     "/wapi/v2.14/view?name=x%26z&_max_results=2&_return_fields=name,is_default",
     "/wapi/v2.14/view?name=x%26z&is_default=true&_max_results=2&_return_fields=name,is_default",
     "/wapi/v2.14/view?name=x%26z&is_default=false&_max_results=2&_return_fields=name,is_default",
-    "/wapi/v2.14/view?name=x%26z&_max_results=2&_return_fields=name,max_cache_ttl,use_max_cache_ttl"]);
+    "/wapi/v2.14/view?name=x%26z&_max_results=2&_return_fields=name,max_cache_ttl,use_max_cache_ttl",
+    "/wapi/v2.14/networkview?is_default=true&_max_results=2&_return_fields=is_default"]);
 });
 
 test("scalar case: strict boolean shape, one request per language and closed selectors", async () => {
@@ -135,7 +169,7 @@ test("scalar case: strict boolean shape, one request per language and closed sel
     Array(2).fill({ name: env.WAPI_LAB_VIEW, is_default: true })]) {
     assert.throws(() => summarize(wire(value), 2, env.WAPI_LAB_VIEW));
   }
-  for (const index of [-1, 6, "2", undefined]) {
+  for (const index of [-1, 7, "2", undefined]) {
     assert.throws(() => invocation("curl", env, index));
     assert.throws(() => safeEnv(env, index === undefined ? null : index));
     assert.throws(() => summarize(wire([]), index, env.WAPI_LAB_VIEW));
@@ -158,7 +192,7 @@ test("scalar case: strict boolean shape, one request per language and closed sel
 });
 
 test("CLI dry runs and unknown/duplicate flags never preflight", async () => {
-  for (const args of [[], ["--case", "view-scalar"], ["--case", "view-boolean-search"], ["--case", "view-cache-ttl"]]) {
+  for (const args of [[], ["--case", "view-scalar"], ["--case", "view-boolean-search"], ["--case", "view-cache-ttl"], ["--case", "networkview-default"]]) {
     const result = await boundedProcess(process.execPath, [`${ROOT}/harness.mjs`, ...args], { env: safeEnv(env) });
     assert.equal(result.ok, true);
     const value = JSON.parse(result.bytes);

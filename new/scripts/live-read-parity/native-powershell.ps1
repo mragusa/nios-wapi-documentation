@@ -4,7 +4,7 @@ try {
     if ($env:WAPI_HOST -cne '10.113.21.86' -or ($env:WAPI_VERSION -and $env:WAPI_VERSION -cne '2.14')) { throw 'config' }
     if (!$env:WAPI_USERNAME -or !$env:WAPI_PASSWORD -or $env:WAPI_USERNAME.Contains(':') -or
         ($env:WAPI_USERNAME + $env:WAPI_PASSWORD) -match "[`r`n`0]") { throw 'config' }
-    if ($env:WAPI_READ_INDEX -cnotin @('0','1','2','3','4','5')) { throw 'config' }
+    if ($env:WAPI_READ_INDEX -cnotin @('0','1','2','3','4','5','6')) { throw 'config' }
     if ($env:WAPI_ALLOW_INSECURE_TLS -and $env:WAPI_ALLOW_INSECURE_TLS -cnotin @('0','1')) { throw 'config' }
     $view = if ($env:WAPI_LAB_VIEW) { $env:WAPI_LAB_VIEW } else { 'default' }
     if ($view.Length -gt 256 -or $view -match '[\x00-\x1f\x7f]') { throw 'config' }
@@ -15,6 +15,7 @@ try {
     if ($env:WAPI_READ_INDEX -ceq '5') { $route += ',max_cache_ttl,use_max_cache_ttl' }
     if ($env:WAPI_READ_INDEX -ceq '3') { $route += '&is_default=true' }
     if ($env:WAPI_READ_INDEX -ceq '4') { $route += '&is_default=false' }
+    if ($env:WAPI_READ_INDEX -ceq '6') { $route = '/wapi/v2.14/networkview?is_default=true&_max_results=2&_return_fields=is_default' }
     $handler = [System.Net.Http.HttpClientHandler]::new()
     $handler.AllowAutoRedirect = $false
     $handler.UseProxy = $false
@@ -42,16 +43,23 @@ try {
             $memory.Write($buffer, 0, $count)
         }
         $bytes = $memory.ToArray()
-        if ($env:WAPI_READ_INDEX -cin @('2','3','4','5')) {
+        if ($env:WAPI_READ_INDEX -cin @('2','3','4','5','6')) {
             $text = [Text.UTF8Encoding]::new($false, $true).GetString($bytes)
             $document = [System.Text.Json.JsonDocument]::Parse($text)
             try {
                 $root = $document.RootElement
                 if ($root.ValueKind -ne [System.Text.Json.JsonValueKind]::Array) { throw 'body' }
                 if ($root.GetArrayLength() -gt 1 -or
-                    ($env:WAPI_READ_INDEX -cin @('2','5') -and $root.GetArrayLength() -ne 1)) { throw 'body' }
+                    ($env:WAPI_READ_INDEX -cin @('2','5','6') -and $root.GetArrayLength() -ne 1)) { throw 'body' }
                 foreach ($row in $root.EnumerateArray()) {
                     if ($row.ValueKind -ne [System.Text.Json.JsonValueKind]::Object) { throw 'body' }
+                    if ($env:WAPI_READ_INDEX -ceq '6') {
+                        if ($row.GetProperty('is_default').ValueKind -ne [System.Text.Json.JsonValueKind]::True) { throw 'body' }
+                        foreach ($property in $row.EnumerateObject()) {
+                            if ($property.Name -cnotin @('is_default', '_ref')) { throw 'body' }
+                        }
+                        continue
+                    }
                     $name = $row.GetProperty('name')
                     if ($env:WAPI_READ_INDEX -ceq '5') {
                         $ttl = $row.GetProperty('max_cache_ttl')
