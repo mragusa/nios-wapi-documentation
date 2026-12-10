@@ -7,7 +7,7 @@ import { assertLockRoot, withLabWriterLock } from "./lab-writer-lock.mjs";
 const fail = code => { throw Object.assign(new Error(code), { code }); };
 const safeCode = error => /^[A-Z_]{1,64}$/.test(error?.code ?? "") ? error.code : "AUDIT_FAILED";
 const validId = id => typeof id === "string" && /^[a-z0-9]{8,32}$/.test(id);
-const types = new Set(["zone_auth", "zone_rp", "record:a", "record:aaaa", "record:cname", "record:mx", "record:txt", "record:srv", "record:host", "record:rpz:cname", "record:rpz:a"]);
+const types = new Set(["zone_auth", "zone_rp", "record:a", "record:aaaa", "record:cname", "record:mx", "record:txt", "record:srv", "record:caa", "record:host", "record:rpz:cname", "record:rpz:a"]);
 
 // Independently rejects mutation even when the underlying transport is injected.
 export function getOnlyTransport(transport) {

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### CP-07 - Disabled owned CAA creation/readback/deletion
+
+- Added an explicit two-identity CAA case; both zone and record disabled, immutable ownership, no PUTs or ceiling increase.
+- One 16-request live run passed; independent audit observed 95 identities absent across 22 runs, zero unresolved.
+- Full checks and historical-test proof passed. No DNS nonpublication, CA enforcement, update or multilingual-write claim. NS creation remains deferred.
+
 ### CP-28 - Bounded network-view string-array reads
 
 - Added opt-in `networkview-dns-views`, with four native array guards and count-only output.

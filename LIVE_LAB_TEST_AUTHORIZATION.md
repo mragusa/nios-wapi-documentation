@@ -1,5 +1,20 @@
 # Live Lab Testing Authorization and Boundaries
 
+## Latest bounded CAA observation
+
+The [disabled owned CAA case](OWNED_CAA_CANARY.md) completed one 16-request
+creation/readback/deletion invocation: two POST201, zero PUTs, two DELETE200.
+Both new fixtures were created disabled and verified; ownership markers
+remained unchanged. Independent post-audit observed 95 identities absent
+across 22 runs, zero retained/unresolved.
+
+CAA has certificate-policy semantics. This covered only newly owned disabled
+fixtures under `.invalid`, not existing policy or operational enforcement.
+No DNS query, CA request, certificate issuance, restart or receiver call was
+made. API disabled readback does not prove DNS nonpublication or service
+isolation. NS creation was deferred, not tested. Existing authorization,
+operational blocks and separate approval gates below remain unchanged.
+
 ## User authorization
 
 Following clarification that the target is the WAPI 2.14 lab appliance

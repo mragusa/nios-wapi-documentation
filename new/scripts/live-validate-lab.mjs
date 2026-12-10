@@ -121,7 +121,7 @@ export function validateManifest(m) {
   const profile = m.profile ?? "standard";
   if (!["standard", "canary"].includes(profile)) fail("INVALID_PROFILE");
   const scenario = m.scenario ?? "standard";
-  if (m.canaryCase !== undefined && (m.canaryCase !== "srv" || profile !== "canary" || scenario !== "standard"))
+  if (m.canaryCase !== undefined && (!["srv", "caa"].includes(m.canaryCase) || profile !== "canary" || scenario !== "standard"))
     fail("INVALID_CANARY_CASE");
   if (profile === "canary" && scenario !== "standard") fail("INVALID_PROFILE");
   if (!SCENARIOS.includes(scenario)) fail("INVALID_SCENARIO");
@@ -134,7 +134,7 @@ export function validateManifest(m) {
   const rpIdentities = [`zone_rp|${rpSrc}`, `zone_rp|${rpDst}`,
     `record:rpz:cname|alpha.${rpSrc}`, `record:rpz:a|beta.${rpSrc}`,
     `record:rpz:cname|keep.${rpDst}`, `record:rpz:cname|alpha.${rpDst}`, `record:rpz:a|beta.${rpDst}`];
-  const identities = new Set(m.canaryCase === "srv" ? [`zone_auth|${auth}`, `record:a|alpha.${auth}`, `record:srv|_wapi._tcp.service.${auth}`] : profile === "canary" ? [`zone_auth|${auth}`, `record:a|alpha.${auth}`, `record:aaaa|beta.${auth}`, `record:cname|gamma.${auth}`, `record:mx|delta.${auth}`, `record:txt|epsilon.${auth}`] : scenario === "rpz-copy" ? rpIdentities : scenario === "authoritative-copy" ? [
+  const identities = new Set(m.canaryCase === "caa" ? [`zone_auth|${auth}`, `record:caa|owner-policy.${auth}`] : m.canaryCase === "srv" ? [`zone_auth|${auth}`, `record:a|alpha.${auth}`, `record:srv|_wapi._tcp.service.${auth}`] : profile === "canary" ? [`zone_auth|${auth}`, `record:a|alpha.${auth}`, `record:aaaa|beta.${auth}`, `record:cname|gamma.${auth}`, `record:mx|delta.${auth}`, `record:txt|epsilon.${auth}`] : scenario === "rpz-copy" ? rpIdentities : scenario === "authoritative-copy" ? [
     `zone_auth|${src}`, `zone_auth|${dst}`, `record:a|alpha.${src}`,
     `record:aaaa|beta.${src}`, `record:cname|keep.${dst}`,
     `record:a|alpha.${dst}`, `record:aaaa|beta.${dst}`
@@ -164,7 +164,7 @@ export function preflightLab(env, mode, transport) {
 // Direct callers retain their own coordination responsibility.
 export async function runLab({ env = process.env, transport, runId = newRunId(),
   mode = "dry-run", scenario = "standard", profile, canaryCase, manifest, persist = async () => {} } = {}) {
-  if (canaryCase !== undefined && canaryCase !== "srv") fail("INVALID_CANARY_CASE");
+  if (canaryCase !== undefined && !["srv", "caa"].includes(canaryCase)) fail("INVALID_CANARY_CASE");
   if (mode === "recover" && canaryCase !== undefined && canaryCase !== manifest?.canaryCase)
     fail("CANARY_CASE_MISMATCH");
   if (mode === "recover") canaryCase = manifest?.canaryCase;
@@ -175,7 +175,7 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
     fail("INVALID_PROFILE");
   if (mode === "recover") scenario = manifest?.scenario ?? "standard";
   if (!SCENARIOS.includes(scenario)) fail("INVALID_SCENARIO");
-  if (canaryCase !== undefined && (canaryCase !== "srv" || profile !== "canary" || scenario !== "standard"))
+  if (canaryCase !== undefined && (!["srv", "caa"].includes(canaryCase) || profile !== "canary" || scenario !== "standard"))
     fail("INVALID_CANARY_CASE");
   const result = { status: "dry-run", scope: "owned record CRUD and regex only; no DNS enforcement",
     checks: [], cleanup: "not-needed", tlsVerification: env.WAPI_ALLOW_INSECURE_TLS !== "1",
@@ -227,6 +227,14 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
       { object: "record:srv", methods: ["POST", "GET", "PUT", "DELETE"], count: 1 }
     ];
   }
+  if (canaryCase === "caa") {
+    result.canaryCase = canaryCase;
+    result.scope = "one disabled owned .invalid authoritative zone and one disabled CAA record; create/read/delete only";
+    result.plan = [
+      { object: "zone_auth", methods: ["POST", "GET", "DELETE"], count: 1 },
+      { object: "record:caa", methods: ["POST", "GET", "DELETE"], count: 1 }
+    ];
+  }
   preflightLab(env, mode, transport);
   if (mode === "dry-run") return result;
   if (!transport) {
@@ -257,11 +265,14 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
   const projection = type => profile === "canary" && type === "record:mx" ?
     "name,view,comment,mail_exchanger,preference" : profile === "canary" && type === "record:txt" ?
       "name,view,comment,text" : profile === "canary" && canaryCase === "srv" && type === "record:srv" ?
-        "name,view,comment,target,port,priority,weight" : fields(type);
+        "name,view,comment,target,port,priority,weight" : profile === "canary" && canaryCase === "caa" && type === "record:caa" ?
+          "name,view,comment,disable,ca_flag,ca_tag,ca_value" : fields(type);
   async function call(type, method = "GET", params = {}, data, ref) {
     if ((![...TYPES, ...COPY_TYPES, ...RPZ_COPY_TYPES].includes(type) &&
         !(profile === "canary" && ["record:mx", "record:txt"].includes(type)) &&
-        !(profile === "canary" && canaryCase === "srv" && type === "record:srv")) || !["GET", "POST", "PUT", "DELETE"].includes(method) ||
+        !(profile === "canary" && canaryCase === "srv" && type === "record:srv") &&
+        !(profile === "canary" && canaryCase === "caa" && type === "record:caa")) || !["GET", "POST", "PUT", "DELETE"].includes(method) ||
+        (type === "record:caa" && method === "PUT") ||
         (["view", "allrpzrecords"].includes(type) && (method !== "GET" || ref)) ||
         (ref && !validRef(type, ref))) fail("ROUTE_NOT_ALLOWED");
     const route = `/wapi/${VERSION}/${ref || type}?${query(params)}`;
@@ -583,7 +594,7 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
     if (String(schema.requested_version).replace(/^v/, "") !== "2.14") fail("VERSION_MISMATCH");
     const supported = new Set((schema.supported_objects || []).map(x =>
       typeof x === "string" ? x : x.name || x.object || x.type));
-    if ((canaryCase === "srv" ? ["view", "zone_auth", "record:a", "record:srv"] : profile === "canary" ? ["view", "zone_auth", "record:a", "record:aaaa", "record:cname", "record:mx", "record:txt"] : scenario === "standard" ? TYPES : scenario === "rpz-copy" ? RPZ_COPY_TYPES : COPY_TYPES).some(t => !supported.has(t))) fail("UNSUPPORTED_PREREQUISITE");
+    if ((canaryCase === "caa" ? ["view", "zone_auth", "record:caa"] : canaryCase === "srv" ? ["view", "zone_auth", "record:a", "record:srv"] : profile === "canary" ? ["view", "zone_auth", "record:a", "record:aaaa", "record:cname", "record:mx", "record:txt"] : scenario === "standard" ? TYPES : scenario === "rpz-copy" ? RPZ_COPY_TYPES : COPY_TYPES).some(t => !supported.has(t))) fail("UNSUPPORTED_PREREQUISITE");
     if (mode === "recover") { result.status = "passed"; }
     else {
       const views = decode(await call("view", "GET", { _max_results: MAX, _return_fields: "name" }));
@@ -592,7 +603,15 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
       if (candidates.length !== 1 || !validText(candidates[0].name)) fail("AMBIGUOUS_VIEW");
       m.view = candidates[0].name;
       await save();
-      if (canaryCase === "srv") {
+      if (canaryCase === "caa") {
+        const auth = `wapi-qa-${m.runId}.invalid`;
+        const zone = await create("zone_auth", auth, { disable: true });
+        const expected = { ca_flag: 0, ca_tag: "issue", ca_value: ";", disable: true };
+        const caa = await create("record:caa", `owner-policy.${auth}`, expected);
+        if (!expectedSubset(await readOwned(caa), expected)) fail("CREATE_MISMATCH");
+        if ((await readOwned(zone)).disable !== true) fail("ZONE_NOT_DISABLED");
+        result.status = "passed";
+      } else if (canaryCase === "srv") {
         const auth = `wapi-qa-${m.runId}.invalid`;
         const zone = await create("zone_auth", auth, { disable: true });
         await create("record:a", `alpha.${auth}`, { ipv4addr: "192.0.2.10" });
@@ -736,8 +755,8 @@ export async function main(args = process.argv.slice(2), env = process.env, depe
   let profile, canaryCase;
   const caseArgs = args.filter(arg => arg.startsWith("--canary-case="));
   if (caseArgs.length) {
-    if (caseArgs.length !== 1 || caseArgs[0] !== "--canary-case=srv") fail("INVALID_CANARY_CASE");
-    canaryCase = "srv";
+    if (caseArgs.length !== 1 || !["--canary-case=srv", "--canary-case=caa"].includes(caseArgs[0])) fail("INVALID_CANARY_CASE");
+    canaryCase = caseArgs[0].slice("--canary-case=".length);
     args = args.filter(arg => arg !== caseArgs[0]);
   }
   const profileArgs = args.filter(arg => arg.startsWith("--profile="));

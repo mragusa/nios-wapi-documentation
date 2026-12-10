@@ -3343,6 +3343,65 @@ The 6,151 preview entries and 26 operational targets are not the active
 
 ## Safety and completion controls
 
+### CP-07 — Disabled owned CAA subset (Pass20)
+
+- Continued from `2cc02a2a`. NS candidate deferred for unresolved address
+  structure/authoritative-server effects; no NS live request or redundant
+  schema GET. CAA local docs lacked value grammar; public primary RFC8659
+  §4.2 resolves exact `CAA 0 issue ";"`, flags0 with no issuer. RFC2606 §2
+  reserves `.invalid`; neither proves complete service isolation.
+- Parent inspected CAA requiredfields/disable source and retained HTTP200
+  metadata. Manual SHA
+  `2faf977974d30ef5999a29555e73fdb530bf6ed4bc31d933bc5bbca12104a745`;
+  schema batch SHA
+  `362ed102a5bb6ddff31bdddd823c08e77c1bb500a39b41e1851cbb6925f563e8`.
+  Metadata is not value acceptance.
+- Added closed `canaryCase:"caa"` within existing explicit canary profile:
+  exactly disabledownedzone +disabledCAA `owner-policy.<zone>`.
+  Required payload flag0/tagissue/value';'/disabletrue; extra CAA/zone reads.
+  Comments remain exactownershipmarker; NO PUT/commentmutation/fakeupdate.
+  Plan is creation/readback/deletion, not completeCRUD. Default/SRV/scenarios/
+  globaltables/dependencies/caps64+32/max6 unchanged.
+- Exactcase partialauthority includes empty/zone/CAA/both; no cross-case
+  children. Discriminator before first save, recoverderivescase, mismatch
+  failsbeforeHTTP, noPOST/PUT replay. CAAcase route admitsGET/POST/DELETEonly;
+  exactprojection name/view/comment/disable/ca_flag/ca_tag/ca_value.
+  Parenthelper unchanged (oneprefixCAA); all3protection sites retained.
+  AuditorGET-only validatesALLjournalsbeforeGET.
+- Disjoint writer lanes: runnerfocused213/fullfile298 passing; auditor26
+  passing. Parent inspected production/nativefixture/test/auditor artifacts.
+  Tests cover disabledreadbacks/exactvalues/publication/authority/partial
+  recovery actualDELETEs/stickyuncertainty/staleref/parentprotection.
+  Oracle closingreview found no blocker; explicitPUTdenialtest checksfixture,
+  productiondenial separately inspected and lifecycle/recover assertzeroPUT.
+- Parent `npm run provenance:generate`, `npm test`, `npm run validate`,
+  historicalnormalizedproof and whitespace exited0. Four source/test files
+  plus provenance only before documentation. Historical suffixbaseline51388
+  bytes/SHA `3fd101d1618e14fc9bedbc056906fa7c202d175b054ff2017bf5aecf04d145e2`,
+  current51521/SHA
+  `51a0a967d6d1f9b6044761d299d20fbc839ced91378834cdc3a76240eea2e00d`;
+  outsidefixturehelper byteidentical to2cc02a2a.
+- Fresh independent preaudit21runs93absent/0present/0unresolved. ONE explicit
+  liveinvocation exited0:16requests, twoPOST201, zeroPUT, CAAthenzoneDELETE200.
+  BothactualBoolean disabletrue/exactCAA/ownershipreadbacks passed.
+  Postaudit22runs95absent/0present/0unresolved. Parentindependent method/
+  status/order/count/disposition proof passed.
+- CAA has certificateauthorization semantics; not security-neutral.
+  Onlynewowneddisabledfixtures touched; no existingpolicy changes, DNSquery,
+  CA/certificate/receiver request or restart. APIreadback doesNOTprove
+  DNSnonpublication, CAenforcement, serviceisolation, updatecoverage,
+  allfieldranges, SDK or multilingualwrites. Active2.13.7/history/blocks/
+  scopedTLS/separateapprovals remain.
+- Result: [OWNED_CAA_CANARY.md](OWNED_CAA_CANARY.md). Ignored evidence prefix
+  `new/test-results/lab-validation/cp-owned-caa-`: source-context,
+  historical-proof, integrated-checks, cli-plan, pre-audit, invocation,
+  post-audit, independent-proof, closing-checks. Historicalproof JSON,
+  remaining NUON; focused logs `new/test-results/pass20-*.log`.
+- Completion lookup:
+  `git log -1 --format='%h %s' --grep='verify disabled owned CAA creation and cleanup'`.
+- Closing configuredlint, newCAA-note lint, secret scan, provenance and
+  whitespace checks all exited0; retained closing-checks evidence.
+
 ### CP-28 — Network-view default Boolean read (Pass18)
 
 - Continued from `8a503ae5`; selected a bounded read on another object rather

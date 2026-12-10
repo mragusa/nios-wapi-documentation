@@ -92,7 +92,8 @@ test("held writer lock refuses action without reclaiming", async () => {
 for (const [label, type, name, canaryCase] of [
   ["MX", "record:mx", "delta"],
   ["TXT", "record:txt", "epsilon"],
-  ["SRV", "record:srv", "_wapi._tcp.service", "srv"]
+  ["SRV", "record:srv", "_wapi._tcp.service", "srv"],
+  ["CAA", "record:caa", "owner-policy", "caa"]
 ]) {
 const canaryManifest = () => ({ ...manifest(), profile: "canary",
   ...(canaryCase === undefined ? {} : { canaryCase }),
@@ -201,5 +202,53 @@ test("SRV case admission validates every manifest before GET, including invalid 
     await assert.rejects(audit({ mode: "run", manifests: [first, m],
       transport: async () => { calls++; return response([]); } }));
     assert.equal(calls, 0);
+  }
+});
+
+test("CAA case rejects invalid final journals before the first GET", async () => {
+  const valid = { ...manifest(), profile: "canary", canaryCase: "caa",
+    entries: [{ type: "record:caa", name: "owner-policy.wapi-qa-abcdefgh.invalid" }] };
+  const withoutCase = { ...valid };
+  delete withoutCase.canaryCase;
+  const withoutProfile = { ...valid };
+  delete withoutProfile.profile;
+  const invalid = [
+    withoutCase, withoutProfile,
+    { ...valid, canaryCase: null },
+    { ...valid, canaryCase: "unknown" },
+    { ...valid, canaryCase: "srv" },
+    { ...valid, profile: "standard" },
+    { ...valid, owner: "foreign" },
+    { ...valid, entries: [{ ...valid.entries[0], name: "owner-policy.foreign.invalid" }] },
+    { ...valid, entries: [{ type: "record:srv", name: "_wapi._tcp.service.wapi-qa-abcdefgh.invalid" }] },
+    { ...valid, entries: [{ type: "record:a", name: "alpha.wapi-qa-abcdefgh.invalid" }] },
+    { ...valid, entries: [valid.entries[0], { ...valid.entries[0] }] },
+    { ...valid, entries: [{ ...valid.entries[0], ref: "record:txt/abc" }] }
+  ];
+  const first = { ...manifest(), runId: "ijklmnop", owner: "wapi-lab-owner:ijklmnop",
+    entries: [{ type: "zone_auth", name: "wapi-qa-ijklmnop.invalid" }] };
+  for (const m of invalid) {
+    let calls = 0;
+    await assert.rejects(audit({ mode: "run", manifests: [first, m],
+      transport: async () => { calls++; return response([]); } }));
+    assert.equal(calls, 0);
+  }
+});
+
+test("CAA case accepts empty, zone-only, CAA-only and combined partial authority", async () => {
+  const zone = manifest().entries[0];
+  const caa = { type: "record:caa", name: "owner-policy.wapi-qa-abcdefgh.invalid" };
+  for (const entries of [[], [zone], [caa], [zone, caa]]) {
+    let calls = 0;
+    const result = await audit({ mode: "run",
+      manifests: [{ ...manifest(), profile: "canary", canaryCase: "caa", entries }],
+      transport: async (_route, method, data) => {
+        calls++;
+        assert.equal(method, "GET");
+        assert.equal(data, undefined);
+        return response([]);
+      } });
+    assert.equal(calls, entries.length);
+    assert.equal(result.disposition, "OBSERVED_ABSENT");
   }
 });

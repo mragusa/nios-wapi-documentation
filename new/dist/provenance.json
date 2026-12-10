@@ -3212,7 +3212,7 @@
     ]
   },
   "generator": {
-    "treeSha256": "19aa5121d16be626fd292c99d68b9716f3e0dbff5066b85396f80a206a7c8306",
+    "treeSha256": "71bc96325f7eab9a50841fab0239f8ed52e8484f0cf2e73d8483577d09f2b56f",
     "files": [
       {
         "path": "active-copy-selector-review.test.mjs",
@@ -3321,13 +3321,13 @@
       },
       {
         "path": "audit-live-lab-disposition.mjs",
-        "sha256": "c8599c91506b8443c0ab3222812eea6b980b4b1bd1ec7e0a993f38f8666258ee",
-        "bytes": 7654
+        "sha256": "51c7bbacefb16bb697f47b0e76d98cfc1df4340182ea75cc2a5e662f7a958ce3",
+        "bytes": 7668
       },
       {
         "path": "audit-live-lab-disposition.test.mjs",
-        "sha256": "3200da2beb61f8edb34b824cfeda44e21a7f477813bf0f716d9101664d274a88",
-        "bytes": 9497
+        "sha256": "350434ff19fbc0ffaaafff01c782494e2e322bdfd33f1bd660b493f0404b1661",
+        "bytes": 11716
       },
       {
         "path": "bundle-official-openapi.mjs",
@@ -3686,13 +3686,13 @@
       },
       {
         "path": "live-validate-lab.mjs",
-        "sha256": "e4968003d323047e7a837a2ea9292083a4b0a57b073ef7acf805fc0e8511af8c",
-        "bytes": 45752
+        "sha256": "8396951a6b1e5eaab0b2fcf2537aad4e6bc63550598252de6e9a0b45c82990c4",
+        "bytes": 47196
       },
       {
         "path": "live-validate-lab.test.mjs",
-        "sha256": "3e3c8050d840f46a2092e9097ddd33e7d009af82d9f65d4781cf2393b9b679d4",
-        "bytes": 101153
+        "sha256": "f9e2d0eb29f22bd0335e1bcc5d373683d74a6f28f8b4d1793d91d5b9dd0effaf",
+        "bytes": 116639
       },
       {
         "path": "live-validate-schema.mjs",
