@@ -1,5 +1,14 @@
 # Live Lab Testing Authorization and Boundaries
 
+## Latest native Python HTTP observation
+
+The [Python transport](PYTHON_CAA_TRANSPORT.md) completed one existing
+two-fixture CAA create/read/delete case in 16 requests, with zero PUTs.
+Node retained journals, locks, ownership and recovery authority.
+Independent post-audit observed 97 absent across 23 runs, zero unresolved.
+Only new owned disabled fixtures were touched; prior CAA limits below apply.
+This is not full native-workflow, update or multilingual-write parity.
+
 ## Latest bounded CAA observation
 
 The [disabled owned CAA case](OWNED_CAA_CANARY.md) completed one 16-request

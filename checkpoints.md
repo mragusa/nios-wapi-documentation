@@ -3343,6 +3343,64 @@ The 6,151 preview entries and 26 operational targets are not the active
 
 ## Safety and completion controls
 
+### CP-28 — Native Python HTTP for owned CAA (Pass21)
+
+- Continued from `2ff242d2`. Chose one-shot child per request over persistent
+  helper framing/state. Scope: three new Python transport/helper/test files,
+  small runner/CLI gates and test registration; no dependency/read-client/
+  auditor/store/lock/globalcap/scenario changes.
+- Explicit `--transport=python` / direct transportKind selector only for
+  canary/caa/standard scenario. Unknown/duplicate/null/conflicting injection/
+  other cases reject; dry-run no helper. Recovery manifest derives context.
+  Result transport marker only, no manifest relabeling.
+- Factory and native helper independently enforce exact context/routes/
+  projections/payloads; recovery no POST, no PUT anywhere. Fixed HTTPS target,
+  explicit isolated env, no secrets argv/IPC, proxy/redirect/retry/fallback.
+  Whole HTTP15s Unix timer, parent17s kill/awaitclose; stdin16KiB/body1MiB/
+  envelope6CAP+256/stderr4KiB. Private nonJSON errors preserve HTTPstatus;
+  transport failure code only. Server-side cancellation is NOT proven.
+- Public Context7 Python http.client/signal docs checked before new APIs;
+  stable basic methods only, no experimental options/dependency install.
+  Existing user owned-lab write authorization and scoped TLS exception apply.
+- Parent found new-run CLI manifestundefined access, fixed recovery-only
+  guard; added locked-action happy-path regression. Runner304 passing;
+  full51521byte historical suffix unchanged SHA
+  `51a0a967d6d1f9b6044761d299d20fbc839ced91378834cdc3a76240eea2e00d`.
+- Native7/7 pass actual-child TLS, authority, malformed/oversize/truncated IPC,
+  nonJSON errorstatus, no redirects, trickledeadline, hardparentkill, actual
+  synchronizedEPIPE, processdeath before rejection/unlock, maxescapedbody.
+  Actual-child injected runner tests show2POST/0PUT/child-firstDELETE,
+  lostPOST/DELETE withlatecompletion, stickyuncertainty, parentprotection and
+  recovernoPOSTPUT/no duplicatefixtures. Node retains ownership authority.
+- Initial temporary-path symlink caused lock-test refusal; only test path
+  canonicalized. Parent fulltests/historical/provenance/whitespace passed,
+  validation FAILED newtest hardcodedsyntheticpassword scan. Generatedfixture
+  correction ONLYtestfile; native7/7+secretsscan passed, parent regenerated
+  provenance and reran fullvalidation/whitespace exit0. Unchanged-code full
+  test evidence retained. No scanner exception or security-control bypass.
+- Oracle closingreview conditionalGO, no remaining blockers. Exact seven-path
+  implementation scope verified before docs. Initial scope comparison mixed
+  cwd-relative untrackedpaths; corrected root-relative check passed without
+  code changes or appliance calls.
+- Freshpreaudit22runs95absent/0present/0unresolved. ONE explicit CAA Python
+  invocation exited0:16requests, twoPOST201, zeroPUT, CAAthenzoneDELETE200.
+  ExactCAA/ownership/bothdisabletrue readbacks passed.
+  Independent postaudit23runs97absent/0present/0unresolved; method/status/
+  deletionorder/count/transport/disposition proof passed.
+- Result: [PYTHON_CAA_TRANSPORT.md](PYTHON_CAA_TRANSPORT.md). NativePythonHTTP
+  creation/readback/deletion ONLYthiscase withNodesafetyorchestration. Not
+  fullynativeworkflow, updatecoverage, SDKadoption, sixlanguagewriteparity,
+  DNSnonpublication or CAenforcement. Noexistingpolicy/DNS/CA/receiver calls.
+  Active2.13.7/history/blocks/separateapprovals unchanged.
+- Ignored evidence `new/test-results/lab-validation/cp-python-caa-`:
+  historical-proof.json; integrated-checks/reconciled-checks/cli-plan/
+  scope-pre-proof/pre-audit/invocation/post-audit/independent-proof/
+  closing-checks.nuon. Initial failure excerpts not invented as separatelogs.
+- Completion lookup:
+  `git log -1 --format='%h %s' --grep='verify native Python HTTP for owned CAA'`.
+- Closing configuredlint, newnote lint, secret scan, provenance and whitespace
+  checks all exited0; retained closing-checks evidence. No further live calls.
+
 ### CP-07 — Disabled owned CAA subset (Pass20)
 
 - Continued from `2cc02a2a`. NS candidate deferred for unresolved address

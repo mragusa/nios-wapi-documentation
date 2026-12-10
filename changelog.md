@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### CP-28 - Native Python HTTP for the CAA subset
+
+- Added an opt-in one-shot Python transport, exact CAA authority and bounded private IPC; Node retains journals, locks and recovery.
+- Native failure tests cover late mutation completion, parent protection, hard timeout/EPIPE and close-before-cleanup ordering.
+- One 16-request live run passed with zero PUTs; independent audit observed 97 identities absent across 23 runs, zero unresolved. No fully native-workflow or six-language write-parity claim.
+
 ### CP-07 - Disabled owned CAA creation/readback/deletion
 
 - Added an explicit two-identity CAA case; both zone and record disabled, immutable ownership, no PUTs or ceiling increase.

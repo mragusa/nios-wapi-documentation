@@ -163,7 +163,9 @@ export function preflightLab(env, mode, transport) {
 
 // Direct callers retain their own coordination responsibility.
 export async function runLab({ env = process.env, transport, runId = newRunId(),
-  mode = "dry-run", scenario = "standard", profile, canaryCase, manifest, persist = async () => {} } = {}) {
+  mode = "dry-run", scenario = "standard", profile, canaryCase, transportKind, manifest, persist = async () => {} } = {}) {
+  if (transportKind !== undefined && transportKind !== "python") fail("INVALID_TRANSPORT");
+  if (transportKind === "python" && transport !== undefined) fail("TRANSPORT_CONFLICT");
   if (canaryCase !== undefined && !["srv", "caa"].includes(canaryCase)) fail("INVALID_CANARY_CASE");
   if (mode === "recover" && canaryCase !== undefined && canaryCase !== manifest?.canaryCase)
     fail("CANARY_CASE_MISMATCH");
@@ -177,6 +179,8 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
   if (!SCENARIOS.includes(scenario)) fail("INVALID_SCENARIO");
   if (canaryCase !== undefined && (!["srv", "caa"].includes(canaryCase) || profile !== "canary" || scenario !== "standard"))
     fail("INVALID_CANARY_CASE");
+  if (transportKind === "python" && (profile !== "canary" || canaryCase !== "caa" || scenario !== "standard"))
+    fail("INVALID_TRANSPORT");
   const result = { status: "dry-run", scope: "owned record CRUD and regex only; no DNS enforcement",
     checks: [], cleanup: "not-needed", tlsVerification: env.WAPI_ALLOW_INSECURE_TLS !== "1",
     audit: [], plan: [
@@ -235,9 +239,10 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
       { object: "record:caa", methods: ["POST", "GET", "DELETE"], count: 1 }
     ];
   }
+  if (transportKind === "python") result.transport = "python";
   preflightLab(env, mode, transport);
   if (mode === "dry-run") return result;
-  if (!transport) {
+  if (!transport && transportKind === undefined) {
     transport = createTransport({ host: HOST, username: env.WAPI_USERNAME,
       password: env.WAPI_PASSWORD, allowInsecureTls: env.WAPI_ALLOW_INSECURE_TLS === "1" });
   }
@@ -246,6 +251,11 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
   if (mode !== "recover" && canaryCase !== undefined) m.canaryCase = canaryCase;
   if (mode !== "recover" && scenario !== "standard") m.scenario = scenario;
   if (mode === "recover") validateManifest(m);
+  if (transportKind === "python") {
+    const { createPythonTransport } = await import("./live-lab-python-transport.mjs");
+    transport = createPythonTransport({ env, mode, runId: m.runId,
+      view: mode === "recover" ? m.view : env.WAPI_LAB_VIEW || "default" });
+  }
   const recoveryAuthority = new Set(mode === "recover" ? m.entries : []);
   let phase = "validation", phaseCount = 0;
   async function request(route, object, method, data, operation) {
@@ -752,7 +762,13 @@ export async function assertSafeOutput(directory, stat = lstat) {
 }
 
 export async function main(args = process.argv.slice(2), env = process.env, dependencies) {
-  let profile, canaryCase;
+  let profile, canaryCase, transportKind;
+  const transportArgs = args.filter(arg => arg.startsWith("--transport="));
+  if (transportArgs.length) {
+    if (transportArgs.length !== 1 || transportArgs[0] !== "--transport=python") fail("INVALID_TRANSPORT");
+    transportKind = "python";
+    args = args.filter(arg => arg !== transportArgs[0]);
+  }
   const caseArgs = args.filter(arg => arg.startsWith("--canary-case="));
   if (caseArgs.length) {
     if (caseArgs.length !== 1 || !["--canary-case=srv", "--canary-case=caa"].includes(caseArgs[0])) fail("INVALID_CANARY_CASE");
@@ -774,6 +790,10 @@ export async function main(args = process.argv.slice(2), env = process.env, depe
   if (canaryCase !== undefined && (scenario !== "standard" ||
       (mode !== "recover" ? profile !== "canary" : profile !== undefined && profile !== "canary")))
     fail("INVALID_CANARY_CASE");
+  if (transportKind === "python" && (scenario !== "standard" ||
+      (mode !== "recover" ? profile !== "canary" || canaryCase !== "caa" :
+        (profile !== undefined && profile !== "canary") || (canaryCase !== undefined && canaryCase !== "caa"))))
+    fail("INVALID_TRANSPORT");
   if (args.length > (mode === "recover" ? 2 : 1)) fail("INVALID_ARGUMENTS");
   let runId = newRunId();
   if (mode === "recover") {
@@ -805,10 +825,15 @@ export async function main(args = process.argv.slice(2), env = process.env, depe
       fail("PROFILE_MISMATCH");
     if (canaryCase !== undefined && mode === "recover" && canaryCase !== manifest.canaryCase)
       fail("CANARY_CASE_MISMATCH");
-    return runner({ mode, scenario, profile, ...(canaryCase === undefined ? {} : { canaryCase }), env, runId, manifest,
+    if (transportKind === "python" && mode === "recover" && ((manifest.profile ?? "standard") !== "canary" ||
+        manifest.canaryCase !== "caa" || (manifest.scenario ?? "standard") !== "standard"))
+      fail("INVALID_TRANSPORT");
+    return runner({ mode, scenario, profile, ...(canaryCase === undefined ? {} : { canaryCase }),
+      ...(transportKind === undefined ? {} : { transportKind }), env, runId, manifest,
       persist: createArtifactStore(directory, check) });
   };
-  const result = mode === "dry-run" ? await runner({ mode, scenario, profile, ...(canaryCase === undefined ? {} : { canaryCase }), env, runId }) :
+  const result = mode === "dry-run" ? await runner({ mode, scenario, profile, ...(canaryCase === undefined ? {} : { canaryCase }),
+    ...(transportKind === undefined ? {} : { transportKind }), env, runId }) :
     await withLabWriterLock(root, action, { report: code => console.error(code) });
   console.log(JSON.stringify(result));
   if (["failed", "blocked", "inconclusive"].includes(result.status)) process.exitCode = 1;
