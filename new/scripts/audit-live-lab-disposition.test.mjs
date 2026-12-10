@@ -89,11 +89,13 @@ test("held writer lock refuses action without reclaiming", async () => {
   assert.equal(actions, 0);
 });
 
-for (const [label, type, name] of [
+for (const [label, type, name, canaryCase] of [
   ["MX", "record:mx", "delta"],
-  ["TXT", "record:txt", "epsilon"]
+  ["TXT", "record:txt", "epsilon"],
+  ["SRV", "record:srv", "_wapi._tcp.service", "srv"]
 ]) {
 const canaryManifest = () => ({ ...manifest(), profile: "canary",
+  ...(canaryCase === undefined ? {} : { canaryCase }),
   entries: [{ type, name: `${name}.wapi-qa-abcdefgh.invalid` }] });
 
 test(`canary ${label} exact identity uses GET-only identity projection; absence and presence dispositions`, async () => {
@@ -172,3 +174,32 @@ test(`invalid ${label} manifests are rejected before any request, including stan
   }
 });
 }
+
+test("SRV case admission validates every manifest before GET, including invalid final journals", async () => {
+  const valid = { ...manifest(), profile: "canary", canaryCase: "srv",
+    entries: [{ type: "record:srv", name: "_wapi._tcp.service.wapi-qa-abcdefgh.invalid" }] };
+  const withoutCase = { ...valid };
+  delete withoutCase.canaryCase;
+  const withoutProfile = { ...valid };
+  delete withoutProfile.profile;
+  const invalid = [
+    withoutCase, withoutProfile,
+    { ...valid, canaryCase: null },
+    { ...valid, canaryCase: "unknown" },
+    { ...valid, profile: "standard" },
+    { ...valid, owner: "foreign" },
+    { ...valid, entries: [{ ...valid.entries[0], name: "_wapi._tcp.service.foreign.invalid" }] },
+    { ...valid, entries: [{ type: "record:mx", name: "delta.wapi-qa-abcdefgh.invalid" }] },
+    { ...valid, entries: [{ type: "record:txt", name: "epsilon.wapi-qa-abcdefgh.invalid" }] },
+    { ...valid, entries: [valid.entries[0], { ...valid.entries[0] }] },
+    { ...valid, entries: [{ ...valid.entries[0], ref: "record:a/abc" }] }
+  ];
+  const first = { ...manifest(), runId: "ijklmnop", owner: "wapi-lab-owner:ijklmnop",
+    entries: [{ type: "zone_auth", name: "wapi-qa-ijklmnop.invalid" }] };
+  for (const m of invalid) {
+    let calls = 0;
+    await assert.rejects(audit({ mode: "run", manifests: [first, m],
+      transport: async () => { calls++; return response([]); } }));
+    assert.equal(calls, 0);
+  }
+});

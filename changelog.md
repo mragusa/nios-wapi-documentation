@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### CP-07 - Closed SRV canary subset
+
+- Added explicit three-fixture SRV case within the existing canary profile/limits, preserving default/historical authority and recovery behavior.
+- Fixed exact nested-SRV parent protection at all three cleanup sites; full tests/validation/provenance and normalized historical-test proof passed.
+- Actual26-request run passed port-only8443→9443/readback and cleanup; independent post-audit observed93identities absent across21runs, zero unresolved. No DNS/service/selection/range or multilingual-write claim.
+
 ### Offline matrix throughput
 
 - Isolated and parallelized six test-only language workers while retaining all case definitions, assertions and deadlines; production code and live ordering unchanged.

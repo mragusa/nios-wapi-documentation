@@ -64,6 +64,7 @@ Historical completed phases below do not imply complete operational review.
 | Verify Boolean search behavior | CP-28 | Eighteen read-only GET200s agree on anchor/matching/empty complement `[1,1,0]`; lowercase literals observed only, no general search/snapshot claim |
 | Verify uint/use-flag reads | CP-28 | Six exact-view GET200s agree on TTL604800/flagfalse with native guards; loopback bounds only, no effective-cache/inheritance/range-write claim |
 | Improve offline matrix throughput | CP-28 | Isolated concurrent language workers retain384harness/380native cases; observed123s→58s, no production or live changes |
+| Verify closed SRV subset | CP-07 | Three fixtures under existing ceiling, port-only update and nested-parent protection; actual26requests, independent absence93/21runs; no DNS/service claim |
 | Independent evidence lanes | CP-09/10/11/14/15 | Bounded operational, schema, Java and evidence investigations; unknowns and approval requirements explicit |
 | Safe live expansion | CP-04-07 / CP-12/13 / CP-23-28 | Scenario-specific preflight, representative tests and independent cleanup; no disruptive operations by default |
 | Controlled corrections | CP-08 / CP-10-ACTIVE-01 / CP-29/30 | Exact approval before source-backed contract changes; preserve snapshots and version boundaries |

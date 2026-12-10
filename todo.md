@@ -34,6 +34,7 @@ not exhaustive API or operational verification.
 | CP-07-CNAME-01 | Verified | Owned CNAME CRUD/retarget/readback, independent absence79/18runs; resolution/target-existence-policy/chains/TTL/search and multilingual writes remain open |
 | CP-07-MX-01 | Verified | Owned MX CRUD/preference API readback, independent absence84/19runs; mail/selection/range/TTL/search and multilingual writes remain open |
 | CP-07-TXT-01 | Verified | Owned TXT literal CRUD/readback, independent absence90/20runs; DNS/encoding/quoting/substring/size/TTL/search and multilingual writes remain open |
+| CP-07-SRV-01 | Verified | Closed3fixture SRV port CRUD/readback and nested-parent recovery protection; independent absence93/21runs. DNS/service/selection/ranges/multilingual writes remain open |
 | CP-06-ATOMIC-01 | Committed | 90 lab/store and 35 proposal tests, canonical historical replay, full tests/build/validation passed; locate commit by checkpoint ID. Pair/concurrency/durability gaps keep broader CP-06 open; no new live authorization |
 | CP-06-LOCK-01 | Committed | 100 lab/store/lock tests, full tests/build/historical replay/inventories passed; validation passed after replacing scanner-flagged synthetic literals without changing scanner rules. Locate commit by checkpoint ID. No stale reclaim, distributed locking or live expansion |
 | CP-06-POLICY-01 | Committed | Seven new policy cases; all 107 lab/store/lock tests and Markdown/secret/provenance/whitespace checks passed. No production changes; locate commit by checkpoint ID. Stop hardening here; broader CP-06 remains open |

@@ -908,6 +908,17 @@ Observed matrix duration fell from the earlier ~123 seconds to ~58 seconds,
 not a controlled benchmark or CI guarantee. No appliance calls were made
 during this test-only cleanup.
 
+### Closed SRV canary subset
+
+[The separate SRV case](../OWNED_SRV_CANARY.md) uses three owned fixtures
+instead of increasing the default six-entry ceiling. New runs require
+`--profile=canary --canary-case=srv`; the dry-run remains offline.
+One26-request live invocation passed a port-only8443→9443 update, unchanged
+target/priority/weight and disabled-parent checks. Independent post-audit
+observed93identities absent across21runs, zero retained/unresolved.
+An exact-case parent helper protects the actual zone for nested SRV names.
+No DNS/service connection, selection behavior or multilingual-write claim.
+
 The separate [notification/endpoint schema batch](../ENDPOINT_SCHEMA_LAB_REVIEW.md)
 returned five HTTP200 responses and 89 top-level field names. Its three
 endpoint log-level declarations contain ERROR/WARNING/INFO/DEBUG, without

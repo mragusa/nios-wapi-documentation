@@ -92,7 +92,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-06-ATOMIC-01 | Avoid interrupted in-place JSON replacement | P1 | Committed | Per-file only; locate commit by checkpoint ID | M |
 | CP-06-LOCK-01 | Reject overlapping cooperating CLI batches | P1 | Committed | Global local-output lock; locate commit by checkpoint ID | M |
 | CP-06-POLICY-01 | Establish manifest authority and snapshot limits | P1 | Committed | Documentation and synthetic tests only; locate commit by checkpoint ID | M |
-| CP-07 | Validate missing representative CRUD | P1 | In progress | Owned A updates and AAAA/CNAME/MX/TXT CRUD/readback verified; other fields/values/families and multilingual writes open | L |
+| CP-07 | Validate missing representative CRUD | P1 | In progress | Owned record CRUD plus closed SRV subset verified; other fields/values/families, service behavior and multilingual writes open | L |
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
 | CP-10 | Disposition three remaining 2.14 enum nodes | P1 | In progress | Copy evidence available; restart remains non-executing | M |
@@ -3223,6 +3223,78 @@ The 6,151 preview entries and 26 operational targets are not the active
   protected production/source/contract/dependency paths unchanged. Evidence:
   `cp-matrix-parallel-final-doc-checks.nuon`. Reviewed test implementation
   unchanged after passing full checks, counters and cleanup proof.
+
+## CP-07 — Closed SRV canary subset and nested-parent protection
+
+- Continued from `0396e8f2`. Defaultcanaryceiling6 full; added CLOSEDoptional
+  canaryCase="srv" within sameprofile/journal, NOTnewscenario/framework/cap.
+  Newruns require explicit --profile=canary --canary-case=srv; no impliedprofile.
+  Exactly3identities: disabledownedzone,alphaA192.0.2.10, nestedSRV
+  _wapi._tcp.service.<auth> targetalpha/port8443/priority10/weight20.
+  OnePUTONLYport9443; extraownedread unchangedtarget/priority/weight and
+  finaldisabledzone assertion. CleanupSRV/A/zone.
+- Onlyundefined meanslegacy; null/unknown/crossprofile/scenario/case/foreign/
+  duplicate invalid beforeHTTP. Newmanifestdiscriminator beforeFIRSTsave,
+  includingemptyintent. Partialjournals valid allowlist subsets; no missing
+  fixturecreation authority. Recoverderivescasefrommanifest; explicitmismatch
+  rejects CLI/direct beforeHTTP. Historicaldefault2..6manifests unchanged.
+  AuditoradmitsSRV onlyaftersharedvalidation, remainingGET-only.
+- Oracle designfoundrealBLOCKER: first-label parent derivation at3cleanupsites
+  misidentifiednestedSRVparent. AddedONEnarrowexactcaseSRVidentity→auth helper
+  usedatALL3sites; legacyfallbackunchanged. Lost/malformedPOST/PUT/DELETE,
+  failedcleanup andpublication faults protectACTUALzone throughrecover.
+  No generaldependency framework. Artifactreplacement stillper-fileatomic,
+  notmanifest/resulttransaction or powerloss/durabilityguarantee.
+- Parent primaryrecord.srv.html349–415/453–475/554–575: all5fieldsrequired,
+  name/targetFQDNstrings,threeuints0..65535. SHA
+  `a7873dfde22446ed7b991808fb65b301491228cca000c287ccb03c1721548b08`.
+  ZoneAuthsourceSHA
+  `7df6eaa2964228de33380f7eac3e260b4108661aba2c3d1f8f05162a590843ce`.
+  PreservedordinarySRVHTTP200metadatajoined, writable/readablefields.
+  ParentfetchedRFC2782primary: _Service._Proto.Name/localidentifiers;
+  A-targetnotaliasownedfixture. DTC/cloudsearchsnippets NOTordinaryAPIproof;
+  vendorHTMLfetchreturnedindex. Exactowneracceptance wasprobeoutcome, not
+  sourcedguarantee. Noalternateowner/retry onrejection.
+- Disjoint runner/auditor lanes. Specialist runner175focused canary/SRV,
+  fullfile260 passed. Auditor reported pre-integrationexit1,16/20 due shared
+  validatornotlanded; no rawfailurelog produced. Parentafterreconciliation
+  focused `node --test scripts/audit-live-lab-disposition.test.mjs` exited0,
+  20/20passed. CLIexplicitSRVdryplan exited0 withthreeidentities/noAPUT.
+- Parent full `npm test`, `npm run validate`, `npm run provenance:generate`,
+  four-file scope and normalized historicaltestproof exited0.
+  Baseline `0396e8f2deeed2a6e8bf2304284342f56403ddda` suffix51256bytes/SHA
+  `e2bad426961ea66def1c8e02189877bf419361342de201533a85697017764861`;
+  current51388bytes/SHA
+  `3fd101d1618e14fc9bedbc056906fa7c202d175b054ff2017bf5aecf04d145e2`.
+  Onlyfixturehelper span differs afterCLIanchor; allsurroundinghistorical
+  assertions/helperbytes identical. No native/SDK/dependency/active-schema edits.
+- OraclepreliveconditionalGO satisfied; sourceenoughforboundedacceptance
+  probe, notvendorguarantee. Freshpreaudit exit0:20runs90absent/0present/
+  0unresolved. ONE liveinvocation exit0:26requests,3POST201/1SRVPUT200/
+  3DELETE200, allreadback/invariant/disabled-parent checks passed.
+  Healthyfake25=16validation9cleanup; changedrefverification mayaddGET.
+  Postaudit exit0:21runs93absent/0present/0unresolved. Parent independent
+  method/status/count/disposition proof passed. Ceiling6/caps64+32 unchanged.
+- Result: [OWNED_SRV_CANARY.md](OWNED_SRV_CANARY.md). Ignored evidence:
+  `cp-owned-srv-source-runtime-context.nuon`, `cp-owned-srv-source-context.nuon`,
+  `cp-owned-srv-historical-proof.json`, `cp-owned-srv-reconciled-checks.nuon`,
+  `cp-owned-srv-auditor-cli-checks.nuon`, `cp-owned-srv-pre-audit.nuon`,
+  `cp-owned-srv-invocation.nuon`, `cp-owned-srv-post-audit.nuon`,
+  `cp-owned-srv-independent-proof.nuon`.
+- OnlySRVAPI CRUD/portreadback/exactowneracceptance proven. No DNS query/
+  serviceconnection/priority-weightselection/target-existence-policy/fullrange/
+  allfields/SDK/multilingualwrite parity claim. Environmentalprereqsnotassumed
+  absent or bypassed. Active2.13.7/history/explicitblocks/TLSexception and
+  separate schema/adoption/publication/cutover approvals remain unchanged.
+- Completion lookup:
+  `git log -1 --format='%h %s' --grep='verify closed owned SRV canary case'`.
+- Closing configured Markdown lint, secret scan, provenance check and
+  `git diff --check` exited0; evidence `cp-owned-srv-closing-checks.nuon`.
+  An additional unconfigured root-document Markdown lint exited1 with1112
+  diagnostics, including existing long lines outside this change.
+  `OWNED_SRV_CANARY.md` had no diagnostics. Root-wide lint is not claimed
+  clean; unrelated historical formatting was not changed. Evidence:
+  `cp-owned-srv-root-markdown-check.nuon`.
 
 ## Safety and completion controls
 

@@ -356,3 +356,24 @@ loopback tests, not live range-write acceptance or numeric-notation equivalence.
 No field search, DNS query, mutation, new fixture/dependency or refreshed
 cleanup audit was added. Earlier90absent/20runs remains historical.
 Existing caps, target-only TLS exception and separate approvals remain.
+
+## Closed SRV subset without a ceiling increase
+
+The [SRV case](OWNED_SRV_CANARY.md) reuses the canary profile/journal with
+explicit `--canary-case=srv`: owned disabled zone, owned A target and one
+nested-owner SRV record. It does not append a seventh default fixture.
+One port-only PUT changes8443→9443; target/priority/weight stay unchanged.
+
+Review caught the old first-label parent derivation failing for nested
+owners. A narrow exact-case helper now protects the actual owned zone at all
+three cleanup sites; ambiguity/publication/cleanup recovery tests passed.
+Default/historical manifests, caps, scenarios and other profiles remain.
+RFC owner structure was input evidence; exact WAPI acceptance was tested,
+not presumed. No fallback owner or retry strategy was allowed.
+
+Full checks and focused20/20auditor tests passed before a fresh20run/90identity
+pre-audit. One26-request live invocation exited0 withthreePOST201, oneSRVPUT200
+andthreeDELETE200 responses. Readbacks/disabled-parent checks passed.
+Independent post-audit observed93absent/21runs, zero retained/unresolved.
+No DNS query, service connection, selection/range test, member change or
+restart operation was invoked. Existing TLS and separate approval gates remain.

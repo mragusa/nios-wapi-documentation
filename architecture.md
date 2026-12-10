@@ -332,6 +332,14 @@ through cleanup before the exclusively owned invocation root is removed.
 Failure aggregation is sanitized and invocation mapping rejects production
 fallbacks. This is a test-only execution change; live batches remain serial.
 
+The SRV fixture subset uses an optional closed `canaryCase` discriminator
+within the existing profile, not a new scenario/framework or larger ceiling.
+Only undefined selects historical behavior; recovery authority is a
+case-specific identity allowlist, including partial journals.
+The exact nested SRV owner maps to its known owned zone at each cleanup
+protection site, avoiding the legacy first-label assumption without broad
+dependency inference. Discriminator publication precedes mutation intent.
+
 Lab persistence now writes each JSON file through an exclusively created
 sibling temporary file, closes it, rechecks output safety and renames it.
 Recovery is published before result because only the manifest is a resume input.
