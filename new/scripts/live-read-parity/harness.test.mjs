@@ -9,6 +9,50 @@ const env = { PATH: process.env.PATH, WAPI_HOST: HOST, WAPI_USERNAME: "offline-u
 const wire = body => Buffer.from(JSON.stringify(body) + "\n200");
 const schema = { requested_version: "2.14", supported_objects: ["grid", "network"] };
 
+test("DNS views candidate: present string array, count-only summary, isolated index seven", async () => {
+  for (const labels of [[], ["private-label"], ["private-label", "private-second"], [""], ["私有🧪"]]) {
+    const row = { is_default: true, associated_dns_views: labels, _ref: "private-ref" };
+    const summary = summarize(wire([row]), 7, env.WAPI_LAB_VIEW);
+    assert.equal(summary.route, "/wapi/v2.14/networkview");
+    assert.deepEqual(summary.query, { is_default: "true", _max_results: "2", _return_fields: "is_default,associated_dns_views" });
+    assert.equal(summary.associatedDnsViewCount, labels.length);
+    assert.equal(summary.count, 1);
+    assert.equal(summary.isDefault, true);
+    assert.equal(summary.exactViewMatched, undefined);
+    for (const secret of ["private-label", "private-second", "私有🧪", "private-ref"]) {
+      assert.ok(!JSON.stringify(summary).includes(secret));
+    }
+  }
+  const item = { is_default: true, associated_dns_views: ["private-label"] };
+  for (const rows of [[], [item, item], item, null, [null], [[]], [1],
+    [{ is_default: true }], [{ associated_dns_views: [] }], [{ ...item, name: "private-secret" }],
+    ...[null, "private-label", 1, false, {}, [1], [null], [{}], [[]], ["private-label", true]]
+      .map(associated_dns_views => [{ ...item, associated_dns_views }]),
+    ...[false, "true", 1, null].map(is_default => [{ ...item, is_default }])]) {
+    assert.throws(() => summarize(wire(rows), 7, env.WAPI_LAB_VIEW));
+  }
+  assert.throws(() => summarize(Buffer.from(JSON.stringify([item]).slice(0, -1) + "\n200"), 7, env.WAPI_LAB_VIEW));
+  for (const language of ["curl", "bash", "python", "powershell", "go", "rust"]) {
+    const indices = [];
+    const result = await runLanguage(language, env, async (_command, _args, options) => {
+      indices.push(options.env.WAPI_READ_INDEX);
+      return { ok: true, bytes: wire([item]) };
+    }, "networkview-dns-views");
+    assert.equal(result.outcome, "passed");
+    assert.deepEqual(indices, ["7"]);
+  }
+  assert.ok(invocation("curl", env, 7).input.includes(routes(env.WAPI_LAB_VIEW)[7]));
+  const cli = await boundedProcess("node", [`${ROOT}/harness.mjs`, "--case", "networkview-dns-views"], { env: safeEnv(process.env) });
+  assert.equal(cli.ok, true);
+  const dry = JSON.parse(cli.bytes);
+  assert.equal(dry.totalRequests, 6);
+  assert.equal(dry.requestsPerLanguage, 1);
+  assert.deepEqual(dry.methods, ["GET"]);
+  const duplicate = await boundedProcess("node", [`${ROOT}/harness.mjs`, "--case", "networkview-dns-views",
+    "--case", "networkview-dns-views"], { env: safeEnv(process.env) });
+  assert.equal(duplicate.ok, false);
+});
+
 test("networkview default: strict shape, isolated index six, sanitized summary", async () => {
   const row = { is_default: true, _ref: "private-ref" };
   const summary = summarize(wire([row]), 6, env.WAPI_LAB_VIEW);
@@ -150,7 +194,8 @@ test("fixed target/version credentials and closed environment", () => {
     "/wapi/v2.14/view?name=x%26z&is_default=true&_max_results=2&_return_fields=name,is_default",
     "/wapi/v2.14/view?name=x%26z&is_default=false&_max_results=2&_return_fields=name,is_default",
     "/wapi/v2.14/view?name=x%26z&_max_results=2&_return_fields=name,max_cache_ttl,use_max_cache_ttl",
-    "/wapi/v2.14/networkview?is_default=true&_max_results=2&_return_fields=is_default"]);
+    "/wapi/v2.14/networkview?is_default=true&_max_results=2&_return_fields=is_default",
+    "/wapi/v2.14/networkview?is_default=true&_max_results=2&_return_fields=is_default,associated_dns_views"]);
 });
 
 test("scalar case: strict boolean shape, one request per language and closed selectors", async () => {
@@ -169,7 +214,7 @@ test("scalar case: strict boolean shape, one request per language and closed sel
     Array(2).fill({ name: env.WAPI_LAB_VIEW, is_default: true })]) {
     assert.throws(() => summarize(wire(value), 2, env.WAPI_LAB_VIEW));
   }
-  for (const index of [-1, 7, "2", undefined]) {
+  for (const index of [-1, 8, "2", undefined]) {
     assert.throws(() => invocation("curl", env, index));
     assert.throws(() => safeEnv(env, index === undefined ? null : index));
     assert.throws(() => summarize(wire([]), index, env.WAPI_LAB_VIEW));

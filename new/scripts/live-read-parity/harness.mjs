@@ -34,6 +34,7 @@ export function routes(view) {
     `/wapi/v2.14/view?name=${encodeURIComponent(view)}&is_default=false&_max_results=2&_return_fields=name,is_default`,
     `/wapi/v2.14/view?name=${encodeURIComponent(view)}&_max_results=2&_return_fields=name,max_cache_ttl,use_max_cache_ttl`,
     "/wapi/v2.14/networkview?is_default=true&_max_results=2&_return_fields=is_default",
+    "/wapi/v2.14/networkview?is_default=true&_max_results=2&_return_fields=is_default,associated_dns_views",
   ];
 }
 
@@ -65,8 +66,8 @@ export function summarize(bytes, index, view) {
   let value;
   try { value = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes.subarray(0, split))); }
   catch { throw Error("json-invalid"); }
-  const base = { method: "GET", route: index === 6 ? "/wapi/v2.14/networkview" : index === 0 ? "/wapi/v2.14/" : "/wapi/v2.14/view",
-    query: index === 6 ? { is_default: "true", _max_results: "2", _return_fields: "is_default" } : index === 0 ? { _schema: "1", _schema_version: "2" }
+  const base = { method: "GET", route: index >= 6 ? "/wapi/v2.14/networkview" : index === 0 ? "/wapi/v2.14/" : "/wapi/v2.14/view",
+    query: index >= 6 ? { is_default: "true", _max_results: "2", _return_fields: index === 7 ? "is_default,associated_dns_views" : "is_default" } : index === 0 ? { _schema: "1", _schema_version: "2" }
       : { name: "<configured-view>", ...([3, 4].includes(index) ? { is_default: String(index === 3) } : {}),
         _max_results: "2", _return_fields: index === 5 ? "name,max_cache_ttl,use_max_cache_ttl" : index >= 2 ? "name,is_default" : "name" }, status, version: VERSION };
   if (index === 0) {
@@ -78,6 +79,17 @@ export function summarize(bytes, index, view) {
     }
     return { ...base, jsonKind: "object", schema: "root-v2", fieldKeyShape: "required-schema-keys-present",
       supportedVersionMatched: true, objectCount: value.supported_objects.length };
+  }
+  if (index === 7) {
+    // Present string array required by this candidate; omission is not a server noncompliance claim.
+    if (!Array.isArray(value) || value.length !== 1 || !value[0] || typeof value[0] !== "object"
+      || Array.isArray(value[0]) || value[0].is_default !== true
+      || !Array.isArray(value[0].associated_dns_views)
+      || !value[0].associated_dns_views.every(x => typeof x === "string")
+      || !Object.keys(value[0]).every(k => ["is_default", "associated_dns_views", "_ref"].includes(k))) throw Error("networkview-shape-rejected");
+    return { ...base, jsonKind: "array", count: 1, isDefault: true,
+      associatedDnsViewCount: value[0].associated_dns_views.length,
+      fieldKeyShape: "boolean-is_default-and-string-array-associated_dns_views-with-optional-ref" };
   }
   if (index === 6) {
     if (!Array.isArray(value) || value.length !== 1 || !value[0] || typeof value[0] !== "object"
@@ -200,7 +212,7 @@ export async function prepare(env = process.env, run = boundedProcess) {
 }
 
 function checkIndex(index) {
-  if (![0, 1, 2, 3, 4, 5, 6].includes(index)) throw Error("request-index-rejected");
+  if (![0, 1, 2, 3, 4, 5, 6, 7].includes(index)) throw Error("request-index-rejected");
 }
 
 function caseIndices(readCase) {
@@ -209,6 +221,7 @@ function caseIndices(readCase) {
   if (readCase === "view-boolean-search") return [2, 3, 4];
   if (readCase === "view-cache-ttl") return [5];
   if (readCase === "networkview-default") return [6];
+  if (readCase === "networkview-dns-views") return [7];
   throw Error("case-rejected");
 }
 
@@ -238,7 +251,7 @@ async function main() {
   let execute = false, readCase = "baseline", caseSeen = false;
   for (let i = 0; i < args.length; i++) {
     if (args[i] === "--run" && !execute) execute = true;
-    else if (args[i] === "--case" && !caseSeen && ["view-scalar", "view-boolean-search", "view-cache-ttl", "networkview-default"].includes(args[i + 1])) {
+    else if (args[i] === "--case" && !caseSeen && ["view-scalar", "view-boolean-search", "view-cache-ttl", "networkview-default", "networkview-dns-views"].includes(args[i + 1])) {
       caseSeen = true; readCase = args[++i];
     } else throw Error("arguments-rejected");
   }
@@ -249,6 +262,7 @@ async function main() {
       ...(readCase === "view-boolean-search" ? { totalRequests: 18, candidateProbe: "Boolean URI spellings not specified by local source docs; stop on HTTP error without fallback" } : {}),
       ...(readCase === "view-cache-ttl" ? { totalRequests: 6 } : {}),
       ...(readCase === "networkview-default" ? { totalRequests: 6, candidateProbe: "Lowercase true URI spelling is an acceptance probe, not documented spelling; stop on HTTP error without fallback" } : {}),
+      ...(readCase === "networkview-dns-views" ? { totalRequests: 6, candidateProbe: "Require present string array; omission fails this unverified candidate without fallback, not a server noncompliance claim" } : {}),
       transportNotes: "Bash/cURL share curl; Go/Rust direct transport, not SDK adoption; no live evidence" }));
     return;
   }

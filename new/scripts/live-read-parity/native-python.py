@@ -27,7 +27,7 @@ def request_spec(env):
     if len(view) > 256 or any(ord(c) < 32 or ord(c) == 127 for c in view):
         raise ValueError()
     index = env["WAPI_READ_INDEX"]
-    if index not in ("0", "1", "2", "3", "4", "5", "6") or env.get("WAPI_ALLOW_INSECURE_TLS", "0") not in ("", "0", "1"):
+    if index not in ("0", "1", "2", "3", "4", "5", "6", "7") or env.get("WAPI_ALLOW_INSECURE_TLS", "0") not in ("", "0", "1"):
         raise ValueError()
     route = "/wapi/v2.14/?_schema=1&_schema_version=2" if index == "0" else (
         "/wapi/v2.14/view?name=" + urllib.parse.quote(view, safe="")
@@ -40,6 +40,8 @@ def request_spec(env):
         route += "&is_default=" + ("true" if index == "3" else "false")
     if index == "6":
         route = "/wapi/v2.14/networkview?is_default=true&_max_results=2&_return_fields=is_default"
+    if index == "7":
+        route = "/wapi/v2.14/networkview?is_default=true&_max_results=2&_return_fields=is_default,associated_dns_views"
     authorization = "Basic " + base64.b64encode((user + ":" + password).encode()).decode("ascii")
     return urllib.request.Request("https://" + HOST + route, headers={"Authorization": authorization}, method="GET")
 
@@ -64,11 +66,18 @@ def fetch(env, opener=None):
         if len(body) > CAP:
             raise ValueError()
         index = env["WAPI_READ_INDEX"]
-        if index in ("2", "3", "4", "5", "6"):
+        if index in ("2", "3", "4", "5", "6", "7"):
             value = json.loads(body.decode("utf-8", errors="strict"))
-            if type(value) is not list or len(value) > 1 or (index in ("2", "5", "6") and len(value) != 1):
+            if type(value) is not list or len(value) > 1 or (index in ("2", "5", "6", "7") and len(value) != 1):
                 raise ValueError()
             for row in value:
+                if index == "7":
+                    if (type(row) is not dict or set(row) - {"is_default", "associated_dns_views", "_ref"}
+                            or row.get("is_default") is not True
+                            or type(row.get("associated_dns_views")) is not list
+                            or not all(type(x) is str for x in row["associated_dns_views"])):
+                        raise ValueError()
+                    continue
                 if index == "6":
                     if (type(row) is not dict or set(row) - {"is_default", "_ref"}
                             or row.get("is_default") is not True):

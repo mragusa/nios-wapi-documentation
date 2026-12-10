@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### CP-28 - Bounded network-view string-array reads
+
+- Added opt-in `networkview-dns-views`, with four native array guards and count-only output.
+- Six GET200 responses matched one string-array entry each; labels were not emitted or compared. No writes.
+- Preserved earlier offline scenarios and added 222 harness/120 native observations. Full checks passed; empty/omitted-field live semantics remain unproven.
+
 ### CP-28 - Bounded network-view Boolean reads
 
 - Added opt-in `networkview-default` across six transport paths, with four native guards and no names requested.

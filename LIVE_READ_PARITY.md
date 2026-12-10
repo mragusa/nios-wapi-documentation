@@ -1,5 +1,53 @@
 # Bounded Six-Language Live Reads
 
+## Additional network-view string-array read
+
+The opt-in `--case networkview-dns-views` adds one bounded GET per language:
+
+```text
+/wapi/v2.14/networkview?is_default=true&_max_results=2&_return_fields=is_default,associated_dns_views
+```
+
+One authorized batch returned six HTTP200 responses and matching sanitized
+summaries: one default network view, Boolean `true`, and a string array with
+one entry. Labels, references and raw bodies are not emitted. List contents
+are not compared: this proves decoded type/count agreement, not value equality.
+No mutations occurred; earlier cleanup evidence was not refreshed.
+
+The preserved 2.14 manual `networkview.html:119–126` documents
+`associated_dns_views` as a read-only, non-searchable string array.
+Its SHA-256 is
+`4e090f834485583a0418a06b0dde214fc91df2364c26eaae42bccd75ac75ec0f`.
+The retained schema batch cited below reports primitive `string` and read
+support, **not collection cardinality**; the array contract comes from the
+manual and its live JSON shape was observed in this batch.
+
+Exactly one row must contain actual Boolean `true` and a present array whose
+elements are strings. Only these two fields and ignored optional `_ref` are
+admitted. Missing, null, scalar, mixed-type or extra-field responses fail
+without fallback. Empty arrays are structurally accepted by the validator,
+but live empty/omitted-field semantics remain unproven. Omission would fail
+this candidate, not establish server noncompliance.
+
+Python, PowerShell, Go and Rust independently enforce the array guard.
+Bash/cURL still share transport and outer Node decoding. No dependency changed.
+Offline additions cover 222 harness scenarios and 120 direct native
+observations, separately from historical 384/380 and Pass18's 156/76.
+Valid empty/single/multiple/Unicode strings and invalid types/shapes are
+loopback tests, not appliance value-acceptance claims.
+An initial offline Rust worker failed; the lane corrected comma encoding in
+its fixed URI and reran successfully. The retained initial log reports only
+`worker-failed: rust`, not the underlying assertion; the final exact-route
+tests and parent integrated run passed.
+
+Full tests, validation, provenance, scope and closing checks passed.
+Ignored evidence under `new/test-results/lab-validation/` uses prefix
+`cp-networkview-dns-views-` with suffixes `source-proof`, `integrated-checks`,
+`scope-proof`, `live`, `independent-proof` and `closing-checks` (`.nuon`).
+Focused logs are `new/test-results/live-read-parity/pass19-*.log`.
+Other views/fields, content equivalence, list searches, writes and general
+parser equivalence remain outside this proof.
+
 ## Additional network-view Boolean read
 
 The opt-in `--case networkview-default` adds one GET per language:

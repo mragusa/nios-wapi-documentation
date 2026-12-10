@@ -3296,6 +3296,51 @@ The 6,151 preview entries and 26 operational targets are not the active
   clean; unrelated historical formatting was not changed. Evidence:
   `cp-owned-srv-root-markdown-check.nuon`.
 
+## CP-28 — Network-view string-array read (Pass19)
+
+- Continued from `7a76e524`. Added opt-in `networkview-dns-views`, index7,
+  exact default filter/max2 with projection `is_default,associated_dns_views`.
+  One row, actual Booltrue and present array of strings required.
+  Only projected fields/ignored optionalref allowed; no values emitted.
+  Empty arrays structurally accepted without claiming appliance empty/omission
+  semantics. Missing field fails candidate without fallback, not a server
+  noncompliance conclusion.
+- Parent inspected manual `networkview.html119–126`: String array, read-only,
+  not searchable; SHA
+  `4e090f834485583a0418a06b0dde214fc91df2364c26eaae42bccd75ac75ec0f`.
+  Retained schema batch from Pass18 (SHA
+  `6c163bec210d10abdf391f46b4eae362432a9f7b809f6715bf526ac1d5945f89`)
+  reports string/r, not collection shape. Manual + live JSON shape ground
+  the array proof; metadata alone is insufficient.
+- Seven existing parity source/test files; no dependencies, write runners,
+  activecontract or prior route changes. Four native guards independently
+  enforce arrays before output; Bash/cURL remain shared transport/Node decode.
+  Index8 rejected. No list search, broader enumeration or label output.
+- Focused harness12/12, offline4/4, offline Go/Rust prepare passed.
+  Initial offline log reports worker-failed:rust; lane attributed it to URI
+  comma encoding and corrected the fixed literal URI. Parent inspected initial
+  failure log and final source/tests; exact-route final tests passed.
+  Historical384/380 and Pass18 156/76 remain separately counted/passing;
+  Pass19 adds222harness/120direct-native observations, not HTTPcounts.
+- Parent inspected production/native/test diffs, normalized indentation,
+  then `npm run provenance:generate`, `npm test`, `npm run validate` and
+  `git diff --check` all exited0. Exact eight-path scope includes seven
+  source/test files plus generatedprovenance.
+- One authorized serial six-GET invocation of
+  `node scripts/live-read-parity/harness.mjs --run --case networkview-dns-views`
+  exited0 under existing fixed-target TLS exception. Allsix HTTP200; one
+  default row with actual booltrue and string-array count1 each. Independent
+  language/method/status/count/summary comparison passed.
+- Only decoded types/counts compared; labels never emitted or compared.
+  No mutations, cleanup refresh, other-view/field/write/SDK/general-parser
+  claim. Prior93absent/21runs remains historical SRV observation.
+  Active2.13.7/operationalblocks/separateapprovals unchanged.
+- Evidence: `LIVE_READ_PARITY.md`; ignored `cp-networkview-dns-views-`
+  `{source-proof,integrated-checks,scope-proof,live,independent-proof,
+  closing-checks}.nuon`; `new/test-results/live-read-parity/pass19-*.log`.
+- Completion lookup:
+  `git log -1 --format='%h %s' --grep='verify bounded networkview string-array reads'`.
+
 ## Safety and completion controls
 
 ### CP-28 — Network-view default Boolean read (Pass18)
