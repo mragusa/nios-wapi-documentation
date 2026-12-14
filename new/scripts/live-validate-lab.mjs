@@ -179,7 +179,8 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
   if (!SCENARIOS.includes(scenario)) fail("INVALID_SCENARIO");
   if (canaryCase !== undefined && (!["srv", "caa"].includes(canaryCase) || profile !== "canary" || scenario !== "standard"))
     fail("INVALID_CANARY_CASE");
-  if (transportKind !== undefined && (profile !== "canary" || canaryCase !== "caa" || scenario !== "standard"))
+  if (transportKind !== undefined && (profile !== "canary" ||
+      !(canaryCase === "caa" || (transportKind === "python" && canaryCase === "srv")) || scenario !== "standard"))
     fail("INVALID_TRANSPORT");
   const result = { status: "dry-run", scope: "owned record CRUD and regex only; no DNS enforcement",
     checks: [], cleanup: "not-needed", tlsVerification: env.WAPI_ALLOW_INSECURE_TLS !== "1",
@@ -256,7 +257,8 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
   if (transportKind === "python") {
     const { createPythonTransport } = await import("./live-lab-python-transport.mjs");
     transport = createPythonTransport({ env, mode, runId: m.runId,
-      view: mode === "recover" ? m.view : env.WAPI_LAB_VIEW || "default" });
+      view: mode === "recover" ? m.view : env.WAPI_LAB_VIEW || "default",
+      ...(m.canaryCase === "srv" ? { canaryCase: m.canaryCase } : {}) });
   }
   if (transportKind === "go") {
     const { createGoTransport } = await import("./live-lab-go-transport.mjs");
@@ -817,8 +819,10 @@ export async function main(args = process.argv.slice(2), env = process.env, depe
       (mode !== "recover" ? profile !== "canary" : profile !== undefined && profile !== "canary")))
     fail("INVALID_CANARY_CASE");
   if (transportKind !== undefined && (scenario !== "standard" ||
-      (mode !== "recover" ? profile !== "canary" || canaryCase !== "caa" :
-        (profile !== undefined && profile !== "canary") || (canaryCase !== undefined && canaryCase !== "caa"))))
+      (mode !== "recover" ? profile !== "canary" ||
+        !(canaryCase === "caa" || (transportKind === "python" && canaryCase === "srv")) :
+        (profile !== undefined && profile !== "canary") || (canaryCase !== undefined &&
+          !(canaryCase === "caa" || (transportKind === "python" && canaryCase === "srv"))))))
     fail("INVALID_TRANSPORT");
   if (args.length > (mode === "recover" ? 2 : 1)) fail("INVALID_ARGUMENTS");
   let runId = newRunId();
@@ -852,7 +856,8 @@ export async function main(args = process.argv.slice(2), env = process.env, depe
     if (canaryCase !== undefined && mode === "recover" && canaryCase !== manifest.canaryCase)
       fail("CANARY_CASE_MISMATCH");
     if (transportKind !== undefined && mode === "recover" && ((manifest.profile ?? "standard") !== "canary" ||
-        manifest.canaryCase !== "caa" || (manifest.scenario ?? "standard") !== "standard"))
+        !(manifest.canaryCase === "caa" || (transportKind === "python" && manifest.canaryCase === "srv")) ||
+        (manifest.scenario ?? "standard") !== "standard"))
       fail("INVALID_TRANSPORT");
     return runner({ mode, scenario, profile, ...(canaryCase === undefined ? {} : { canaryCase }),
       ...(transportKind === undefined ? {} : { transportKind }), env, runId, manifest,

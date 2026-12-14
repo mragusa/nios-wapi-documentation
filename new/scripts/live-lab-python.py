@@ -24,16 +24,19 @@ def unique(pairs):
 
 
 def validate(c):
-    require(type(c) is dict and set(c) in (
+    require(type(c) is dict)
+    require(set(c) - {"canaryCase"} in (
         {"protocol", "mode", "runId", "view", "route", "method"},
         {"protocol", "mode", "runId", "view", "route", "method", "data"}))
     require(type(c["protocol"]) is int and c["protocol"] == 1)
+    require("canaryCase" not in c or c["canaryCase"] in ("caa", "srv"))
+    srv = c.get("canaryCase") == "srv"
     require(c["mode"] in ("run", "recover"))
     require(type(c["runId"]) is str and re.fullmatch("[a-z0-9]{8,32}", c["runId"]))
     require(type(c["view"]) is str and 0 < len(c["view"]) <= 256
             and not re.search(r"[\x00-\x1f\x7f]", c["view"]))
     route, method = c["route"], c["method"]
-    require(type(route) is str and len(route) <= 4096 and method in ("GET", "POST", "DELETE"))
+    require(type(route) is str and len(route) <= 4096 and method in ("GET", "POST", "DELETE", "PUT"))
     m = re.fullmatch(r"/wapi/v2\.14/([A-Za-z0-9_:./-]*)\?([^#]*)", route)
     require(m and ".." not in m[1])
     p = m[1]
@@ -48,29 +51,46 @@ def validate(c):
             return
     fields = {"zone_auth": "fqdn,view,comment,disable",
               "record:caa": "name,view,comment,disable,ca_flag,ca_tag,ca_value"}
+    if srv:
+        fields = {"zone_auth": fields["zone_auth"], "record:a": "name,view,comment,ipv4addr",
+                  "record:srv": "name,view,comment,target,port,priority,weight"}
     kind = p.split("/")[0]
     require(kind in fields)
     ref = "/" in p
     require(not ref or re.fullmatch(re.escape(kind) + r"/[A-Za-z0-9_:./-]+", p))
     zone = "wapi-qa-" + c["runId"] + ".invalid"
-    identity = {"fqdn" if kind == "zone_auth" else "name":
-                zone if kind == "zone_auth" else "owner-policy." + zone, "view": c["view"]}
+    names = {"zone_auth": zone, "record:caa": "owner-policy." + zone,
+             "record:a": "alpha." + zone, "record:srv": "_wapi._tcp.service." + zone}
+    identity = {"fqdn" if kind == "zone_auth" else "name": names[kind], "view": c["view"]}
     owner = "wapi-lab-owner:" + c["runId"]
     if method == "DELETE" and ref and not q and absent:
         return
     if method == "GET" and absent:
-        if ref and q == {"_return_fields": fields[kind]}:
+        if ref and (q == {"_return_fields": fields[kind]} or
+                    (srv and kind == "record:a" and q == {"_return_fields": fields[kind] + ",ttl,use_ttl"})):
             return
         expected = dict(identity, _max_results="16", _return_fields=fields[kind])
         if not ref and (q == expected or q == dict(expected, comment=owner)):
             return
-    expected = dict(identity, comment=owner, disable=True)
+    if method == "PUT" and srv and c["mode"] == "run" and kind == "record:srv" and ref and not q:
+        data = c.get("data")
+        require(type(data) is dict and data == {"port": 9443} and type(data.get("port")) is int)
+        return
+    expected = dict(identity, comment=owner)
+    if kind in ("zone_auth", "record:caa"):
+        expected["disable"] = True
+    elif kind == "record:a":
+        expected["ipv4addr"] = "192.0.2.10"
+    else:
+        expected.update(target="alpha." + zone, port=8443, priority=10, weight=20)
     if kind == "record:caa":
         expected.update(ca_flag=0, ca_tag="issue", ca_value=";")
     if method == "POST" and c["mode"] == "run" and not ref and not q:
         data = c.get("data")
-        require(type(data) is dict and data == expected and type(data.get("disable")) is bool)
+        require(type(data) is dict and data == expected)
+        require(kind not in ("zone_auth", "record:caa") or type(data.get("disable")) is bool)
         require(kind != "record:caa" or type(data.get("ca_flag")) is int)
+        require(kind != "record:srv" or all(type(data.get(key)) is int for key in ("port", "priority", "weight")))
         return
     require(False)
 

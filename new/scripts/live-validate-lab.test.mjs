@@ -1161,10 +1161,12 @@ test("canary CAA Python direct selector rejects null, unknown, injection and inc
       transport: () => assert.fail("transport called") }), { code: "INVALID_TRANSPORT" });
   await assert.rejects(runLab({ env, profile: "canary", canaryCase: "caa", transportKind: "python",
     transport: () => assert.fail("transport called") }), { code: "TRANSPORT_CONFLICT" });
-  for (const options of [{}, { profile: "canary" }, { profile: "canary", canaryCase: "srv" },
+  for (const options of [{}, { profile: "canary" }, { profile: "standard" },
     { scenario: "authoritative-copy" }, { scenario: "rpz-copy" }])
     await assert.rejects(runLab({ env, ...options, transportKind: "python" }), { code: "INVALID_TRANSPORT" });
   await assert.rejects(runLab({ env, mode: "run", profile: "canary", canaryCase: "caa",
+    transportKind: "python", runId: "fixture123" }), { code: "CREDENTIALS_REQUIRED" });
+  await assert.rejects(runLab({ env, mode: "run", profile: "canary", canaryCase: "srv",
     transportKind: "python", runId: "fixture123" }), { code: "CREDENTIALS_REQUIRED" });
   const f = canaryFixture({ canaryCase: "caa" });
   assert.equal((await runLab({ env, mode: "run", profile: "canary", canaryCase: "caa",
@@ -1174,13 +1176,15 @@ test("canary CAA Python direct selector rejects null, unknown, injection and inc
 test("canary CAA Python recovery gates use effective manifest case even for partial journals", async () => {
   for (const options of [
     { profile: "standard" }, { profile: "canary" },
-    { profile: "canary", canaryCase: "srv" },
     { scenario: "authoritative-copy" }, { scenario: "rpz-copy" }
   ]) {
     const manifest = { ...context("fixture123"), view: "default", ...options };
     await assert.rejects(runLab({ env, mode: "recover", manifest, transportKind: "python" }),
       { code: "INVALID_TRANSPORT" });
   }
+  await assert.rejects(runLab({ env, mode: "recover", transportKind: "python",
+    manifest: { ...context("fixture123"), view: "default", profile: "canary", canaryCase: "srv" } }),
+    { code: "CREDENTIALS_REQUIRED" });
   const manifest = { ...context("fixture123"), view: "default", profile: "canary", canaryCase: "caa" };
   await assert.rejects(runLab({ env, mode: "recover", manifest, transportKind: "python",
     canaryCase: "srv" }), { code: "CANARY_CASE_MISMATCH" });
@@ -1195,10 +1199,10 @@ test("canary CAA Python CLI incompatible selectors are pure gates", async () => 
   for (const args of [
     ["--run", "--transport=other"], ["--run", "--transport=python", "--transport=python"],
     ["--run", "--transport=python"], ["--run", "--profile=canary", "--transport=python"],
-    ["--run", "--profile=canary", "--canary-case=srv", "--transport=python"],
+    ["--run", "--profile=standard", "--transport=python"],
     ["--copy-run", "--transport=python"], ["--rpz-copy-run", "--transport=python"],
     ["--recover", "fixture123", "--profile=standard", "--transport=python"],
-    ["--recover", "fixture123", "--canary-case=srv", "--transport=python"]
+    ["--recover", "fixture123", "--transport=python", "--transport=go"]
   ]) await assert.rejects(main(args, env, seam), { code: "INVALID_TRANSPORT" });
 });
 
@@ -1234,12 +1238,22 @@ test("canary CAA Python CLI selection reaches only mocked runner and derives rec
     for (const values of [
       { profile: "standard", canaryCase: undefined },
       { profile: "canary", canaryCase: undefined },
-      { profile: "canary", canaryCase: "srv" },
       { profile: "standard", canaryCase: undefined, scenario: "authoritative-copy" },
       { profile: "standard", canaryCase: undefined, scenario: "rpz-copy" }
     ]) await assert.rejects(main(["--recover", "fixture123", "--transport=python"], credentials,
       { outputRoot: root, readManifest: async () => JSON.stringify({ ...base, ...values }),
       runner: () => assert.fail("incompatible manifest reached runner") }), { code: "INVALID_TRANSPORT" });
+    await main(["--recover", "fixture123", "--transport=python"], credentials,
+      { outputRoot: root, readManifest: async () => JSON.stringify({ ...base, canaryCase: "srv" }),
+      runner: async options => {
+        calls++;
+        assert.equal(options.transportKind, "python");
+        assert.equal(Object.hasOwn(options, "canaryCase"), false);
+        assert.equal(options.manifest.canaryCase, "srv");
+        await artifactFS.lstat(path.join(root, ".writer.lock"));
+        return { status: "passed" };
+      } });
+    assert.equal(calls, 3);
     await assert.rejects(main(["--recover", "fixture123", "--profile=canary", "--canary-case=caa", "--transport=python"],
       credentials, { outputRoot: root, readManifest: async () => JSON.stringify({ ...base, canaryCase: "srv" }),
       runner: () => assert.fail("case mismatch reached runner") }), { code: "CANARY_CASE_MISMATCH" });

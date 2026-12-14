@@ -1,5 +1,18 @@
 # Live Lab Testing Authorization and Boundaries
 
+## Latest native Python SRV observation
+
+The [Python SRV path](PYTHON_SRV_TRANSPORT.md) completed one existing
+three-fixture case in 26 requests: three creates, one port-only PUT
+(8443 to 9443), and three deletes. Node retained ownership, journals, locks,
+reference verification, parent protection, and recovery authority.
+The zone was disabled; A and SRV payloads did not add a disable field.
+Fresh independent audits observed105/27 before and108/28 afterward, with
+zero present or unresolved entries. No other native SRV selector was enabled.
+This does not establish DNS behavior, service selection, full native workflows,
+arbitrary-field coverage, SDK adoption, or multilingual update parity.
+All existing exclusions and separate approval gates remain unchanged.
+
 ## Latest cURL/Bash HTTP observations
 
 The [cURL and Bash paths](CURL_BASH_CAA_TRANSPORT.md) each completed one

@@ -3343,6 +3343,61 @@ The 6,151 preview entries and 26 operational targets are not the active
 
 ## Safety and completion controls
 
+### CP-28 — Native Python SRV port update (Pass26)
+
+- Baseline0170bc55; active2.13.7 unchanged. Existing three-fixture SRV case
+  only: disabled owned zone, A target and nested SRV; port8443→9443.
+  No new endpoints, fields, dependencies, caps, SDK adoption, schema correction,
+  publication or cutover. Standard/oldGo/PowerShell/operational blocks retained.
+- Oracle ses_d9f60f6ceffenzgqHnDfcBndRC approved optional private context:
+  absent/explicitCAA preserves protocol1 wire bytes; onlySRV emitscanaryCase.
+  Python independently validates full keys/duplicates/case authority and
+  actual integer port/priority/weight. PUTexactport9443/run/SRVref/emptyquery;
+  recover rejectsPOST+PUT. Other native factories rejectSRV before readiness.
+- Disjoint lanes: shared/Python/newnative suite
+  ses_d9f7a5b63ffeWzyCYga1lRUO5s; nonPython guards/newfactory suite
+  ses_d8a1a310fffe0CGiCcdLdTWgYi; runner/selection/oldprefix tests
+  ses_d8a1a0b6affe0Vz5MT7TljsJxw. Parent inspected production and test artifacts.
+  Old selector expectations updated only where PythonSRV is now admitted.
+- First two native runs5/6 failed test expectations/fixture seed aliasing,
+  not production behavior. Preservedfailed-first/failed-second evidence under
+  new/test-results/live-lab-python-srv. Parent+oracle found newtest deadline
+  masking: repaired with synchronous expiry, distinctTEST_CHILD_DEADLINE and
+  awaitedclose; regression covers rejected transport and swallowed failed result.
+  Partial recovery freezes original three-entry seed; emptycleanupnot-needed.
+- Finalnative7/7; recovery subsets0/1/2/3 exactDELETE counts, noPOST/PUT.
+  Healthy3creates/1portPUT/reversecleanup; changedref verified before adoption;
+  foreignref/lostPOST/PUT/DELETE sticky uncertainty protects actual nested parent
+  through recovery, no replay. Authority matrix21Node+native/9rawnative,
+  zeroHTTPconnections. CAAwire regression retained.
+- Integrated checks in ignoredpass26-final-checks:
+  attempt-20261215T021942-18725 fullnpmtestexit0/1266pass/3skip.
+  Initialvalidateexit1 at secrets scan: two synthetic testpassword literals.
+  Parent replaced with runtime noncredential fixturemarkers, scannerunchanged.
+  attempt-20261215T022336-44595 affected12checks/provenance/validate/secrets/
+  whitespace all exit0. Fullsuite not redundantly repeated after fixture-only fix.
+  Historical51521byte suffix remains byte-identical to9edde7db with SHA
+  51a0a967d6d1f9b6044761d299d20fbc839ced91378834cdc3a76240eea2e00d.
+- Fresh independent GET-only preauditexit0:105absent/27runs/0present/0unresolved.
+  ONE live `--run --profile=canary --canary-case=srv --transport=python`
+  invocation exit0:26requests/3POST201/1PUT200/3DELETE200; status+cleanuppassed.
+  SRV/A/zone cleanup order; ownedreadbacks assert old/newport and unchanged
+  target/priority/weight/comment. Zoneonlydisabletrue, no A/SRVdisable addition.
+  Postauditexit0:108absent/28runs/0present/0unresolved.
+  Evidencepass26-{preaudit,python-srv-live,postaudit}.nuon; authoritativejournal
+  new/test-results/live-lab/mxnnxkrzlty9dfe0/recovery.json.
+- Recorded operation evidence and runner assertions are not raw wire captures,
+  general native workflow, multilingual update parity, range/field coverage,
+  DNS resolution, service selection or nonpublication proof.
+  See PYTHON_SRV_TRANSPORT.md. No subsequent appliance activity.
+- Explorer ses_d89f92615ffeFyB7iP36FGcZoY independently reconciled persisted
+  live/pre/post/journal/result evidence and runner source: counts, statuses,
+  exact three owned types, cleanup order and stated capture limits agree.
+  Active contract sources clean in Git; canonical contract hash not recomputed.
+  Closing provenance/secrets/new-note lint/whitespace exit0. Optional lint of
+  both historical root notes still reports seven line-length warnings;
+  configured validation passes, no root-wide cleanliness claim.
+
 ### CP-28 — Direct cURL/Bash CAA paths (Pass25)
 
 - Continued from `0d8a1296`. Separate direct Node->curl factory with rawbody/

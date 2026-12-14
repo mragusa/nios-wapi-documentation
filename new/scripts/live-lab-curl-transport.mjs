@@ -8,7 +8,8 @@ const CAP = 1048576;
 const quote = value => `"${value.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
 
 // Both execution paths use the same curl HTTP client, not independent codecs.
-export async function createCurlTransport({env = process.env, mode, runId, view, language = "curl"}) {
+export async function createCurlTransport({env = process.env, mode, runId, view, language = "curl", canaryCase}) {
+  if (canaryCase !== undefined && canaryCase !== "caa") throw failure();
   const options = {env:{...env},mode,runId,view};
   validateNativeContext(options,code);
   if (!["curl","bash"].includes(language)) throw failure();

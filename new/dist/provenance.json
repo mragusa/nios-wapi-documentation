@@ -3212,7 +3212,7 @@
     ]
   },
   "generator": {
-    "treeSha256": "aeae96f4ac47857470d6e026639b8f7ecf20fa11b00386227d713b9e124dac42",
+    "treeSha256": "62b4ef6da1876d95fca55315441131a31200673bd264befdf669c53ab93fb3d6",
     "files": [
       {
         "path": "active-copy-selector-review.test.mjs",
@@ -3595,9 +3595,14 @@
         "bytes": 5449
       },
       {
+        "path": "live-lab-caa-factory-case.test.mjs",
+        "sha256": "475beb819223c46e09f9382373396398df13137d4f44721d6e6400661c4f513a",
+        "bytes": 3706
+      },
+      {
         "path": "live-lab-curl-transport.mjs",
-        "sha256": "b341d5d10b6236fc2426958e9105aa2b19c2324e776cab7cb552be51cc2f1fd1",
-        "bytes": 4363
+        "sha256": "e8edd2c47942529070a04d48fdc3792c4266393e76ab3fe711435782c74ee80f",
+        "bytes": 4448
       },
       {
         "path": "live-lab-curl-transport.test.mjs",
@@ -3616,8 +3621,8 @@
       },
       {
         "path": "live-lab-go-transport.mjs",
-        "sha256": "80b9f8d437e60525d5e21f73511e1bdb424c60e604a036939c78814dabd460cb",
-        "bytes": 3838
+        "sha256": "3258c0880df7e41bfc5a93299baa64404cbfb049dbb570b64749889e491cd1ca",
+        "bytes": 3927
       },
       {
         "path": "live-lab-go-transport.test.mjs",
@@ -3626,8 +3631,18 @@
       },
       {
         "path": "live-lab-native-transport.mjs",
-        "sha256": "a00f434868c37d42ce67b0dfabcd23ab964c264a8aa2c9d06f959a394c9babeb",
-        "bytes": 6059
+        "sha256": "8db8e797dcabd79d2c9ee7cc2b546f67b78f2f5c027c4283ab180fbd9cf5f32a",
+        "bytes": 7132
+      },
+      {
+        "path": "live-lab-python-srv-selection.test.mjs",
+        "sha256": "839d2ae1287ba5fb51c3ee731458f798f413af7e115259348b4c0582c122efc7",
+        "bytes": 7500
+      },
+      {
+        "path": "live-lab-python-srv.test.mjs",
+        "sha256": "06bd943756bfc32b93bc4fc80e9a618924a0f933c0c79b26a8cdb6d7034fc55c",
+        "bytes": 17733
       },
       {
         "path": "live-lab-python-transport.mjs",
@@ -3641,8 +3656,8 @@
       },
       {
         "path": "live-lab-python.py",
-        "sha256": "712e745137950b11b74d3c4a69695a60ae5adeeaf573e5362fc6e3786ae0a44f",
-        "bytes": 4807
+        "sha256": "e8da4e97f3792b2b5c41251c75a41f75f05759adae7e9798aeef5b4d91234698",
+        "bytes": 5988
       },
       {
         "path": "live-lab-rust/Cargo.lock",
@@ -3661,8 +3676,8 @@
       },
       {
         "path": "live-lab-rust-transport.mjs",
-        "sha256": "95fcd478d6826b077e6e5f6bcf46ae9ffeafb1e3c5b3297012cdbb603eeab050",
-        "bytes": 4434
+        "sha256": "baf4942efbdf6b7226ec9d5aaac776859df45159b57b82fa9b66fb9e5180fa3f",
+        "bytes": 4523
       },
       {
         "path": "live-lab-rust-transport.test.mjs",
@@ -3761,13 +3776,13 @@
       },
       {
         "path": "live-validate-lab.mjs",
-        "sha256": "cd00c5e47b602e28061efed049968b8d587bea78021981d15d48e5e7b9ea193c",
-        "bytes": 50220
+        "sha256": "41879d7f8f902eabe674caa1b522017b54eb5f921c530269fb48bf27a33d8a3a",
+        "bytes": 50568
       },
       {
         "path": "live-validate-lab.test.mjs",
-        "sha256": "91cb26c8778433d9d4ecb2dbc47548f63d87f0bd17a706769ecf1f87f5a1b12e",
-        "bytes": 153327
+        "sha256": "ce9337cebc300e91cd7ea361fb727c8c9ad14f55093432a34223ec27ab87cd7a",
+        "bytes": 154141
       },
       {
         "path": "live-validate-schema.mjs",
@@ -3977,12 +3992,12 @@
     ]
   },
   "configuration": {
-    "treeSha256": "0d3a2f422822a1c61902e437fa2a6a251da302579aaf9d965004d2f955b924d4",
+    "treeSha256": "c556cbba3a05d29007d1c26fe16ca42d62505b58f20210bb5db60ae257c96788",
     "files": [
       {
         "path": "package.json",
-        "sha256": "b650f216304e9019254e99ccfe5e1ec600ad4ad244b5a9ef5afd30bda2387f55",
-        "bytes": 12240
+        "sha256": "ea0696a2798a534b87619cc870b40c4b7d67644e89f478af24f0ed06a0e0027a",
+        "bytes": 12367
       },
       {
         "path": "eleventy.config.mjs",

@@ -80,6 +80,7 @@ async function compile(directory) {
 }
 
 export async function createRustTransport(options) {
+  if (options.canaryCase !== undefined && options.canaryCase !== 'caa') throw failure();
   const context = validateNativeContext(options, 'RUST_TRANSPORT_ERROR');
   let directory;
   try {
