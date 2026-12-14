@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### CP-28 - Direct cURL/Bash CAA execution paths
+
+- Added private config-stdin cURL HTTP and a Bash exec wrapper, reusing Node authority without changing native JSON IPC.
+- Fixed option spelling and a test-deadline masking race before live execution; focused and full checks passed.
+- Each path passed16 requests with zero PUTs. Independent final audit observed105 identities absent across27 runs, zero unresolved. Bash shares cURL; PowerShell remains deferred.
+
 ### CP-28 - Native Rust HTTP for the CAA subset
 
 - Added offline Rust HTTP with explicitly approved direct Serde derive; preserved all132 registry identities and the read crate.

@@ -3343,6 +3343,65 @@ The 6,151 preview entries and 26 operational targets are not the active
 
 ## Safety and completion controls
 
+### CP-28 — Direct cURL/Bash CAA paths (Pass25)
+
+- Continued from `0d8a1296`. Separate direct Node->curl factory with rawbody/
+  newline-status framing, ratherthanintermediateNodechild/curlgrandchild or
+  genericIPCcallbacks. BashfixedwrapperexecsCurl sameclient; notindependent
+  HTTP/JSONcodec. Thinexistingrequestvalidatorexport onlysharedchange;
+  PythonGoRust/nativeIPC semantics unchanged.
+- Readinesscurl>=8.4/Bashinstalled beforeHTTP, samefilteredenv no creds/
+  proxies/startupconfig, disableFIRST. Observedcurl8.7.1/Bash5.3.20.
+  ExactCAAcontext/route/payload controls, credentials/url/JSONstdinquoted,
+  encoded16KiBcap/jsonContentType/basic explicit. FixedHTTP1/HTTPS/proxyoff/
+  retry0/no redirects/15s/maxfilesize1MiB; parent17skillawaitclose.
+  Strictlast4byte status/UTF8/bodyframing/privateerrors, resourceclose under
+  existingouterfinally. No dependency/cap/scenario/store/lock/auditor edits.
+- Focusedfailure1: emojioversizefixture violated UTF16credential bound at
+  constructor; correctedvalid2047emojiuser+pass toexerciseencodedbyte cap.
+  Parentaddedmissingstdout/stderrpipeerrorhandlers. Failure2: realcopied
+  loopbackchildcloseerror opaque<4s; noassumedTLS/trickle evidence accepted.
+- Oracledebug foundtestguardmaskingrace: close-inducedexpectedCurlerrorcould
+  resolveassertionbeforeouterdeadline. Fixedsyncflagbeforeclose/finally
+  distinctTEST_CHILD_DEADLINE; regressionpassed. Metadatadiagnostic found
+  code2/stderr104 and0TCP/TLS/HTTP, no rawconfig/auth/errorbody retained.
+  ParentlocalNO NETWORKoptionprobe confirmed --connect-timeunknown; official
+  connect-timeoutdocs/positiveprobe thenone-linefix. No policy workaround.
+  EvidenceDirwrongunignoredrootfixed; exact2failedlogs moved/preserved.
+- Finalfocused2/2 pass37s. Actual113loopbackHTTP GET90 POST15 DELETE8 PUT0;
+  totals includeallscenarios, notlivecounts. Trickle15021mscurl/15035msBash,
+  148ticks before17parent/19testguard; nativeexit28inferredNOTcaptured.
+  Eachhealthy16requests/2POST0PUT/CAAthenzoneDELETE. LostPOST/DELETEonlyCAA
+  mutationonce, stickyparentprotection/recovernoPOSTPUT/noduplicate passed.
+  BashsamePID structuralexecsource, no OSPID-equality assertion.
+- Parentinspectedallartifacts+independentlycheckedtimings/methodcounts/
+  sixjournalcases. Runner313 passed; whole51521historicalsuffix unchanged SHA
+  `51a0a967d6d1f9b6044761d299d20fbc839ced91378834cdc3a76240eea2e00d`.
+  Parentfullnpmtest/validation/provenance/whitespace and exacteight-path
+  implementationscopepassed. OracleclosingconditionalGO no blockers.
+- Freshpreaudit25runs101absent/0present/0unresolved. ONEcurlCAA invocation
+  passed16requests/twoPOST201/zeroPUT/CAAthenzoneDELETE200.
+  Postaudit26runs103absent/0present/0unresolved reusedasBashpre ONLYbecause
+  nointerveningwrites. ONEBashCAA invocationpassed same16/methods/statuses.
+  Finalpostaudit27runs105absent/0present/0unresolved. Parentindependent
+  perlanguage/method/status/order/count/disposition proof passed.
+- Result: [CURL_BASH_CAA_TRANSPORT.md](CURL_BASH_CAA_TRANSPORT.md).
+  Nodeownsalljournal/ownership/locks/recovery. Bash/cURLsameHTTPclient,
+  no independentBashstack/nativeJSONparser/fullnativeworkflow/update/SDK/
+  sixlanguagewriteparity/DNSnonpublication/CAenforcement claim. Noexisting
+  policy/DNS/CA/receiver calls. PowerShellSTILLDEFERRED; active2.13.7/history/
+  operationalblocks/separateapprovals unchanged.
+- Evidenceprefix`new/test-results/lab-validation/cp-curl-bash-caa-`:
+  runtime-docs-proof/offline-independent-proof/integrated-checks/cli-plans/
+  scope-pre-proof/pre-audit/independent-proof/closing-checks.nuon plus
+  historical-proof.json; cp-curl-caa-invocation/post-audit-bash-pre.nuon and
+  cp-bash-caa-invocation/post-audit.nuon. Focusedfailures/metadata/optionproof/
+  finalfocused/evidence.json retainedundernew/test-results/live-lab-curl.
+- Completion lookup:
+  `git log -1 --format='%h %s' --grep='verify cURL and Bash HTTP for owned CAA'`.
+- Closing configuredlint, newnote lint, secrets, provenance and whitespace
+  checks all exited0; closing-checks evidence retained. No further live calls.
+
 ### CP-28 — Native Rust HTTP for owned CAA (Pass24)
 
 - Continued from `55859607` (PowerShell deferred). User explicitly selected

@@ -3212,7 +3212,7 @@
     ]
   },
   "generator": {
-    "treeSha256": "3234660ae48ad047b31eacf389e43e521b28fc6886b0d01694f307532ebb953b",
+    "treeSha256": "aeae96f4ac47857470d6e026639b8f7ecf20fa11b00386227d713b9e124dac42",
     "files": [
       {
         "path": "active-copy-selector-review.test.mjs",
@@ -3595,6 +3595,21 @@
         "bytes": 5449
       },
       {
+        "path": "live-lab-curl-transport.mjs",
+        "sha256": "b341d5d10b6236fc2426958e9105aa2b19c2324e776cab7cb552be51cc2f1fd1",
+        "bytes": 4363
+      },
+      {
+        "path": "live-lab-curl-transport.test.mjs",
+        "sha256": "438b25f390e315795c4367c6415e6ed53620519f0b9d7f42c2cbf07c02b64d44",
+        "bytes": 15526
+      },
+      {
+        "path": "live-lab-curl.sh",
+        "sha256": "2c24c6db334fd013d36cf5afed6c48dcec69286d0ea76cc9365505c78bef1488",
+        "bytes": 53
+      },
+      {
         "path": "live-lab-go/main.go",
         "sha256": "f6044819fbe0104de4b040b384e47c978b5339f25dbd9e9b692953613710c13c",
         "bytes": 6535
@@ -3611,8 +3626,8 @@
       },
       {
         "path": "live-lab-native-transport.mjs",
-        "sha256": "b09c3e6d0b5a74d71669cdf90174b75c5adc7778b06bee84c722576bc856797d",
-        "bytes": 5896
+        "sha256": "a00f434868c37d42ce67b0dfabcd23ab964c264a8aa2c9d06f959a394c9babeb",
+        "bytes": 6059
       },
       {
         "path": "live-lab-python-transport.mjs",
@@ -3746,13 +3761,13 @@
       },
       {
         "path": "live-validate-lab.mjs",
-        "sha256": "cdf84229be24c2bd3cf442cac2aa441b0422fd89a0249a1e7bc983cf50d177bf",
-        "bytes": 49764
+        "sha256": "cd00c5e47b602e28061efed049968b8d587bea78021981d15d48e5e7b9ea193c",
+        "bytes": 50220
       },
       {
         "path": "live-validate-lab.test.mjs",
-        "sha256": "fd20fd7dd698a1bc262f7baf31eca9504ea13e1146533667280a7cc9d8d47b68",
-        "bytes": 143048
+        "sha256": "91cb26c8778433d9d4ecb2dbc47548f63d87f0bd17a706769ecf1f87f5a1b12e",
+        "bytes": 153327
       },
       {
         "path": "live-validate-schema.mjs",
@@ -3962,12 +3977,12 @@
     ]
   },
   "configuration": {
-    "treeSha256": "dbce34410f80c614506c48cbd9a8e3adf5295b4624c4775055c025133fdd14a5",
+    "treeSha256": "0d3a2f422822a1c61902e437fa2a6a251da302579aaf9d965004d2f955b924d4",
     "files": [
       {
         "path": "package.json",
-        "sha256": "e65a2d86ee22dcb19900e2d1cdf044a07cb4b45997058aa35aab6112295fe32b",
-        "bytes": 12199
+        "sha256": "b650f216304e9019254e99ccfe5e1ec600ad4ad244b5a9ef5afd30bda2387f55",
+        "bytes": 12240
       },
       {
         "path": "eleventy.config.mjs",

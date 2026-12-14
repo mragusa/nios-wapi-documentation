@@ -25,6 +25,10 @@ function validate(c, route, method, data, fail) {
   fail();
 }
 
+export function validateNativeRequest(context, route, method, data, errorCode) {
+  validate(context, route, method, data, () => { throw failure(errorCode); });
+}
+
 export function validateNativeContext({env = process.env, mode, runId, view}, errorCode) {
   const fail = () => { throw failure(errorCode); };
   if (env.WAPI_HOST !== "10.113.21.86" || (env.WAPI_VERSION && env.WAPI_VERSION !== "v2.14") ||

@@ -1,5 +1,16 @@
 # Live Lab Testing Authorization and Boundaries
 
+## Latest cURL/Bash HTTP observations
+
+The [cURL and Bash paths](CURL_BASH_CAA_TRANSPORT.md) each completed one
+existing two-fixture CAA case in16 requests, two creates/two deletes and
+zero PUTs. Bash execs the same cURL client; it is not an independent HTTP
+stack. Node retained journals, ownership and recovery authority.
+Fresh audit gates observed101/25 before cURL,103/26 between attempts and
+105/27 afterward, with zero present/unresolved entries.
+The middle audit was reused only without intervening writes.
+Existing CAA limits, PowerShell deferral and separate approval gates remain.
+
 ## Latest native Rust HTTP observation
 
 The [Rust transport](RUST_CAA_TRANSPORT.md) completed one existing CAA case
