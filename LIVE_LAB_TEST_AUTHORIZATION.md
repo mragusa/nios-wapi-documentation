@@ -1,5 +1,23 @@
 # Live Lab Testing Authorization and Boundaries
 
+## Latest native Rust HTTP observation
+
+The [Rust transport](RUST_CAA_TRANSPORT.md) completed one existing CAA case
+in 16 requests, two creates/two deletes and zero PUTs, under Node safety
+orchestration. Both new owned fixtures were disabled and verified.
+Its private offline build was removed; independent post-audit observed
+101 absent across 25 runs, zero unresolved.
+
+The user separately approved direct `serde = "=1.0.229"` with `derive` for
+this helper, offline-cached only and without registry-version/checksum
+changes. All132 registry identities were preserved; no other dependency
+approval is implied. The read crate remains unchanged.
+
+A measured native deadline failure was repaired and proved offline before
+this live attempt. No existing policy, DNS/CA enforcement, full native
+workflow, update coverage or six-language write parity is claimed.
+PowerShell writes remain deferred; all prior operational blocks apply.
+
 ## Latest native Go HTTP observation
 
 The [Go transport](GO_CAA_TRANSPORT.md) completed one existing CAA case in

@@ -164,7 +164,7 @@ export function preflightLab(env, mode, transport) {
 // Direct callers retain their own coordination responsibility.
 export async function runLab({ env = process.env, transport, runId = newRunId(),
   mode = "dry-run", scenario = "standard", profile, canaryCase, transportKind, manifest, persist = async () => {} } = {}) {
-  if (transportKind !== undefined && !["python", "go"].includes(transportKind)) fail("INVALID_TRANSPORT");
+  if (transportKind !== undefined && !["python", "go", "rust"].includes(transportKind)) fail("INVALID_TRANSPORT");
   if (transportKind !== undefined && transport !== undefined) fail("TRANSPORT_CONFLICT");
   if (canaryCase !== undefined && !["srv", "caa"].includes(canaryCase)) fail("INVALID_CANARY_CASE");
   if (mode === "recover" && canaryCase !== undefined && canaryCase !== manifest?.canaryCase)
@@ -261,6 +261,13 @@ export async function runLab({ env = process.env, transport, runId = newRunId(),
   if (transportKind === "go") {
     const { createGoTransport } = await import("./live-lab-go-transport.mjs");
     const resource = await createGoTransport({ env, mode, runId: m.runId,
+      view: mode === "recover" ? m.view : env.WAPI_LAB_VIEW || "default" });
+    closeTransport = resource.close;
+    transport = resource.transport;
+  }
+  if (transportKind === "rust") {
+    const { createRustTransport } = await import("./live-lab-rust-transport.mjs");
+    const resource = await createRustTransport({ env, mode, runId: m.runId,
       view: mode === "recover" ? m.view : env.WAPI_LAB_VIEW || "default" });
     closeTransport = resource.close;
     transport = resource.transport;
@@ -777,7 +784,7 @@ export async function main(args = process.argv.slice(2), env = process.env, depe
   let profile, canaryCase, transportKind;
   const transportArgs = args.filter(arg => arg.startsWith("--transport="));
   if (transportArgs.length) {
-    if (transportArgs.length !== 1 || !["--transport=python", "--transport=go"].includes(transportArgs[0])) fail("INVALID_TRANSPORT");
+    if (transportArgs.length !== 1 || !["--transport=python", "--transport=go", "--transport=rust"].includes(transportArgs[0])) fail("INVALID_TRANSPORT");
     transportKind = transportArgs[0].slice("--transport=".length);
     args = args.filter(arg => arg !== transportArgs[0]);
   }

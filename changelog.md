@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### CP-28 - Native Rust HTTP for the CAA subset
+
+- Added offline Rust HTTP with explicitly approved direct Serde derive; preserved all132 registry identities and the read crate.
+- Repaired a measured streaming-deadline failure and unbounded test harness; final native9/unit3 and full checks passed.
+- One16-request live run passed with zero PUTs and no retained build directory. Independent audit observed101 identities absent across25 runs, zero unresolved. PowerShell remains deferred.
+
 ### CP-28 - PowerShell write candidate deferred
 
 - Offline actual-child testing observed a lost CAA DELETE being sent twice, concealing uncertainty and permitting parent deletion.

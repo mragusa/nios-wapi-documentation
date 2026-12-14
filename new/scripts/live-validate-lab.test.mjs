@@ -1425,6 +1425,171 @@ test("canary CAA Go resource finally covers initialization, persistence, cleanup
   } finally { console.log = originalLog; }
 });
 
+test("canary CAA Rust selection is closed and dry-run requires neither Rust nor a factory", async () => {
+  const base = { env: { ...env, PATH: "/no-rust-executables" }, profile: "canary", canaryCase: "caa" };
+  const native = await runLab(base);
+  const { transport, ...plan } = await runLab({ ...base, transportKind: "rust" });
+  assert.equal(transport, "rust");
+  assert.deepEqual(plan, native);
+  assert.deepEqual(plan.plan.map(p => [p.object, p.methods]), [
+    ["zone_auth", ["POST", "GET", "DELETE"]], ["record:caa", ["POST", "GET", "DELETE"]]
+  ]);
+  for (const transportKind of [null, "", "Rust", "cargo", "powershell", "unknown"])
+    await assert.rejects(runLab({ ...base, transportKind }), { code: "INVALID_TRANSPORT" });
+  await assert.rejects(runLab({ ...base, transportKind: "rust", transport: () => assert.fail("HTTP called") }),
+    { code: "TRANSPORT_CONFLICT" });
+  await assert.rejects(runLab({ ...base, mode: "run", transportKind: "rust" }), { code: "CREDENTIALS_REQUIRED" });
+  const manifest = { ...context("fixture123"), profile: "canary", canaryCase: "caa", view: "recovered-view" };
+  for (const extra of [{ profile: "standard", canaryCase: undefined }, { canaryCase: undefined },
+    { canaryCase: "srv" }, { profile: "standard", canaryCase: undefined, scenario: "authoritative-copy" },
+    { profile: "standard", canaryCase: undefined, scenario: "rpz-copy" }]) {
+    await assert.rejects(runLab({ ...base, ...extra, transportKind: "rust" }), { code: "INVALID_TRANSPORT" });
+    await assert.rejects(runLab({ env, mode: "recover", transportKind: "rust", manifest: { ...manifest, ...extra } }),
+      { code: "INVALID_TRANSPORT" });
+  }
+  await assert.rejects(runLab({ env, mode: "recover", transportKind: "rust", manifest }),
+    { code: "CREDENTIALS_REQUIRED" });
+  await assert.rejects(runLab({ env, mode: "recover", transportKind: "rust", manifest, canaryCase: "srv" }),
+    { code: "CANARY_CASE_MISMATCH" });
+  const seam = { get outputRoot() { assert.fail("filesystem accessed"); } };
+  for (const args of [
+    ["--run", "--transport=rust", "--transport=rust"], ["--run", "--transport=rust", "--transport=python"],
+    ["--run", "--transport=go", "--transport=rust"], ["--run", "--transport=powershell"],
+    ["--run", "--transport=rust"], ["--run", "--profile=canary", "--transport=rust"],
+    ["--run", "--profile=canary", "--canary-case=srv", "--transport=rust"],
+    ["--copy-run", "--transport=rust"], ["--rpz-copy-run", "--transport=rust"],
+    ["--recover", "fixture123", "--profile=standard", "--transport=rust"]
+  ]) await assert.rejects(main(args, env, seam), { code: "INVALID_TRANSPORT" });
+});
+
+test("canary CAA Rust CLI new-run action and recovery pass authority under writer lock", async t => {
+  const root = await artifactFS.mkdtemp(path.join(
+    "/private/var/folders/6y/ndp9mb5927d8nkh9blv96vfh0000gp/T/opencode", "rust-cli-"));
+  t.after(() => artifactFS.rm(root, { recursive: true, force: true }));
+  const credentials = { ...env, WAPI_USERNAME: syntheticCredentialFixture, WAPI_PASSWORD: syntheticCredentialFixture };
+  const manifest = { ...context("fixture123"), profile: "canary", canaryCase: "caa", view: "recovered-view" };
+  const originalLog = console.log;
+  console.log = () => {};
+  try {
+    for (const mode of ["dry-run", "run", "recover"]) {
+      let calls = 0;
+      await main(mode === "recover" ? ["--recover", "fixture123", "--transport=rust"] :
+        [`--${mode}`, "--profile=canary", "--canary-case=caa", "--transport=rust"],
+      mode === "dry-run" ? env : credentials, { outputRoot: root,
+        readManifest: async () => { assert.equal(mode, "recover"); return JSON.stringify(manifest); },
+        runner: async options => {
+          calls++;
+          assert.equal(options.transportKind, "rust");
+          assert.equal(options.mode, mode);
+          assert.deepEqual(options.manifest, mode === "recover" ? manifest : undefined);
+          if (mode === "recover") {
+            assert.equal(Object.hasOwn(options, "canaryCase"), false);
+            assert.equal(options.manifest.view, "recovered-view");
+          } else {
+            assert.equal(options.profile, "canary");
+            assert.equal(options.canaryCase, "caa");
+          }
+          if (mode !== "dry-run") {
+            assert.equal(typeof options.persist, "function");
+            await artifactFS.lstat(path.join(root, ".writer.lock"));
+          }
+          return { status: mode === "dry-run" ? "dry-run" : "passed" };
+        } });
+      assert.equal(calls, 1);
+      await assert.rejects(artifactFS.lstat(path.join(root, ".writer.lock")), { code: "ENOENT" });
+    }
+    for (const canaryCase of [undefined, "srv"]) await assert.rejects(
+      main(["--recover", "fixture123", "--transport=rust"], credentials,
+        { outputRoot: root, readManifest: async () => JSON.stringify({ ...manifest, canaryCase }),
+        runner: () => assert.fail("non-CAA authority reached runner") }), { code: "INVALID_TRANSPORT" });
+  } finally { console.log = originalLog; }
+});
+
+test("canary CAA Rust resource is awaited through initialization, cleanup, persistence and lock release", async t => {
+  const root = await artifactFS.mkdtemp(path.join(
+    "/private/var/folders/6y/ndp9mb5927d8nkh9blv96vfh0000gp/T/opencode", "rust-runner-resource-"));
+  t.after(() => artifactFS.rm(root, { recursive: true, force: true }));
+  const stubURL = new URL(`file://${path.join(root, "rust-stub.mjs")}`);
+  await artifactFS.writeFile(stubURL,
+    "let factory; export function configure(value) { factory = value; }\n" +
+    "export async function createRustTransport(options) { return factory(options); }\n");
+  const sourceURL = new URL("./live-validate-lab.mjs", import.meta.url);
+  let source = await artifactFS.readFile(sourceURL, "utf8");
+  for (const name of ["lab-artifact-store.mjs", "lab-writer-lock.mjs",
+    "live-lab-python-transport.mjs", "live-lab-go-transport.mjs"])
+    source = source.replaceAll(`"./${name}"`, JSON.stringify(new URL(name, sourceURL).href));
+  source = source.replace('"./live-lab-rust-transport.mjs"', JSON.stringify(stubURL.href));
+  const copyURL = new URL(`file://${path.join(root, "runner.mjs")}`);
+  await artifactFS.writeFile(copyURL, source);
+  const copied = await import(copyURL.href), stub = await import(stubURL.href);
+  const credentials = { ...env, WAPI_USERNAME: syntheticCredentialFixture, WAPI_PASSWORD: syntheticCredentialFixture };
+  stub.configure(() => assert.fail("dry-run instantiated Rust factory"));
+  await copied.runLab({ env: { ...env, PATH: "" }, profile: "canary", canaryCase: "caa", transportKind: "rust" });
+  for (const fault of ["none", "initialization", "persistence", "cleanup", "final-save"]) {
+    const f = canaryFixture({ canaryCase: "caa" }), events = [];
+    const primary = new Error(fault);
+    let closed = 0;
+    stub.configure(options => {
+      assert.equal(options.runId, "fixture123");
+      assert.equal(options.view, "default");
+      assert.equal(options.mode, "run");
+      events.push("factory");
+      return { close: async () => { closed++; await Promise.resolve(); events.push("close"); },
+        get transport() {
+          if (fault === "initialization") throw primary;
+          return async (route, method, data) => {
+            events.push(method);
+            if (fault === "cleanup" && method === "DELETE") throw primary;
+            return f.transport(route, method, data);
+          };
+        } };
+    });
+    const action = () => copied.runLab({ env: credentials, mode: "run", profile: "canary",
+      canaryCase: "caa", transportKind: "rust", runId: "fixture123", persist: async (m, r) => {
+        events.push("save");
+        assert.equal(Object.hasOwn(m, "transport"), false);
+        assert.equal(Object.hasOwn(m, "transportKind"), false);
+        if (fault === "persistence" || (fault === "final-save" && r.cleanup !== "not-needed")) throw primary;
+      } });
+    if (["initialization", "persistence", "final-save"].includes(fault)) await assert.rejects(action(), e => e === primary);
+    else assert.equal((await action()).status, fault === "none" ? "passed" : "failed");
+    assert.equal(closed, 1);
+    assert.equal(events.at(-1), "close");
+    if (fault !== "initialization") assert.equal(events.at(-2), "save");
+    if (fault === "none") assert.equal(f.objects.size, 0);
+  }
+  const closeError = new Error("Rust close failure"), events = [];
+  const f = canaryFixture({ canaryCase: "caa" });
+  stub.configure(async options => {
+    await artifactFS.lstat(path.join(root, ".writer.lock"));
+    assert.equal(options.mode, "recover");
+    assert.equal(options.runId, "fixture123");
+    assert.equal(options.view, "recovered-view");
+    return { transport: f.transport, close: async () => {
+      await artifactFS.lstat(path.join(root, ".writer.lock"));
+      const savedManifest = JSON.parse(await artifactFS.readFile(path.join(root, "fixture123", "recovery.json"), "utf8"));
+      const savedResult = JSON.parse(await artifactFS.readFile(path.join(root, "fixture123", "result.json"), "utf8"));
+      assert.equal(savedManifest.view, "recovered-view");
+      assert.equal(Object.hasOwn(savedManifest, "transport"), false);
+      assert.equal(savedResult.transport, "rust");
+      events.push("close-start");
+      await Promise.resolve();
+      events.push("close-end");
+      throw closeError;
+    } };
+  });
+  const originalLog = console.log;
+  console.log = () => {};
+  try {
+    await assert.rejects(copied.main(["--recover", "fixture123", "--transport=rust"], credentials,
+      { outputRoot: root, readManifest: async () => JSON.stringify({
+        ...context("fixture123"), profile: "canary", canaryCase: "caa", view: "recovered-view" }),
+      runner: options => copied.runLab({ ...options, runId: "different123" }) }), e => e === closeError);
+    assert.deepEqual(events, ["close-start", "close-end"]);
+    await assert.rejects(artifactFS.lstat(path.join(root, ".writer.lock")), { code: "ENOENT" });
+  } finally { console.log = originalLog; }
+});
+
 test("CLI pure gates precede filesystem and runner access", async () => {
   const seam = { get outputRoot() { assert.fail("filesystem seam accessed"); } };
   for (const [args, values, code] of [

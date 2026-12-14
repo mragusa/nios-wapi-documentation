@@ -3343,6 +3343,78 @@ The 6,151 preview entries and 26 operational targets are not the active
 
 ## Safety and completion controls
 
+### CP-28 — Native Rust HTTP for owned CAA (Pass24)
+
+- Continued from `55859607` (PowerShell deferred). User explicitly selected
+  approval of direct serde={version="=1.0.229",features=["derive"]} for new
+  RustCAAhelper, offlinecachedONLY/no registry-version/checksum changes.
+  Existingreqwest0.12.28/defaultfalse/blocking/rustls-tls andserde_json1.0.154
+  pins preserved; existingreadcrate untouched.
+- New nonpublishablecrate strictderived Envelope/Payload directly frombytes,
+  denyunknown/duplicate/case fields, actualuntaggedpayloaddup tests,
+  absentdata distinguishedfromnull, exactCAAauthority/noPUT/recovernoPOST.
+  Parent compared132registry identities name/version/source/checksum EXACT,
+  nonSerdemetadataexact, onlynewrootdirectserde+serde_deriveedge changed.
+  RegistryidentityproofSHA
+  `0a30ac6f2469324b9eaa8b956826a9941f94d8e39fa8884c9a4edd6952141d74`;
+  finalCargo.lock SHA
+  `489409faace46d2b1b71e508bba107f62bb008b3b1f1b26cd234d13630e39c00`.
+- Factory mirrorsreviewedGo resource pattern WITHOUTrefactoringworking
+  transports: directinstalledCargo/rustc/rustdoc, no rustupinstaller,
+  offline/locked/quiet fixedmanifest/private target build once beforeHTTP
+  withinwriterlock. Cleancompiler env,120s/64KiB, Unixprocessgroups,
+  awaitclose/dispose afterjournalcleanup/save, preserveonsignalingfailure.
+  RustselectorCAAonly/resultmarker only; dryrunno child/build.
+- Native client explicitly no_proxy/redirectnone/retrynever, fixedHTTPS,
+  freshHTTP1/noidlepool, boundedUTF8body/privateenvelope. Public Serde,
+  pinnedreqwest0.12.28 andRuststdlib docs checked before newAPIs.
+  No applicationretry/client fallback. Node retainsalljournals/ownership.
+- Criticalcounterexample BEFORElive: oldnative-suite-1 stalled afterfirst
+  subtest. Parent readharness child hadnoouterdeadline; interruptedbackground
+  run and resumed boundedforensics. Savedactualchild activeTrickle1HTTP/
+  188bytes stillalive19003ms, diagnosticSIGKILL required (probeexit2).
+  Native15sbodyclaim DISPROVEN; per-readresetmechanism onlyinference.
+  No residualownedprocess/port found; failedprobe/fixture/logs preserved.
+- OracleGO minimalrepair, parent6linefallible stdlib watchdog captures
+  Instant15 beforeclientbuild, sleepremaining/silentexit1/nojoin.
+  Rustdestructors skippedonexpiry, OSclosure+Nodeuncertainty remain; cannot
+  prove servercancellation. Reqwesttimeout/sharedparent17s unchanged.
+  Testchild19s killawaitclose rejects distinctTEST_CHILD_DEADLINE, cannot
+  masknativefailure; fixture-ownedsockets destroyed/shutdownbounded.
+- Finalfocusednative9/9 exit0, rawtrickle15034ms/code1/signalnull/emptyoutput.
+  Nativeunit3/format/lockfreeze passed. Healthy2POST0PUTCAAthenzoneDELETE;
+  lostPOST/DELETElatecompletion stickyparentprotection/recovernoPOSTPUT,
+  exactwirecounts/no replay/duplicatecreation passed. Compiler lifecycle
+  matrix includesmissingtoolchain/initfailure/timeoutoverflow/descendants/
+  syntheticEPERM preservation/disposal. No currentbuild-* dirs remained;
+  historicalfailedsuite preserved intentionally.
+- Parentreadartifacts, oracleclosingconditionalGO satisfied. Fullnpmtest/
+  validation/provenance/whitespace passed. Exactnine-path implementationscope
+  andhistorical51521CLI suffix unchanged SHA
+  `51a0a967d6d1f9b6044761d299d20fbc839ced91378834cdc3a76240eea2e00d`.
+  No shared/PythonGo/readcrate/auditor/store/lock/cap changes.
+- Freshpreaudit24runs99absent/0present/0unresolved. ONEexplicitRustCAA
+  invocation exited0:16requests/twoPOST201/zeroPUT/CAAthenzoneDELETE200.
+  Bothdisabletrue/exactCAA/ownership readbacks passed; privatebuildremoved.
+  Postaudit25runs101absent/0present/0unresolved, zerobuilddirs; parentindependent
+  method/status/order/count/transport/disposition proof passed.
+- Result: [RUST_CAA_TRANSPORT.md](RUST_CAA_TRANSPORT.md). NativeRustHTTP
+  onlythiscase withNodesafetyorchestration; no fullynativeworkflow/SDK/
+  update/sixlanguagewriteparity/DNSnonpublication/CAenforcement. Noexisting
+  policy/DNS/CA/receiver calls. PowerShellSTILLDEFERRED.
+  Active2.13.7/history/blocks/separateapprovals unchanged.
+- Ignored evidence `new/test-results/lab-validation/cp-rust-caa-`:
+  approval-docs-proof/independent-lock-proof/integrated-checks/cli-plan/
+  scope-pre-proof/pre-audit/invocation/post-audit/independent-proof/
+  closing-checks.nuon andhistorical-proof.json.
+  `new/test-results/live-lab-rust/` retainsinitiallockfailure, failedprobe/
+  interruptedrun, format/unit/lockproofs, final9passing log, rawtrickle and
+  wire-count summaries. No failedhistoricalartifact rewritten aspass.
+- Completion lookup:
+  `git log -1 --format='%h %s' --grep='verify native Rust HTTP for owned CAA'`.
+- Closing configuredlint, Rustnote lint, secret scan, provenance and whitespace
+  checks all exited0; retained closing-checks evidence. No further live calls.
+
 ### CP-28 — PowerShell CAA write candidate deferred (Pass23)
 
 - Continued from `b3308367`. Candidate reused sharedNode IPC with independent
