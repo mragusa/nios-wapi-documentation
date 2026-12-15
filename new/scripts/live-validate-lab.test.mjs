@@ -1616,7 +1616,7 @@ test(`canary CAA ${language} closed selector and CLI gates need no helper for dr
   await assert.rejects(runLab({ ...base, mode: "run", transportKind: language }), { code: "CREDENTIALS_REQUIRED" });
   const manifest = { ...context("fixture123"), profile: "canary", canaryCase: "caa", view: "recovered-view" };
   for (const extra of [{ profile: "standard", canaryCase: undefined }, { canaryCase: undefined },
-    { canaryCase: "srv" }, { profile: "standard", canaryCase: undefined, scenario: "authoritative-copy" },
+    { profile: "standard", canaryCase: undefined, scenario: "authoritative-copy" },
     { profile: "standard", canaryCase: undefined, scenario: "rpz-copy" }]) {
     await assert.rejects(runLab({ ...base, ...extra, transportKind: language }), { code: "INVALID_TRANSPORT" });
     await assert.rejects(runLab({ env, mode: "recover", transportKind: language,
@@ -1633,7 +1633,6 @@ test(`canary CAA ${language} closed selector and CLI gates need no helper for dr
     ["--run", `--transport=${language}`, "--transport=python"],
     ["--run", "--transport=unknown"], ["--run", `--transport=${language}`],
     ["--run", "--profile=canary", `--transport=${language}`],
-    ["--run", "--profile=canary", "--canary-case=srv", `--transport=${language}`],
     ["--copy-run", `--transport=${language}`], ["--rpz-copy-run", `--transport=${language}`],
     ["--recover", "fixture123", "--profile=standard", `--transport=${language}`]
   ]) await assert.rejects(main(args, env, seam), { code: "INVALID_TRANSPORT" });
@@ -1671,9 +1670,9 @@ test(`canary CAA ${language} closed selector and CLI gates need no helper for dr
       assert.equal(calls, 1);
       await assert.rejects(artifactFS.lstat(path.join(root, ".writer.lock")), { code: "ENOENT" });
     }
-    await assert.rejects(main(["--recover", "fixture123", `--transport=${language}`], credentials,
+    await assert.rejects(main(["--recover", "fixture123", "--canary-case=caa", `--transport=${language}`], credentials,
       { outputRoot: root, readManifest: async () => JSON.stringify({ ...manifest, canaryCase: "srv" }),
-      runner: () => assert.fail("non-CAA authority reached runner") }), { code: "INVALID_TRANSPORT" });
+      runner: () => assert.fail("mismatched authority reached runner") }), { code: "CANARY_CASE_MISMATCH" });
   } finally { console.log = originalLog; }
 });
 

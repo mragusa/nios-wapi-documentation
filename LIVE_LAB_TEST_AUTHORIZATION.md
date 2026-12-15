@@ -1,5 +1,21 @@
 # Live Lab Testing Authorization and Boundaries
 
+## Latest cURL/Bash SRV observations and admission stop
+
+The [cURL and Bash SRV paths](CURL_BASH_SRV_TRANSPORT.md) each completed one
+existing three-fixture case in26 requests, including one port-only PUT.
+Bash executes the same cURL client; these are not independent HTTP stacks.
+Node retained ownership, journals, locking, reference verification, parent
+protection, and recovery authority.
+Fresh audit gates observed114/30 before cURL,117/31 between probes, and120/32
+after Bash, with zero present or unresolved entries.
+The middle audit was reused only without intervening appliance writes.
+
+The existing32-manifest audit admission limit is now full. **Stop new live
+fixture runs** pending a separately reviewed admission plan; do not raise the
+cap or prune historical journals to make room. Existing threat-protection,
+restart, PowerShell, SDK-adoption, publication, cutover, and schema gates remain.
+
 ## Latest native Rust SRV observation
 
 The [Rust SRV path](RUST_SRV_TRANSPORT.md) completed one existing

@@ -3343,6 +3343,53 @@ The 6,151 preview entries and 26 operational targets are not the active
 
 ## Safety and completion controls
 
+### CP-28 — cURL/Bash SRV paths (Pass29)
+
+- Baseline8f9a3722; existing3fixtureSRVcase port8443→9443 only.
+  Explorer ses_d86749bf1ffeFwS7dqKS2XydP7 founddirectanalogue:
+  existinggenericcurlmethodoption already carriesPUT, no newHTTPoption.
+  FactorydiffonlyadmitsSRVandpassescaseintovalidation; sharedNodevalidator,
+  Bashwrapper, HTTPsafetyoptions, responseframing and lifecycleunchanged.
+  Bashusesexecsamecurlclient, notindependentstack/JSONcodec.
+- Disjointlanes ses_d8673dcd2ffeiGhm5UXnOFEI0o factory+actualpath tests,
+  ses_d86739ce9ffeXA1hXsSjfLqL54 runner/selectorprefix/reconciliation/
+  newselection suite. Parentreadproduction/allnewtests/oldprefixdiffs.
+  ExplicitfiveSRVselectors; standard/default/PS/SDK/oldGo gatesretained.
+  Recovercaseauthorityfrommanifest, explicitmismatchrejectbeforefactory.
+- Nativepathfirstfocused7/7passed: bothhealthy3POST/1PUT/3DELETE,
+  changedvalid/foreignref, lostPOST/PUT/DELETE exactonce+recovery0POSTPUT/
+  actualnestedparentprotection. Bothpaths21sharedNodeauthorityrejections
+  beforeHTTPandbothArefprojectionspositive. No independentnativeparserproof.
+  Partial0–3recoverysharedonepathproof; legacycontext/deadlineregression
+  shared. ExistingCAAHTTP/TLS/version/framing/trickleproof retained.
+  Logsnew/test-results/live-lab-curl-srv/focused-20261215T115418Z-63650.log.
+  ParentremovedONEduplicatediagnosticlanguagekeytestonlyafterfocusedrun;
+  integratedsuitewillrevalidate. Selector20/20 andrunner313/313passed.
+  Historical51521byteEOFsuffixbyteidentical9edde7db/SHAunchanged.
+- Parentregisteredtwonewsuitesnormaltestcommand, newnoteMarkdownlintpassed.
+  Finalprovenance/fulltest/validate/secrets/whitespaceALLexit0;
+  1295pass3inventoryskips, fullsuitecoversdiagnostickeycleanup.
+  Logsnew/test-results/pass29-final-checks/attempt-20261215T185610-66178.
+- Freshpreauditexit0:114absent30runs/0present/0unresolved.
+  ONEcURLSRV invocationexit0:26requests/3POST201/1PUT200/3DELETE200,
+  status+cleanuppassed. Middleauditexit0:117absent31runs/0present/unresolved;
+  reusedasBashpreONLYbecauseparentmadeNOinterveningappliancewrites.
+  ONEBashSRV invocationexit0:same26requestshape/status+cleanuppassed.
+  Finalindependentpostauditexit0:120absent32runs/0present/0unresolved.
+  BothcleanupordersSRV/A/zone; ownedreadbackassertionspassed.
+  Evidencepass29-{preaudit,curl-srv-live,middle-audit,bash-srv-live,
+  postaudit}.json underignorednew/test-results.
+- Explorer ses_d89f92615ffeFyB7iP36FGcZoY independentlyreconciledwrappers/
+  manifests/results: curlrunmxonhztg6iv3yqbc, Bashrunmxonkl5omik8w1qw,
+  each3ownedzone/A/SRVentries/counts/statuses/orderagree. JSONdoesnot
+  independentlyproveparentexecutionordering/nointerveningwrites.
+  No rawHTTPcaptures; Bashstillsharedclientnotindependentstack/codec.
+- Auditadmission32manifestlimitnowFULL; sourcealso256identitylimitunchanged.
+  STOP newlivefixture runs pendingseparatelyreviewedadmissionplan.
+  No capraise, no historicaljournalprune, no33rdrun. No subsequentappliancecalls.
+  Closingnewnote/secrets/provenance/whitespaceexit0.
+  SeeCURL_BASH_SRV_TRANSPORT.md.
+
 ### CP-28 — Native Rust SRV port update (Pass28)
 
 - Baselinef3e15585; existingthreefixtureSRVcase/port8443→9443 only.

@@ -50,7 +50,7 @@ for (const [name, file, factoryName, code] of [
     const module = await loadFactory(file);
     const before = module.probes.boundaries;
     const contextsBefore = module.probes.contexts.length;
-    for (const canaryCase of [...(['go', 'rust'].includes(name) ? [] : ['srv']), null, 'unknown', '', false, 0, {}]) {
+    for (const canaryCase of [null, 'unknown', '', false, 0, {}]) {
       await assert.rejects(module[factoryName]({...options(), language: name, canaryCase}), {code});
     }
     assert.equal(module.probes.boundaries, before);

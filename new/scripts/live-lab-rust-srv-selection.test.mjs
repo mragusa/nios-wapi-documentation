@@ -49,11 +49,11 @@ test("Rust SRV and legacy CAA CLI selectors reach the runner only under lock", a
 
 test("Rust selection preserves unsupported transports, profiles and recovery gates", async t => {
   const root = await rootFor(t);
-  for (const transportKind of ["curl", "bash", "powershell", "native", "standard", "historicalGo", "sdk"])
+  for (const transportKind of ["powershell", "native", "standard", "historicalGo", "sdk"])
     await assert.rejects(runLab({ env, profile: "canary", canaryCase: "srv", transportKind }),
       { code: "INVALID_TRANSPORT" });
   const never = () => assert.fail("unsupported selection reached runner");
-  for (const transportKind of ["powershell", "sdk", "curl", "bash"])
+  for (const transportKind of ["powershell", "sdk", "unknown", null])
     await assert.rejects(main(["--run", "--profile=canary", "--canary-case=srv",
       `--transport=${transportKind}`], credentials, { outputRoot: root, runner: never }),
     { code: "INVALID_TRANSPORT" });

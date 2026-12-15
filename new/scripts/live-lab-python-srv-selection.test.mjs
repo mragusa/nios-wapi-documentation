@@ -17,15 +17,14 @@ async function rootFor(t) {
   return root;
 }
 
-test("runLab admits Python, Go and Rust SRV only and preserves every CAA selector", async () => {
+test("runLab admits all five native SRV selectors and preserves every CAA selector", async () => {
   for (const transportKind of kinds) {
     assert.equal((await runLab({ env, profile: "canary", canaryCase: "caa", transportKind })).transport, transportKind);
-    if (["python", "go", "rust"].includes(transportKind)) {
+    {
       const result = await runLab({ env, profile: "canary", canaryCase: "srv", transportKind });
       assert.equal(result.canaryCase, "srv");
       assert.deepEqual(result.plan.map(p => p.object), ["zone_auth", "record:a", "record:srv"]);
-    } else await assert.rejects(runLab({ env, profile: "canary", canaryCase: "srv", transportKind }),
-      { code: "INVALID_TRANSPORT" });
+    }
     for (const options of [{}, { profile: "standard" }, { profile: "canary" },
       { scenario: "authoritative-copy" }, { scenario: "rpz-copy" }])
       await assert.rejects(runLab({ env, transportKind, ...options }), { code: "INVALID_TRANSPORT" });
@@ -36,14 +35,14 @@ test("runLab admits Python, Go and Rust SRV only and preserves every CAA selecto
 });
 
 test("runLab recovery takes case authority from manifest and rejects explicit mismatch", async () => {
-  for (const transportKind of ["python", "go", "rust"]) for (const canaryCase of ["srv", "caa"]) {
+  for (const transportKind of kinds) for (const canaryCase of ["srv", "caa"]) {
     // Credentials gate proves selection succeeded without starting any helper.
     await assert.rejects(runLab({ env, mode: "recover", transportKind, manifest: manifest(canaryCase) }),
       { code: "CREDENTIALS_REQUIRED" });
     await assert.rejects(runLab({ env, mode: "recover", transportKind, manifest: manifest(canaryCase),
       canaryCase: canaryCase === "srv" ? "caa" : "srv" }), { code: "CANARY_CASE_MISMATCH" });
   }
-  for (const transportKind of kinds.slice(3))
+  for (const transportKind of ["powershell", "native", "sdk", "historicalGo"])
     await assert.rejects(runLab({ env, mode: "recover", transportKind, manifest: manifest("srv") }),
       { code: "INVALID_TRANSPORT" });
   for (const values of [{ profile: "standard", canaryCase: undefined }, { canaryCase: undefined },
@@ -59,9 +58,7 @@ test("CLI run/recover selectors remain exact and recovery authority is checked u
   console.log = () => {};
   t.after(() => { console.log = originalLog; });
   for (const transportKind of kinds) for (const canaryCase of ["caa", "srv"]) {
-    const allowed = canaryCase === "caa" || ["python", "go", "rust"].includes(transportKind);
     const runner = async options => {
-      assert.equal(allowed, true);
       assert.equal(options.transportKind, transportKind);
       await fs.lstat(path.join(root, ".writer.lock"));
       if (options.mode === "recover") {
@@ -75,8 +72,7 @@ test("CLI run/recover selectors remain exact and recovery authority is checked u
       ["--run", "--profile=canary", `--canary-case=${canaryCase}`, `--transport=${transportKind}`],
       ["--recover", "fixture123", `--transport=${transportKind}`]
     ]) {
-      if (allowed) await main(args, credentials, dependencies);
-      else await assert.rejects(main(args, credentials, dependencies), { code: "INVALID_TRANSPORT" });
+      await main(args, credentials, dependencies);
     }
   }
   const never = () => assert.fail("incompatible selector reached runner");

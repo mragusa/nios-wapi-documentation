@@ -49,7 +49,7 @@ test("Go SRV and legacy CAA CLI selectors reach the runner only under lock", asy
 
 test("Go selection preserves unsupported transports, profiles and recovery gates", async t => {
   const root = await rootFor(t);
-  for (const transportKind of ["curl", "bash", "powershell", "native", "standard", "historicalGo"])
+  for (const transportKind of ["powershell", "native", "standard", "historicalGo"])
     await assert.rejects(runLab({ env, profile: "canary", canaryCase: "srv", transportKind }),
       { code: "INVALID_TRANSPORT" });
   const never = () => assert.fail("unsupported selection reached runner");
