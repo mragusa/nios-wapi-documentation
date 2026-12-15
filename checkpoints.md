@@ -3343,6 +3343,66 @@ The 6,151 preview entries and 26 operational targets are not the active
 
 ## Safety and completion controls
 
+### CP-28 — Native Rust SRV port update (Pass28)
+
+- Baselinef3e15585; existingthreefixtureSRVcase/port8443→9443 only.
+  Optionalcasecontext defaultCAA; canonicalwire emitscase onlySRV.
+  Rusttypeddenyunknownpayloads addA/SRV/port with unsignedinteger fields;
+  exactcaseallowlists prevent cross-case untaggedpayload authorization.
+  PUTonlyrun/SRVref/emptyquery/exactport9443; recover0POSTPUT.
+  Bothbase+TTLexpandedArefprojections admitted; collectionbaseonly.
+- Explorer ses_d86849e23ffe0a1RuUzTITeayy reconGO; lanes
+  ses_d86836dceffexnZ0g7cV1KwA7V Rusthelper/factory/newnative suite,
+  ses_d868334eeffex9WOwgURi8F2F3 runner/selectorprefix/reconciliation/
+  newselection suite. Parent inspected production and test artifacts.
+  SharedNodevalidator/watchdog/HTTP/builddisposal/readcrate/dependencies
+  unchanged inintendedscope; exactgraphverificationpendingfinalchecks.
+- Nativecompiledchildsuitefirstpass7/7, no failures/skips:
+  new/test-results/live-lab-rust-srv/first-20261215T183712-34509.log.
+  UniqueevidenceJSONavoids overwritinghistoricalfailures. Proofincludes
+  21Node+nativeinvalid/14rawnativezeroHTTP, bothArefpositive, healthy3POST/
+  1PUT/3DELETE, changedref/foreignstickyparent, lostPOSTPUTDELETE0replay,
+  actualnestedparentprotection throughrecovery, partial0–3frozenseed,
+  and unmaskabledeadline/awaitedclose.
+  Selector+runnerfocusedcommands passed; historical51521suffixunchanged.
+- Rustfmtbinaryunavailable ininstalleddirecttoolchain; no installation
+  attempted, no formatterverificationclaim. NewnoteMarkdownlintpassed.
+  Oracle ses_d9f60f6ceffenzgqHnDfcBndRC narrowauthorityreviewGO;
+  liveconditional onfinalchecks/exact132registryfreeze/freshaudit.
+  NoPass28applianceactivity. Latest111absent29runs; audit32runlimitunchanged.
+- Originalfullgateexit0:1286pass3skip; provenance/validate/secrets/whitespace
+  passed. ExactCargo.lock+Cargo.tomlbytes and132registryidentity tuples
+  unchanged; separateRustreadcrateclean, historical51521suffixunchanged.
+  Logsnew/test-results/pass28-final-checks/attempt-20261215T183901-35306.
+- UsersubsequentlyinstalledrustfmtandrestoredWAPIsecureenvironment.
+  Parentverifiedpresenceonly, nosecretvalues. Directformattercheckexit1
+  showedwraps; formatterappliedwraps+ONEoptionaltrailingcomma.
+  Strictnonwhitespacetokenproofthereforefailed; preservedattempt
+  new/test-results/pass28-format/attempt-20261215T184238-60527.
+  Parentreadexact62linediff andauthorizedonlythat syntax-equivalentcomma;
+  postformatproofnormalizeswhitespace+thatONEspecificcomma, notalltokens.
+  Targetedold+newRust16tests/directrustfmtcheck/provenance/validate/secrets/
+  whitespace all exit0; finalattempt
+  new/test-results/pass28-format/attempt-20261215T184336-60615.
+  Originalfullsuiteevidencereused; no redundantfullsuiterun.
+- Freshindependentpreauditexit0:111absent29runs/0present/0unresolved.
+  ONE `--run --profile=canary --canary-case=srv --transport=rust`
+  invocationexit0:26requests/3POST201/1PUT200/3DELETE200/status+cleanuppassed.
+  SRV/A/zone cleanuporder, exactsame3fixturecase; runnerownedreadbackasserts
+  old/newport+unchangedtarget/priority/weight/comments/disabledparent.
+  Postauditexit0:114absent30runs/0present/0unresolved; audit32limitunchanged.
+  Evidencepass28-{preaudit,rust-srv-live,postaudit}.json underignored
+  new/test-results. No subsequentapplianceactivity.
+- Explorer ses_d89f92615ffeFyB7iP36FGcZoY independentlyreconciled persisted
+  audit/live/journal/result data for mxomzie3qdhuwlfz: exactly3ownedidentities,
+  counts/statuses/orderagree, noothermutationtypes.
+  Sanitizedmetadata/runnerassertionsarenotrawwirepayloadproof.
+  NarrowfollowupfoundNO factory-ownedbuild-* directories remain.
+  Existingnativebuildroot/targetdirectorypreserved; itsmtimepredatesPass28,
+  ownershipnotestablishedbytimestamps/no deletionauthorized.
+  Closingnewnote/secrets/provenance/whitespaceexit0. No subsequentwrites.
+  SeeRUST_SRV_TRANSPORT.md.
+
 ### CP-28 — Native Go SRV port update (Pass27)
 
 - Baseline31856cdc; next bounded native transport only, same existing

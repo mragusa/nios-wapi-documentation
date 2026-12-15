@@ -1,5 +1,19 @@
 # Live Lab Testing Authorization and Boundaries
 
+## Latest native Rust SRV observation
+
+The [Rust SRV path](RUST_SRV_TRANSPORT.md) completed one existing
+three-fixture case in26 requests: three creates, one port-only PUT
+from8443 to9443, and three deletes. Node retained ownership, journals,
+locking, reference verification, parent protection, and recovery authority.
+Fresh independent audits observed111 identities absent across29runs before
+and114 across30runs afterward, with zero present or unresolved entries.
+The approved132registry dependency identities, Cargo files, and read crate
+remain unchanged. The user-installed formatter passed its post-format check.
+No caps, existing operational exclusions, active contracts, schema approvals,
+SDK adoption, publication, or cutover gates were broadened.
+cURL/Bash remain CAA-only; PowerShell writes remain deferred.
+
 ## Latest native Go SRV observation
 
 The [Go SRV path](GO_SRV_TRANSPORT.md) completed one existing three-fixture

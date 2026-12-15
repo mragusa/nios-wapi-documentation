@@ -1454,7 +1454,7 @@ test("canary CAA Rust selection is closed and dry-run requires neither Rust nor 
   await assert.rejects(runLab({ ...base, mode: "run", transportKind: "rust" }), { code: "CREDENTIALS_REQUIRED" });
   const manifest = { ...context("fixture123"), profile: "canary", canaryCase: "caa", view: "recovered-view" };
   for (const extra of [{ profile: "standard", canaryCase: undefined }, { canaryCase: undefined },
-    { canaryCase: "srv" }, { profile: "standard", canaryCase: undefined, scenario: "authoritative-copy" },
+    { profile: "standard", canaryCase: undefined, scenario: "authoritative-copy" },
     { profile: "standard", canaryCase: undefined, scenario: "rpz-copy" }]) {
     await assert.rejects(runLab({ ...base, ...extra, transportKind: "rust" }), { code: "INVALID_TRANSPORT" });
     await assert.rejects(runLab({ env, mode: "recover", transportKind: "rust", manifest: { ...manifest, ...extra } }),
@@ -1469,7 +1469,6 @@ test("canary CAA Rust selection is closed and dry-run requires neither Rust nor 
     ["--run", "--transport=rust", "--transport=rust"], ["--run", "--transport=rust", "--transport=python"],
     ["--run", "--transport=go", "--transport=rust"], ["--run", "--transport=powershell"],
     ["--run", "--transport=rust"], ["--run", "--profile=canary", "--transport=rust"],
-    ["--run", "--profile=canary", "--canary-case=srv", "--transport=rust"],
     ["--copy-run", "--transport=rust"], ["--rpz-copy-run", "--transport=rust"],
     ["--recover", "fixture123", "--profile=standard", "--transport=rust"]
   ]) await assert.rejects(main(args, env, seam), { code: "INVALID_TRANSPORT" });
@@ -1511,7 +1510,7 @@ test("canary CAA Rust CLI new-run action and recovery pass authority under write
       assert.equal(calls, 1);
       await assert.rejects(artifactFS.lstat(path.join(root, ".writer.lock")), { code: "ENOENT" });
     }
-    for (const canaryCase of [undefined, "srv"]) await assert.rejects(
+    for (const canaryCase of [undefined]) await assert.rejects(
       main(["--recover", "fixture123", "--transport=rust"], credentials,
         { outputRoot: root, readManifest: async () => JSON.stringify({ ...manifest, canaryCase }),
         runner: () => assert.fail("non-CAA authority reached runner") }), { code: "INVALID_TRANSPORT" });

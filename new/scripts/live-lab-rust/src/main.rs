@@ -19,9 +19,14 @@ fn present_payload<'de, D: Deserializer<'de>>(
 ) -> std::result::Result<Option<Payload>, D::Error> {
     Payload::deserialize(d).map(Some)
 }
+fn default_case() -> String {
+    "caa".into()
+}
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Envelope {
+    #[serde(default = "default_case", rename = "canaryCase")]
+    canary_case: String,
     protocol: u8,
     mode: String,
     #[serde(rename = "runId")]
@@ -37,6 +42,33 @@ struct Envelope {
 enum Payload {
     Zone(Zone),
     Caa(Caa),
+    A(A),
+    Srv(Srv),
+    Port(Port),
+}
+#[derive(Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+struct A {
+    name: String,
+    view: String,
+    comment: String,
+    ipv4addr: String,
+}
+#[derive(Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+struct Srv {
+    name: String,
+    view: String,
+    comment: String,
+    target: String,
+    port: u16,
+    priority: u16,
+    weight: u16,
+}
+#[derive(Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+struct Port {
+    port: u16,
 }
 #[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
@@ -105,6 +137,8 @@ fn parse_envelope(raw: &[u8]) -> Result<Envelope> {
     Ok(c)
 }
 fn validate(c: &Envelope) -> Result<()> {
+    require(matches!(c.canary_case.as_str(), "caa" | "srv"))?;
+    let srv = c.canary_case == "srv";
     require(c.protocol == 1 && matches!(c.mode.as_str(), "run" | "recover"))?;
     require(
         (8..=32).contains(&c.run_id.len())
@@ -113,7 +147,9 @@ fn validate(c: &Envelope) -> Result<()> {
                 .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit()),
     )?;
     require((1..=256).contains(&c.view.chars().count()) && clean(&c.view))?;
-    require(c.route.len() <= 4096 && matches!(c.method.as_str(), "GET" | "POST" | "DELETE"))?;
+    require(
+        c.route.len() <= 4096 && matches!(c.method.as_str(), "GET" | "POST" | "DELETE" | "PUT"),
+    )?;
     let rest = c.route.strip_prefix("/wapi/v2.14/").ok_or("route")?;
     let (p, qs) = rest.split_once('?').ok_or("query")?;
     require(
@@ -135,7 +171,9 @@ fn validate(c: &Envelope) -> Result<()> {
     let kind = p.split('/').next().ok_or("kind")?;
     let fields = match kind {
         "zone_auth" => "fqdn,view,comment,disable",
-        "record:caa" => "name,view,comment,disable,ca_flag,ca_tag,ca_value",
+        "record:caa" if !srv => "name,view,comment,disable,ca_flag,ca_tag,ca_value",
+        "record:a" if srv => "name,view,comment,ipv4addr",
+        "record:srv" if srv => "name,view,comment,target,port,priority,weight",
         _ => return Err("kind".into()),
     };
     let reference = p.contains('/');
@@ -143,15 +181,34 @@ fn validate(c: &Envelope) -> Result<()> {
     let zone = format!("wapi-qa-{}.invalid", c.run_id);
     let name = if kind == "zone_auth" {
         zone.clone()
+    } else if kind == "record:a" {
+        format!("alpha.{zone}")
+    } else if kind == "record:srv" {
+        format!("_wapi._tcp.service.{zone}")
     } else {
         format!("owner-policy.{zone}")
     };
     let owner = format!("wapi-lab-owner:{}", c.run_id);
+    if c.method == "PUT" {
+        return require(
+            srv && c.mode == "run"
+                && kind == "record:srv"
+                && reference
+                && q.is_empty()
+                && matches!(&c.data, Some(Payload::Port(p)) if p.port == 9443),
+        );
+    }
     if c.method == "DELETE" && reference && q.is_empty() && absent {
         return Ok(());
     }
     if c.method == "GET" && absent {
         if reference && q == map(&[("_return_fields", fields)]) {
+            return Ok(());
+        }
+        if reference
+            && kind == "record:a"
+            && q == map(&[("_return_fields", "name,view,comment,ipv4addr,ttl,use_ttl")])
+        {
             return Ok(());
         }
         let mut expected = map(&[
@@ -187,7 +244,24 @@ fn validate(c: &Envelope) -> Result<()> {
                 && z.ca_tag == "issue"
                 && z.ca_value == ";",
         ),
-        None => Err("data".into()),
+        Some(Payload::A(z)) => require(
+            kind == "record:a"
+                && z.name == name
+                && z.view == c.view
+                && z.comment == owner
+                && z.ipv4addr == "192.0.2.10",
+        ),
+        Some(Payload::Srv(z)) => require(
+            kind == "record:srv"
+                && z.name == name
+                && z.view == c.view
+                && z.comment == owner
+                && z.target == format!("alpha.{zone}")
+                && z.port == 8443
+                && z.priority == 10
+                && z.weight == 20,
+        ),
+        _ => Err("data".into()),
     }
 }
 #[derive(Serialize)]
