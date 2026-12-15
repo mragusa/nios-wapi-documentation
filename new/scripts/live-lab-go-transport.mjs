@@ -68,7 +68,7 @@ async function compile(directory, binary) {
 }
 
 export async function createGoTransport(options) {
-  if (options.canaryCase !== undefined && options.canaryCase !== 'caa') throw failure();
+  if (options.canaryCase !== undefined && options.canaryCase !== 'caa' && options.canaryCase !== 'srv') throw failure();
   const context = validateNativeContext(options, 'GO_TRANSPORT_ERROR');
   let directory;
   try {

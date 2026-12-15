@@ -62,12 +62,12 @@ func validate(raw []byte) (map[string]json.RawMessage, error) {
 	}
 	for k := range c {
 		switch k {
-		case "protocol", "mode", "runId", "view", "route", "method", "data":
+		case "protocol", "mode", "runId", "view", "route", "method", "data", "canaryCase":
 		default:
 			return nil, bad
 		}
 	}
-	if len(c) != 6 && len(c) != 7 {
+	if len(c) < 6 || len(c) > 8 {
 		return nil, bad
 	}
 	for _, k := range []string{"protocol", "mode", "runId", "view", "route", "method"} {
@@ -77,6 +77,13 @@ func validate(raw []byte) (map[string]json.RawMessage, error) {
 	}
 	if string(c["protocol"]) != "1" {
 		return nil, bad
+	}
+	canary := "caa"
+	if value, ok := c["canaryCase"]; ok {
+		canary = text(value)
+		if canary != "caa" && canary != "srv" {
+			return nil, bad
+		}
 	}
 	mode, run, view := text(c["mode"]), text(c["runId"]), text(c["view"])
 	if (mode != "run" && mode != "recover") || !match("^[a-z0-9]{8,32}$", run) || len([]rune(view)) == 0 || len([]rune(view)) > 256 || !clean(view) {
@@ -121,6 +128,9 @@ func validate(raw []byte) (map[string]json.RawMessage, error) {
 	}
 	kind := strings.Split(p, "/")[0]
 	fields := map[string]string{"zone_auth": "fqdn,view,comment,disable", "record:caa": "name,view,comment,disable,ca_flag,ca_tag,ca_value"}
+	if canary == "srv" {
+		fields = map[string]string{"zone_auth": "fqdn,view,comment,disable", "record:a": "name,view,comment,ipv4addr", "record:srv": "name,view,comment,target,port,priority,weight"}
+	}
 	if fields[kind] == "" {
 		return nil, bad
 	}
@@ -135,10 +145,18 @@ func validate(raw []byte) (map[string]json.RawMessage, error) {
 	key, name := "fqdn", zone
 	if kind == "record:caa" {
 		key, name = "name", "owner-policy."+zone
+	} else if kind == "record:a" {
+		key, name = "name", "alpha."+zone
+	} else if kind == "record:srv" {
+		key, name = "name", "_wapi._tcp.service."+zone
 	}
 	owner := "wapi-lab-owner:" + run
 	if method == "GET" && !present {
-		if ref && reflect.DeepEqual(q, map[string]string{"_return_fields": fields[kind]}) {
+		refFields := fields[kind]
+		if kind == "record:a" {
+			refFields += ",ttl,use_ttl"
+		}
+		if ref && (reflect.DeepEqual(q, map[string]string{"_return_fields": fields[kind]}) || reflect.DeepEqual(q, map[string]string{"_return_fields": refFields})) {
 			return c, nil
 		}
 		expected := map[string]string{key: name, "view": view, "_max_results": "16", "_return_fields": fields[kind]}
@@ -149,6 +167,13 @@ func validate(raw []byte) (map[string]json.RawMessage, error) {
 		if !ref && reflect.DeepEqual(q, expected) {
 			return c, nil
 		}
+	}
+	if method == "PUT" && mode == "run" && canary == "srv" && kind == "record:srv" && ref && len(q) == 0 && present {
+		data, e := object(c["data"])
+		if e == nil && len(data) == 1 && string(data["port"]) == "9443" {
+			return c, nil
+		}
+		return nil, bad
 	}
 	if method == "POST" && mode == "run" && !ref && len(q) == 0 && present {
 		data, e := object(c["data"])
@@ -161,8 +186,16 @@ func validate(raw []byte) (map[string]json.RawMessage, error) {
 			n = 7
 			expected["ca_tag"] = "issue"
 			expected["ca_value"] = ";"
+		} else if kind == "record:a" {
+			expected["ipv4addr"] = "192.0.2.10"
+		} else if kind == "record:srv" {
+			n = 7
+			expected["target"] = "alpha." + zone
 		}
-		if len(data) != n || string(data["disable"]) != "true" {
+		if len(data) != n {
+			return nil, bad
+		}
+		if (kind == "zone_auth" || kind == "record:caa") && string(data["disable"]) != "true" {
 			return nil, bad
 		}
 		for k, v := range expected {
@@ -172,6 +205,9 @@ func validate(raw []byte) (map[string]json.RawMessage, error) {
 			}
 		}
 		if kind == "record:caa" && string(data["ca_flag"]) != "0" {
+			return nil, bad
+		}
+		if kind == "record:srv" && (string(data["port"]) != "8443" || string(data["priority"]) != "10" || string(data["weight"]) != "20") {
 			return nil, bad
 		}
 		return c, nil

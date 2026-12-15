@@ -1,5 +1,18 @@
 # Live Lab Testing Authorization and Boundaries
 
+## Latest native Go SRV observation
+
+The [Go SRV path](GO_SRV_TRANSPORT.md) completed one existing three-fixture
+case in 26 requests: three creates, one port-only PUT from8443 to9443, and
+three deletes. Node retained ownership, journals, locking, parent protection,
+reference verification, and recovery authority.
+The fresh pre-audit observed108 identities absent across28runs; the post-audit
+observed111 across29runs, with zero present or unresolved entries.
+The earlier credential-gate failure made no appliance request.
+No fixtures, caps, dependencies, operational exclusions, SDK-adoption gates,
+publication approvals, or active2.13.7 contracts were broadened.
+Rust/cURL/Bash remain CAA-only; PowerShell writes remain deferred.
+
 ## Latest native Python SRV observation
 
 The [Python SRV path](PYTHON_SRV_TRANSPORT.md) completed one existing

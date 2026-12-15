@@ -46,11 +46,11 @@ for (const [name, file, factoryName, code] of [
   ['curl', './live-lab-curl-transport.mjs', 'createCurlTransport', 'CURL_TRANSPORT_ERROR'],
   ['bash', './live-lab-curl-transport.mjs', 'createCurlTransport', 'CURL_TRANSPORT_ERROR'],
 ]) {
-  test(`${name} factory rejects non-CAA before validation/build/readiness`, async () => {
+  test(`${name} factory rejects unsupported cases before validation/build/readiness`, async () => {
     const module = await loadFactory(file);
     const before = module.probes.boundaries;
     const contextsBefore = module.probes.contexts.length;
-    for (const canaryCase of ['srv', null, 'unknown', '', false, 0, {}]) {
+    for (const canaryCase of [...(name === 'go' ? [] : ['srv']), null, 'unknown', '', false, 0, {}]) {
       await assert.rejects(module[factoryName]({...options(), language: name, canaryCase}), {code});
     }
     assert.equal(module.probes.boundaries, before);

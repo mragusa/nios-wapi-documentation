@@ -1299,7 +1299,7 @@ test("canary CAA Go selector is closed and dry-run never requires Go or changes 
   await assert.rejects(runLab({ ...options, transportKind: "go", transport: () => assert.fail() }),
     { code: "TRANSPORT_CONFLICT" });
   for (const extra of [{ profile: "standard", canaryCase: undefined }, { canaryCase: undefined },
-    { canaryCase: "srv" }, { profile: "standard", canaryCase: undefined, scenario: "authoritative-copy" },
+    { profile: "standard", canaryCase: undefined, scenario: "authoritative-copy" },
     { profile: "standard", canaryCase: undefined, scenario: "rpz-copy" }])
     await assert.rejects(runLab({ ...options, ...extra, transportKind: "go" }), { code: "INVALID_TRANSPORT" });
   await assert.rejects(runLab({ ...options, mode: "run", transportKind: "go" }), { code: "CREDENTIALS_REQUIRED" });
@@ -1307,7 +1307,6 @@ test("canary CAA Go selector is closed and dry-run never requires Go or changes 
   for (const args of [
     ["--run", "--transport=go", "--transport=go"], ["--run", "--transport=go", "--transport=python"],
     ["--run", "--transport=go"], ["--run", "--profile=canary", "--transport=go"],
-    ["--run", "--profile=canary", "--canary-case=srv", "--transport=go"],
     ["--copy-run", "--transport=go"], ["--rpz-copy-run", "--transport=go"],
     ["--recover", "fixture123", "--profile=standard", "--transport=go"]
   ]) await assert.rejects(main(args, env, seam), { code: "INVALID_TRANSPORT" });
@@ -1341,10 +1340,10 @@ test("canary CAA Go CLI new run and recovery pass only selected context under wr
       assert.equal(calls, 1);
       await assert.rejects(artifactFS.lstat(path.join(root, ".writer.lock")), { code: "ENOENT" });
     }
-    for (const canaryCase of [undefined, "srv"]) await assert.rejects(
+    for (const canaryCase of [undefined]) await assert.rejects(
       main(["--recover", "fixture123", "--transport=go"], credentials,
         { outputRoot: root, readManifest: async () => JSON.stringify({ ...manifest, canaryCase }),
-        runner: () => assert.fail("non-CAA recovery reached runner") }), { code: "INVALID_TRANSPORT" });
+        runner: () => assert.fail("unsupported recovery reached runner") }), { code: "INVALID_TRANSPORT" });
   } finally { console.log = originalLog; }
 });
 

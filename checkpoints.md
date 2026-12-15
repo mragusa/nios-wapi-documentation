@@ -3343,6 +3343,65 @@ The 6,151 preview entries and 26 operational targets are not the active
 
 ## Safety and completion controls
 
+### CP-28 — Native Go SRV port update (Pass27)
+
+- Baseline31856cdc; next bounded native transport only, same existing
+  three-fixtureSRVcase/port8443→9443. No sharedvalidator, SDK, dependency,
+  schema, cap, journal, ownership or recovery-algorithm changes.
+  Python+Go now admitSRV; Rust/cURL/Bash remainCAAonly, PowerShelldeferred.
+- Explorer ses_d89f37192ffeYD4EFyoBK6mTnf found directanaloguefeasible.
+  Goauthoritylane ses_d89f2a7c2ffe1JphRv9V3lHy5D; selectorlane
+  ses_d89f2720cffeMgjqzbJYrWyInJ. Parent inspected native/helper/factory,
+  selector production, tests and obsolete-prefix reconciliation.
+  Gohelper admits optionalcase, exact zone/A/SRVpayloads/projections,
+  fixedlexicalinteger values and run-only exactport9443PUT; recover0POSTPUT.
+  Absent/explicitCAA protocol1wirebytes preserved; offlinebuild/disposalunchanged.
+- Firstnative4/7failed healthy/changedvalid/partialseed. Parent found native
+  Arefallowlist admitted onlyTTLexpandedprojection, rejectingbasecleanup.
+  Healthy-onlydiagnostic confirmedAcleanupGET GO_TRANSPORT_ERROR beforeHTTP,
+  aftersuccessfulSRVcleanup. MinimalbaseORexpandedArefrepair, collectiongate
+  unchanged; no fixtureTTLpatch or weakenedassertions.
+  Native7/7passedwith directpositivebothArefprojections.
+- Nativeproof also covers21Node+nativeinvalid/14rawnativezeroHTTP,
+  changedreferenceverification/foreignstickyparent, lostPOST/PUT/DELETE
+  no replay, actualnestedparentprotection through recovery, partial0–3,
+  frozenmanifestseed and unmaskabledeadline/awaitedclose regression.
+  Temporarydiagnosticwriter overwrote originalhealthyfailureJSON during
+  expectednegativecases AFTERparentinspection. Logsremain; overwritten
+  expectedlostDELETEJSON preservedaccuratelynamed, automaticwriterremoved.
+  No claimoriginalhealthyJSONremains. Finalintegratedsuite coversremoval.
+- Selectorchecks15passed. Initialrunner312/313 exposedoneobsolete GoSRV
+  recoverreject expectation; corrected inownedprefix, historicalsuffixuntouched.
+  Finalvalidation ses_d8a0141dfffeXaIEb4pU5SWFqg allcommands exit0:
+  provenancegeneration/npmtest1276pass3skip/validate/secrets/whitespace.
+  Logsnew/test-results/pass27-final-checks/attempt-20261215T182217-8778.
+  Historical51521byteEOFsuffix byteidentical9edde7db SHA
+  51a0a967d6d1f9b6044761d299d20fbc839ced91378834cdc3a76240eea2e00d.
+  Oracle ses_d9f60f6ceffenzgqHnDfcBndRC narrowGoauthorityreviewGO,
+  liveconditional onsettledintegration/finalchecks/freshaudit.
+- Initialfreshauditattempt exit1 CREDENTIALS_REQUIRED beforeHTTP, retained
+  pass27-preaudit.nuon. Userchoseexistingsecureexternalrestoration;
+  functions.shell receivedcredentials, Nushellenvironmentdidnot.
+  No valuesprinted/persisted. Successfulrestoredpreauditexit0:
+  108absent28runs/0present/0unresolved.
+- ONE `--run --profile=canary --canary-case=srv --transport=go` exit0:
+  26requests/3POST201/1PUT200/3DELETE200, status+cleanuppassed.
+  SRV/A/zone deletionorder. Ownedreadbackassertions enforceold/newport
+  and unchangedtarget/priority/weight/comments; zoneonlydisabletrue.
+  Independentpostauditexit0:111absent29runs/0present/0unresolved.
+  Recordedpass27-preaudit-restored.json/pass27-go-srv-live.json/
+  pass27-postaudit.json underignorednew/test-results.
+  No subsequentapplianceactivity.
+- Evidence is sanitizedoperationmetadata and runnerassertions, not raw
+  HTTPpayloadcaptures, generalCRUD/fieldcoverage/multilingualupdates,
+  DNS/service-selection/nonpublicationproof. SeeGO_SRV_TRANSPORT.md.
+- Explorer ses_d89f92615ffeFyB7iP36FGcZoY independently reconciled restored
+  pre/live/post wrappers, deltajournal+result:
+  new/test-results/live-lab/mxomd5ilw7l6q4ax/recovery.json exactlythreeowned
+  identities. Counts/order/statuses/limitsagree; nativebuildrootcontainslogs
+  only, noactivebuilddirs. FocusedbaselineSDK/shared/schema/dependencydiff
+  returnednomatches. Closingnewnote/secrets/provenance/whitespaceexit0.
+
 ### CP-28 — Native Python SRV port update (Pass26)
 
 - Baseline0170bc55; active2.13.7 unchanged. Existing three-fixture SRV case

@@ -17,10 +17,10 @@ async function rootFor(t) {
   return root;
 }
 
-test("runLab admits Python SRV only and preserves every CAA selector", async () => {
+test("runLab admits Python and Go SRV only and preserves every CAA selector", async () => {
   for (const transportKind of kinds) {
     assert.equal((await runLab({ env, profile: "canary", canaryCase: "caa", transportKind })).transport, transportKind);
-    if (transportKind === "python") {
+    if (["python", "go"].includes(transportKind)) {
       const result = await runLab({ env, profile: "canary", canaryCase: "srv", transportKind });
       assert.equal(result.canaryCase, "srv");
       assert.deepEqual(result.plan.map(p => p.object), ["zone_auth", "record:a", "record:srv"]);
@@ -36,14 +36,14 @@ test("runLab admits Python SRV only and preserves every CAA selector", async () 
 });
 
 test("runLab recovery takes case authority from manifest and rejects explicit mismatch", async () => {
-  for (const canaryCase of ["srv", "caa"]) {
+  for (const transportKind of ["python", "go"]) for (const canaryCase of ["srv", "caa"]) {
     // Credentials gate proves selection succeeded without starting any helper.
-    await assert.rejects(runLab({ env, mode: "recover", transportKind: "python", manifest: manifest(canaryCase) }),
+    await assert.rejects(runLab({ env, mode: "recover", transportKind, manifest: manifest(canaryCase) }),
       { code: "CREDENTIALS_REQUIRED" });
-    await assert.rejects(runLab({ env, mode: "recover", transportKind: "python", manifest: manifest(canaryCase),
+    await assert.rejects(runLab({ env, mode: "recover", transportKind, manifest: manifest(canaryCase),
       canaryCase: canaryCase === "srv" ? "caa" : "srv" }), { code: "CANARY_CASE_MISMATCH" });
   }
-  for (const transportKind of kinds.slice(1))
+  for (const transportKind of kinds.slice(2))
     await assert.rejects(runLab({ env, mode: "recover", transportKind, manifest: manifest("srv") }),
       { code: "INVALID_TRANSPORT" });
   for (const values of [{ profile: "standard", canaryCase: undefined }, { canaryCase: undefined },
@@ -59,7 +59,7 @@ test("CLI run/recover selectors remain exact and recovery authority is checked u
   console.log = () => {};
   t.after(() => { console.log = originalLog; });
   for (const transportKind of kinds) for (const canaryCase of ["caa", "srv"]) {
-    const allowed = canaryCase === "caa" || transportKind === "python";
+    const allowed = canaryCase === "caa" || ["python", "go"].includes(transportKind);
     const runner = async options => {
       assert.equal(allowed, true);
       assert.equal(options.transportKind, transportKind);
