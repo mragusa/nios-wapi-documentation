@@ -7,6 +7,11 @@ bounded live outcome are recorded in
 [LIVE_LAB_TEST_AUTHORIZATION.md](LIVE_LAB_TEST_AUTHORIZATION.md).
 The active WAPI 2.13.7 contract and pending corrections remain separate.
 
+The [machine-readable CAA/SRV case slice](LIVE_LAB_CASE_MATRIX.md) indexes
+14 case/execution-path cells without claiming a complete object/field matrix
+or a complete historical-run inventory. Unknown runtime denominators remain
+explicit; schema counts are not runtime coverage percentages.
+
 An independent local join of the saved live root inventory, preserved appliance
 pages and digest-checked official sources established:
 

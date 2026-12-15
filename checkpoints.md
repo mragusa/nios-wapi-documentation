@@ -84,22 +84,23 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-00 | Verify repository and evidence baseline | P0 | Validated | Read-only assessment; reconfirm at resume | S |
 | CP-01 | Preserve reviewed RPZ continuation | P0 | Committed | `1d62954e`; no schema corrections | M |
 | CP-02 | Prepare exact two-selector proposal | P0 | Committed | `820bc02e`; application still requires exact approval | M |
-| CP-03 | Establish versioned coverage/evidence inventory | P1 | In progress | Root280/local282/official278 joined; metadata263 observed/1 failed/16 blocked, behavior matrix open | L |
+| CP-03 | Establish versioned coverage/evidence inventory | P1 | In progress | Metadata inventory plus first14-cell CAA/SRV path slice; full behavior/run matrix and eligible denominators open | L |
 | CP-03-REGISTER-01 | Persist execution register and 67-section traceability | P1 | Committed | Root-document consistency; commit identified by checkpoint ID | M |
+| CP-03-CASE-MATRIX-01 | Index the bounded CAA/SRV execution-path evidence | P1 | Committed | JSON/source-note/commit snapshot,14cells; docs/data+source/ancestry checks passed; broader CP-03 remains open | M |
 | CP-04 | Review/extend bounded read capabilities | P1 | In progress | 263 schema observations/5153 top-level entries plus root/view reads; value/nested/function tests open | M |
-| CP-05 | Validate selected reads by family | P1 | Not started | CP-04; authorized target and version | L |
+| CP-05 | Validate selected reads by family | P1 | In progress | Exact view/networkview scalar and array reads verified; other families, values and contexts open | L |
 | CP-06 | Review CRUD safety and crash-consistent recovery | P1 | In progress | Per-file replacement and cooperating CLI lock complete; broader gaps open | M |
 | CP-06-ATOMIC-01 | Avoid interrupted in-place JSON replacement | P1 | Committed | Per-file only; locate commit by checkpoint ID | M |
 | CP-06-LOCK-01 | Reject overlapping cooperating CLI batches | P1 | Committed | Global local-output lock; locate commit by checkpoint ID | M |
 | CP-06-POLICY-01 | Establish manifest authority and snapshot limits | P1 | Committed | Documentation and synthetic tests only; locate commit by checkpoint ID | M |
-| CP-07 | Validate missing representative CRUD | P1 | In progress | Owned record CRUD plus closed SRV subset verified; other fields/values/families, service behavior and multilingual writes open | L |
+| CP-07 | Validate missing representative CRUD | P1 | In progress | Owned A/AAAA/CNAME/MX/TXT and closed CAA/SRV cases verified; other fields/values/families, service behavior and six-language write parity open | L |
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
 | CP-10 | Disposition three remaining 2.14 enum nodes | P1 | In progress | Copy evidence available; restart remains non-executing | M |
 | CP-10-ACTIVE-01 | Investigate active enum-extraction discrepancies | P1 | In progress | Action14 applied/verified; endpoint log-level9 context reviewed only, residual159 / 85 source fields unapproved | L |
 | CP-11 | Investigate 58 quarantined shapes | P1 | Ready | Context-specific evidence and exact approval before exits | C |
 | CP-12 | Expand RPZ coverage | P2 | Not started | CP-06; scenario approval for cross-view/conflict/enforcement | C |
-| CP-13 | Validate representative live clients | P2 | Not started | Raw reference, client tools, CP-06 for writes | C |
+| CP-13 | Validate representative live clients | P2 | In progress | Custom read/write paths and one guarded Go SDK read verified; stock requestor, generated examples and broader maintained-client parity open | C |
 | CP-14 | Investigate Java runtime ambiguity | P2 | In progress | Isolated candidate retained; tracked adoption unapproved | C |
 | CP-15 | Investigate TLS, HTTP 400 and Go failure | P2 | Ready | Source/CA/environment access as applicable | L |
 | CP-16 | Prepare threat-protection readiness | P3 | Blocked | Suitable additional member and explicit authorization | M |
@@ -113,13 +114,13 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-21-VERSIONS-01 | Review indexed older-version paths in context | P1 | Committed | Seven selected blocks; locate commit by checkpoint ID | M |
 | CP-22 | Extract classified, stable-ID examples | P1 | In progress | Bounded block index first; broader semantic/example coverage remains | L |
 | CP-22-EXTRACT-01 | Establish bounded example extraction and provenance | P1 | Committed | Bounded source index only; locate commit by checkpoint ID | M |
-| CP-23 | Execute selected read-only searches | P2 | Not started | CP-04/20; bounded authorized reads | L |
+| CP-23 | Execute selected read-only searches | P2 | In progress | Exact-view Boolean filters verified on six paths; field-specific regex/family batches remain open | L |
 | CP-24 | Establish deterministic search fixtures | P2 | Not started | CP-06; unique owned resources and independent audit | L |
 | CP-25 | Verify documented regex/case behavior | P2 | Not started | CP-23/24; no stress or unsupported-dialect assumptions | L |
 | CP-26 | Verify controlled negative searches | P2 | Not started | CP-23/24; actual errors, no assumed HTTP status | M |
 | CP-27 | Verify query encoding/escaping | P1 | In progress | Bounded generated regex URLs first; no client/live claims | L |
 | CP-27-ENCODING-01 | Verify generated regex query semantics offline | P1 | Committed | Preserve source field/pattern/bounds; locate commit by checkpoint ID | M |
-| CP-28 | Verify cross-language request parity | P2 | In progress | Six paths, uint/Bool guards, Boolean search and guarded SDK GET; effective behavior/general parser/stock SDK/examples/broad parity open | C |
+| CP-28 | Verify cross-language request parity | P2 | In progress | Bounded reads plus CAA/SRV on Node+five language paths; shared Bash/cURL, PowerShell writes deferred; general parser/SDK/example/operational parity open | C |
 | CP-28-REQUEST-01 | Compare one representative six-language read group | P2 | Committed | Source contract only; locate commit by checkpoint ID | M |
 | CP-28-GO-CAPTURE-01 | Establish one pinned SDK-built request capture | P2 | Committed | Direct builder only; locate commit by checkpoint ID | M |
 | CP-28-GO-METHOD-01 | Exercise SDK GetObject with an in-memory requestor | P2 | Committed | Real SDK method, synthetic response; locate commit by checkpoint ID | M |
@@ -3342,6 +3343,51 @@ The 6,151 preview entries and 26 operational targets are not the active
   `git log -1 --format='%h %s' --grep='verify bounded networkview string-array reads'`.
 
 ## Safety and completion controls
+
+### CP-03-CASE-MATRIX-01 — Selected case/path index (Pass31)
+
+- Baselinecf5cfda2; userrequestedremainingtasks. Read-onlyrecon
+  ses_d860da7aaffedyAkkdW0DSPz1P confirmedMXpreference/TXTtext/AAAAaddress
+  updatesalreadyhaveboundedproof; no duplicatefixtureselected.
+  NextunblockedworkisCP-03evidencereconciliation, notunreviewednewwrites.
+  Sixfixtureidentitiesperrun and64historicalauditmanifestsaredifferentbounds.
+- ParentcreatedLIVE_LAB_CASE_MATRIX.json plusguide: curatedsnapshotthrough
+  cf5cfda2 forCAA+SRV ONLY, 2cases*7paths=14cells (Nodereference+6required
+  languages),12boundedlivepasses/PowerShellCAAdeferred/PowerShellSRVnot-tested.
+  Casesincludeownedobjects/prerequisitereads/methods/risk/boundedvalues/
+  expectedhealthycounts/exclusions; cellslinkobservations/notes/commits.
+  No completeobject-fieldmatrix, eligibledenominator,32-runhistory,
+  rawHTTPcapture, fullynativeworkflow orSDKadoptionclaim.
+- SharedBash/cURLHTTPimplementationgroup explicit; writecaseWAPIJSONbody
+  decoding/safetyauthorityremainsNode-owned. Read-nativeguardproofisoutside
+  thisslice. Root280/schema263/5153entrymetadata countskeptseparate;
+  eligibleruntimeobject-fieldcasedenominatornull.
+  Livecleanup120/32fromPass29 andoffline64/256admissionfromPass30
+  recordedasseparatesnapshots, notanewabsenceobservation.
+- Structuralverificationexit0: duplicateJSONkeysrejected, completeunique
+  14-cellselectedpopulation/status/requestcountbounds/sourcepaths/Gitcommit
+  sourceexistencechecked. Report
+  new/test-results/pass31-case-matrix/validation-20261215T205100.json.
+  Historicalfactreviewseparate/active; sourceexistencealoneisnottruthproof.
+- Updatedtodo/currentcheckpointindex/67-sectiontraceabilitytoacknowledge
+  laterboundedreads/writesandretainedPowerShell/SDK/releasegaps.
+  CP-03/05/07/13/23/28 remainInprogress, no newbroadcompletionclaim.
+  Parentownscontext-heavydata/docs; no newgenerator/collector/framework.
+  No production/source/dependency/schema/journal/appliancechanges.
+  No freshGETaudit/fixture/testmutation.
+- Documentationvalidationexit0: npmrunvalidate/check:secrets/
+  check:provenance/newguideMarkdownlint/gitdiff--check.
+  IndependentJSONstructuralcheckconfirms14uniquecells/status12/1/1,
+  referencedsourcepathsexist. Logs
+  new/test-results/pass31-final-checks/attempt-20261215T205339-58975.
+  Productioncodeunchanged; Pass30fullsuite1299pass3skipreused, notrerun.
+  Source-notefactreview ses_d860da7aaffedyAkkdW0DSPz1P GO; notes/limits/
+  cases/statuses agree. Parent additionallyverifiedall12citedcommitsare
+  ancestors ofsnapshotcf5cfda2; evidence
+  new/test-results/pass31-case-matrix/ancestry-20261215T210210.json.
+  No independentreplayofeveryprivateartifact ornew-hostretentionclaim.
+  Closingnewguide/secrets/provenance/whitespaceexit0.
+  FocusedcommitidentifiedbyCP-03-CASE-MATRIX-01, no push.
 
 ### CP-28 — Approved offline audit admission extension (Pass30)
 

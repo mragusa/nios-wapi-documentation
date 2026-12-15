@@ -1,0 +1,315 @@
+{
+  "formatVersion": 1,
+  "scope": {
+    "checkpoint": "CP-03",
+    "requirementSections": [24, 28, 29, 40, 52, 57, 63],
+    "throughCommit": "cf5cfda2",
+    "target": "10.113.21.86",
+    "liveWapiVersion": "2.14",
+    "activeContractVersion": "2.13.7",
+    "caseIds": ["owned-caa-create-delete", "owned-srv-port-update"],
+    "requiredLanguagePaths": ["curl", "bash", "python", "powershell", "go", "rust"],
+    "isCompleteObjectFieldMatrix": false,
+    "isCompleteRunHistory": false,
+    "includesRawHttpCaptures": false,
+    "includesGeneratedExampleOrSdkAdoption": false
+  },
+  "denominators": {
+    "liveRootObjectNames": 280,
+    "observedSchemaObjects": 263,
+    "observedTopLevelSchemaFieldEntries": 5153,
+    "blockedRootObjectNames": 16,
+    "schemaHttp400ObjectNames": ["request"],
+    "eligibleRuntimeObjectFieldCaseCount": null,
+    "source": "LIVE_SCHEMA_INVENTORY.md",
+    "limit": "Schema inventory is not a denominator for runtime behavior or client parity."
+  },
+  "executionPaths": [
+    {
+      "id": "node",
+      "role": "reference-runner",
+      "httpImplementationGroup": "node",
+      "wapiResponseJsonDecoderGroup": "node",
+      "safetyAuthority": "node"
+    },
+    {
+      "id": "python",
+      "role": "language-path",
+      "httpImplementationGroup": "python",
+      "wapiResponseJsonDecoderGroup": "node",
+      "safetyAuthority": "node-with-independent-helper-request-validation"
+    },
+    {
+      "id": "go",
+      "role": "language-path",
+      "httpImplementationGroup": "go",
+      "wapiResponseJsonDecoderGroup": "node",
+      "safetyAuthority": "node-with-independent-helper-request-validation"
+    },
+    {
+      "id": "rust",
+      "role": "language-path",
+      "httpImplementationGroup": "rust",
+      "wapiResponseJsonDecoderGroup": "node",
+      "safetyAuthority": "node-with-independent-helper-request-validation"
+    },
+    {
+      "id": "curl",
+      "role": "language-path",
+      "httpImplementationGroup": "curl",
+      "wapiResponseJsonDecoderGroup": "node",
+      "safetyAuthority": "node"
+    },
+    {
+      "id": "bash",
+      "role": "language-path",
+      "httpImplementationGroup": "curl",
+      "wapiResponseJsonDecoderGroup": "node",
+      "safetyAuthority": "node",
+      "limit": "The unchanged Bash exec wrapper uses the same curl HTTP client."
+    },
+    {
+      "id": "powershell",
+      "role": "language-path",
+      "httpImplementationGroup": null,
+      "wapiResponseJsonDecoderGroup": null,
+      "safetyAuthority": null,
+      "limit": "Write transport deferred after an offline automatic DELETE replay."
+    }
+  ],
+  "cases": [
+    {
+      "id": "owned-caa-create-delete",
+      "ownedObjects": ["zone_auth", "record:caa"],
+      "prerequisiteReadObjects": ["root", "view"],
+      "risk": "Owned certificate-policy record under a disabled .invalid zone; no CA or DNS request.",
+      "approvalSource": "LIVE_LAB_TEST_AUTHORIZATION.md",
+      "methods": ["GET", "POST", "DELETE"],
+      "maximumOwnedIdentities": 2,
+      "expectedRequestsPerSuccessfulRun": 16,
+      "expectedCreates": 2,
+      "expectedUpdates": 0,
+      "expectedDeletes": 2,
+      "createValuesUnderTest": {
+        "zone_auth.disable": true,
+        "record:caa.disable": true,
+        "record:caa.ca_flag": 0,
+        "record:caa.ca_tag": "issue",
+        "record:caa.ca_value": ";"
+      },
+      "update": null,
+      "source": "OWNED_CAA_CANARY.md",
+      "excludedClaims": [
+        "CAA updates",
+        "certificate-policy enforcement",
+        "DNS nonpublication",
+        "general field or value acceptance"
+      ]
+    },
+    {
+      "id": "owned-srv-port-update",
+      "ownedObjects": ["zone_auth", "record:a", "record:srv"],
+      "prerequisiteReadObjects": ["root", "view"],
+      "risk": "Owned service record under a disabled .invalid zone; no DNS or service-selection request.",
+      "approvalSource": "LIVE_LAB_TEST_AUTHORIZATION.md",
+      "methods": ["GET", "POST", "PUT", "DELETE"],
+      "maximumOwnedIdentities": 3,
+      "expectedRequestsPerSuccessfulRun": 26,
+      "expectedCreates": 3,
+      "expectedUpdates": 1,
+      "expectedDeletes": 3,
+      "createValuesUnderTest": {
+        "zone_auth.disable": true,
+        "record:a.ipv4addr": "192.0.2.10",
+        "record:srv.port": 8443,
+        "record:srv.priority": 10,
+        "record:srv.weight": 20
+      },
+      "update": {
+        "object": "record:srv",
+        "body": {"port": 9443},
+        "unchangedFields": ["name", "view", "comment", "target", "priority", "weight"],
+        "targetRole": "owned-alpha-A-fixture"
+      },
+      "source": "OWNED_SRV_CANARY.md",
+      "excludedClaims": [
+        "A or SRV disable fields",
+        "DNS resolution",
+        "service selection",
+        "port ranges",
+        "general field or value acceptance"
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "caseId": "owned-caa-create-delete",
+      "executionPath": "node",
+      "status": "passed",
+      "liveAttempted": true,
+      "observedRequests": 16,
+      "commit": "2ff242d2",
+      "source": "OWNED_CAA_CANARY.md"
+    },
+    {
+      "caseId": "owned-caa-create-delete",
+      "executionPath": "python",
+      "status": "passed",
+      "liveAttempted": true,
+      "observedRequests": 16,
+      "commit": "9edde7db",
+      "source": "PYTHON_CAA_TRANSPORT.md"
+    },
+    {
+      "caseId": "owned-caa-create-delete",
+      "executionPath": "go",
+      "status": "passed",
+      "liveAttempted": true,
+      "observedRequests": 16,
+      "commit": "b3308367",
+      "source": "GO_CAA_TRANSPORT.md"
+    },
+    {
+      "caseId": "owned-caa-create-delete",
+      "executionPath": "rust",
+      "status": "passed",
+      "liveAttempted": true,
+      "observedRequests": 16,
+      "commit": "0d8a1296",
+      "source": "RUST_CAA_TRANSPORT.md"
+    },
+    {
+      "caseId": "owned-caa-create-delete",
+      "executionPath": "curl",
+      "status": "passed",
+      "liveAttempted": true,
+      "observedRequests": 16,
+      "commit": "0170bc55",
+      "source": "CURL_BASH_CAA_TRANSPORT.md"
+    },
+    {
+      "caseId": "owned-caa-create-delete",
+      "executionPath": "bash",
+      "status": "passed",
+      "liveAttempted": true,
+      "observedRequests": 16,
+      "commit": "0170bc55",
+      "source": "CURL_BASH_CAA_TRANSPORT.md"
+    },
+    {
+      "caseId": "owned-caa-create-delete",
+      "executionPath": "powershell",
+      "status": "deferred",
+      "liveAttempted": false,
+      "observedRequests": null,
+      "commit": "55859607",
+      "source": "POWERSHELL_CAA_DEFERRED.md",
+      "reason": "Offline DELETE replay; no supported all-replay-disable guarantee established."
+    },
+    {
+      "caseId": "owned-srv-port-update",
+      "executionPath": "node",
+      "status": "passed",
+      "liveAttempted": true,
+      "observedRequests": 26,
+      "commit": "8a503ae5",
+      "source": "OWNED_SRV_CANARY.md"
+    },
+    {
+      "caseId": "owned-srv-port-update",
+      "executionPath": "python",
+      "status": "passed",
+      "liveAttempted": true,
+      "observedRequests": 26,
+      "commit": "31856cdc",
+      "source": "PYTHON_SRV_TRANSPORT.md"
+    },
+    {
+      "caseId": "owned-srv-port-update",
+      "executionPath": "go",
+      "status": "passed",
+      "liveAttempted": true,
+      "observedRequests": 26,
+      "commit": "f3e15585",
+      "source": "GO_SRV_TRANSPORT.md"
+    },
+    {
+      "caseId": "owned-srv-port-update",
+      "executionPath": "rust",
+      "status": "passed",
+      "liveAttempted": true,
+      "observedRequests": 26,
+      "commit": "8f9a3722",
+      "source": "RUST_SRV_TRANSPORT.md"
+    },
+    {
+      "caseId": "owned-srv-port-update",
+      "executionPath": "curl",
+      "status": "passed",
+      "liveAttempted": true,
+      "observedRequests": 26,
+      "commit": "7541bb6a",
+      "source": "CURL_BASH_SRV_TRANSPORT.md"
+    },
+    {
+      "caseId": "owned-srv-port-update",
+      "executionPath": "bash",
+      "status": "passed",
+      "liveAttempted": true,
+      "observedRequests": 26,
+      "commit": "7541bb6a",
+      "source": "CURL_BASH_SRV_TRANSPORT.md"
+    },
+    {
+      "caseId": "owned-srv-port-update",
+      "executionPath": "powershell",
+      "status": "not-tested",
+      "liveAttempted": false,
+      "observedRequests": null,
+      "commit": "7541bb6a",
+      "source": "CURL_BASH_SRV_TRANSPORT.md",
+      "reason": "PowerShell write selector remains unavailable; no SRV-specific live attempt."
+    }
+  ],
+  "sharedPassedCellEvidence": {
+    "expected": [
+      "bounded exact case",
+      "owned create and stored API readback",
+      "owned cleanup",
+      "independent post-run exact-identity absence observation"
+    ],
+    "actual": "Passed within the case-specific notes and commits; not raw-payload capture parity.",
+    "operationalEffectsVerified": false,
+    "recoveryAuthority": "recovery.json",
+    "resultAuthority": "advisory",
+    "generalParserEquivalence": false,
+    "fullyNativeWorkflow": false
+  },
+  "latestCleanupObservation": {
+    "commit": "7541bb6a",
+    "source": "CURL_BASH_SRV_TRANSPORT.md",
+    "runCount": 32,
+    "identityCount": 120,
+    "absent": 120,
+    "present": 0,
+    "unresolved": 0,
+    "meaning": "Fresh exact-identity observation only; not whole-appliance or future absence."
+  },
+  "auditAdmissionSnapshot": {
+    "commit": "cf5cfda2",
+    "source": "AUDIT_ADMISSION_64.md",
+    "manifestLimit": 64,
+    "journalEntryLimitBeforeDeduplication": 256,
+    "automaticWriterHeadroomGuard": false,
+    "historicalJournalsRetained": true,
+    "includedLiveRun": false
+  },
+  "remainingWork": [
+    "Full machine-readable object, field, method, function, search, error and operational coverage matrix",
+    "Eligible runtime-case denominators and complete historical-run reconciliation outside this selected slice (32 runs total)",
+    "PowerShell write replay guarantee",
+    "Trusted TLS and historical request-schema HTTP400/Go failure investigations",
+    "Separately approved schema corrections, Java adoption, publication and cutover",
+    "Explicitly blocked operational testing remains excluded"
+  ]
+}

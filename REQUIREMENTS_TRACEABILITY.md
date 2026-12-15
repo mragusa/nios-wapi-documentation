@@ -41,7 +41,7 @@ Unknown or unavailable evidence remains explicit.
 | 26 | Write coverage | CP-06/07 | Object-specific CRUD and safe negative lifecycle; unexpected success also audited for cleanup |
 | 27 | Function risk/testing | CP-03/10/12 | Risk classification, invocation/input/output/wrapper/effects evidence; disruptive functions excluded |
 | 28 | Live client comparison | CP-13/14 | Raw reference versus maintained client requests, decoding, persisted state and cleanup per language/version |
-| 29 | Machine-readable live matrix | CP-03 | Method/endpoint/client/risk/expected/actual/status/schema/evidence/cleanup/approval/commit fields |
+| 29 | Machine-readable live matrix | CP-03 | [First CAA/SRV case/path slice](LIVE_LAB_CASE_MATRIX.md) available; complete method/endpoint/field/client/risk/expected/actual/status/schema/evidence/cleanup/approval/commit matrix remains open |
 | 30 | Evidence-driven corrections | CP-08/10/11 | Accepted/returned/documented/schema/serialized/deserialized representations distinguished |
 | 31 | Preflight/ownership | CP-06/07 | Target/version/permissions/scope/prerequisites/noncollision/budget/recovery checks and stop conditions |
 | 32 | Batching/resource limits | CP-04-07/12 | Selectable resumable bounded batches, serial default, timeouts/rate controls; no ambiguous write retries |
@@ -82,6 +82,15 @@ Unknown or unavailable evidence remains explicit.
 | 67 | Search immediate plan | CP-00/20-22 | Existing source/tests/evidence audited before new extractor, fixtures, examples or live test implementation |
 
 ## Cross-cutting acceptance detail
+
+### Current machine-readable slice
+
+`LIVE_LAB_CASE_MATRIX.json` records two cases across the Node reference and
+six required language paths: 14 cells, 12 bounded live passes, one deferred,
+and one not-tested. This is a curated snapshot, not complete API coverage,
+complete run history, or six independent HTTP/decoder implementations.
+CP-03 stays In progress; eligible runtime-case denominators remain unknown.
+No new appliance observation or approval is supplied by the index.
 
 ### Object/field review
 
