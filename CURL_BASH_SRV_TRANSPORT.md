@@ -77,11 +77,11 @@ Local evidence is under `new/test-results/`:
 
 ## Limits and next admission gate
 
-The existing 32-manifest audit admission limit is now full. No further new
-live fixture runs may proceed under the current audit arrangement.
-The cap was not raised, and historical journals were not pruned.
-Further fixture testing requires a separately reviewed audit-admission plan
-that preserves historical evidence and cleanup authority.
+At the end of Pass 29, the 32-manifest audit admission limit was full and new
+fixture runs stopped. That pass did not raise the cap or prune journals.
+The subsequent [approved offline admission extension](AUDIT_ADMISSION_64.md)
+preserves historical evidence and cleanup authority. It does not itself
+include another live fixture run.
 
 PowerShell writes remain deferred. This is not a fully native workflow,
 SDK adoption, arbitrary-field or general SRV CRUD coverage, DNS resolution,

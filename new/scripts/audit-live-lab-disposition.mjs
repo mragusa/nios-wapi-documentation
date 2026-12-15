@@ -7,6 +7,7 @@ import { assertLockRoot, withLabWriterLock } from "./lab-writer-lock.mjs";
 const fail = code => { throw Object.assign(new Error(code), { code }); };
 const safeCode = error => /^[A-Z_]{1,64}$/.test(error?.code ?? "") ? error.code : "AUDIT_FAILED";
 const validId = id => typeof id === "string" && /^[a-z0-9]{8,32}$/.test(id);
+const MANIFEST_LIMIT = 64;
 const types = new Set(["zone_auth", "zone_rp", "record:a", "record:aaaa", "record:cname", "record:mx", "record:txt", "record:srv", "record:caa", "record:host", "record:rpz:cname", "record:rpz:a"]);
 
 // Independently rejects mutation even when the underlying transport is injected.
@@ -18,7 +19,7 @@ export function getOnlyTransport(transport) {
 }
 
 function plan(manifests) {
-  if (!Array.isArray(manifests) || manifests.length > 32) fail("MANIFEST_LIMIT");
+  if (!Array.isArray(manifests) || manifests.length > MANIFEST_LIMIT) fail("MANIFEST_LIMIT");
   const identities = new Map(), runs = new Set();
   let total = 0;
   for (const m of manifests) {
@@ -98,7 +99,7 @@ export async function inventory(root = OUTPUT, ops = fs) {
     const stat = await ops.lstat(directory);
     if (stat.isSymbolicLink() || !stat.isDirectory()) fail("INVALID_RUN_DIRECTORY");
     directories.push(name);
-    if (directories.length > 32) fail("MANIFEST_LIMIT");
+    if (directories.length > MANIFEST_LIMIT) fail("MANIFEST_LIMIT");
   }
   const manifests = [];
   for (const name of directories.sort()) {

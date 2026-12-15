@@ -1,6 +1,19 @@
 # Live Lab Testing Authorization and Boundaries
 
-## Latest cURL/Bash SRV observations and admission stop
+## Approved offline audit-admission extension
+
+The user explicitly approved raising the disposition auditor's manifest limit
+from32 to64 while retaining the256-entry identity limit, every historical
+journal, and all other safety bounds. This pass is offline-only; no appliance
+audit or live fixture run is included.
+Implementation and boundary verification passed offline, as recorded in
+[Audit admission](AUDIT_ADMISSION_64.md). Future new-fixture batches require
+prospective headroom checks and a fresh audit; the writer does not enforce
+that headroom automatically.
+The Pass29 stop below remains the historical boundary, not permission to
+discard journals or exceed either approved limit.
+
+## Pass29 cURL/Bash SRV observations and historical admission stop
 
 The [cURL and Bash SRV paths](CURL_BASH_SRV_TRANSPORT.md) each completed one
 existing three-fixture case in26 requests, including one port-only PUT.
@@ -11,10 +24,11 @@ Fresh audit gates observed114/30 before cURL,117/31 between probes, and120/32
 after Bash, with zero present or unresolved entries.
 The middle audit was reused only without intervening appliance writes.
 
-The existing32-manifest audit admission limit is now full. **Stop new live
-fixture runs** pending a separately reviewed admission plan; do not raise the
-cap or prune historical journals to make room. Existing threat-protection,
-restart, PowerShell, SDK-adoption, publication, cutover, and schema gates remain.
+At the end of Pass29, the32-manifest audit limit was full and new fixture runs
+were stopped. The separately approved offline extension above changes that
+admission policy only; it does not approve another live fixture run or journal
+pruning. Existing threat-protection, restart, PowerShell, SDK-adoption,
+publication, cutover, and schema gates remain.
 
 ## Latest native Rust SRV observation
 

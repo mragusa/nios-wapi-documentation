@@ -3343,6 +3343,57 @@ The 6,151 preview entries and 26 operational targets are not the active
 
 ## Safety and completion controls
 
+### CP-28 — Approved offline audit admission extension (Pass30)
+
+- Baseline7541bb6a; Pass29 endedat120identitiesabsent32runs/0unresolved,
+  manifestadmissionFULL. Noautomaticcapraiseorhistoricaljournalprune.
+  Oracle ses_d9f60f6ceffenzgqHnDfcBndRC reviewedoptions: stay32/offline,
+  fixed64withidentity256retained, ormorecomplexcohortcatalog.
+  Per-cohort32with>32totalwoulditselfincreaseeffectiveadmission, notcap
+  preservation. Recommendedminimalfixed64boundedtranche.
+- Parentaskedexactapproval:
+  “Approve an offline-only change raising the disposition auditor’s manifest
+  limit from 32 to 64, while retaining the 256-entry identity limit, all
+  historical journals, and every other safety bound? No live fixture run
+  is included.”
+  Userselected **Approve64manifests**. ThisauthorizesOFFLINEimplementation/
+  tests/docs only, notanotherlivefixtureorapplianceaudit.
+- Lane ses_d8623282dffedi4dpU9uwSLtJc changedONLYauditor+existingtests:
+  ONEprivateMANIFEST_LIMIT64 sharedbyplan+inventoryadmissionchecks.
+  Identity256entrycounterBEFOREdedup, allmanifestvalidationbeforeGET,
+  GET-only/locks/ownership/unresolvedstate/filebounds/retrybehaviorunchanged.
+  No newconfiguration/cohorts/archives/retirement/runnerguard/framework.
+- Focusedauditor30/30passed; directandinjectedinventoryproof33/64admitted,
+  64*4=256entriesexactGETs,65manifest/257entryreject0HTTP,
+  invalid64thmanifest+duplicate-runreject0HTTP.
+  Parentreadentirediff+tests; refined65manifestfixtureto1entryeachsoonly
+  manifestboundexceeded, integratedsuitewillrevalidate.
+  Logsnew/test-results/pass30-audit-admission/focused-20261215T202154-6463.log.
+- WriterdoesNOTautomaticallyreserveauditorcapacity. Futurebatchgate:
+  inventoryallhistoricalauthority, reserveMAXnewmanifests+entriesincluding
+  ambiguousoutcomes, totals<=64/256, freshindependentauditandoldcleanup/
+  uncertaintygates. Currentbaselineheadroom32manifests/136entries.
+  Revertinglimit32with>32inventorymustfailclosed; neverprunejournals.
+  Absencenotcleanupcertificate/authorityretirement.
+- Firstfullgateprovenanceexit0, npmtestexit1 inUNCHANGED
+  live-lab-python-transport.test.mjs81–108: missingtemporarydeadline.pid,
+  expectedchild-closed-before-unlock assertionnotreached. Test-only300ms
+  parentdeadline/startupraceispossiblecause, notestablisheddiagnosis.
+  Preservednew/test-results/pass30-final-checks/attempt-20261215T202258-6538.
+  NoPythonfix/timeoutrelax/assertionweakeningauthorizedinthisscope.
+  ParentauthorizedONEunchangedisolateddiagnostic, onlyifpassONEunchanged
+  fullnpmtestretry+remainingchecks; stopanotherfailure.
+- Finalofflinechecksactive; noPass30appliancecalls/GETaudit/fixtures.
+  NewnoteMarkdownlintpassed. SeeAUDIT_ADMISSION_64.md.
+- Exactunchangedisolateddiagnosticexit0/1pass; singleauthorizedfullnpmtest
+  retryexit0/1299pass3inventoryskips. Validate/secrets/whitespaceexit0;
+  priorprovenancegenerationexit0, historical51521suffixproofpassed.
+  Logsnew/test-results/pass30-final-checks/attempt-20261215T202511-24510.
+  Originalfailurepreserved, missingPIDcauseunresolved; noPythoncode/test/
+  timeoutchanges. Scope remainsauditorconstant+tests/provenance/docs only.
+  No runtimeaudit ornewlivefixture; latest120absent32runs unchanged.
+  Closingnewnote/secrets/provenance/whitespaceexit0.
+
 ### CP-28 — cURL/Bash SRV paths (Pass29)
 
 - Baseline8f9a3722; existing3fixtureSRVcase port8443→9443 only.

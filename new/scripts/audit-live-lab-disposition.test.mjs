@@ -8,6 +8,114 @@ const manifest = () => ({ runId: "abcdefgh", version: "v2.14", target: "disposab
   entries: [{ type: "zone_auth", name: "wapi-qa-abcdefgh.invalid" }] });
 const response = rows => ({ statusCode: 200, body: JSON.stringify(rows) });
 
+const admissionManifests = (count, entries = 4) => Array.from({ length: count }, (_, i) => {
+  const runId = `admit${String(i).padStart(4, "0")}`;
+  const zone = `wapi-qa-${runId}.invalid`;
+  return { ...manifest(), runId, owner: `wapi-lab-owner:${runId}`, profile: "canary",
+    entries: [
+      { type: "zone_auth", name: zone },
+      { type: "record:a", name: `alpha.${zone}` },
+      { type: "record:aaaa", name: `beta.${zone}` },
+      { type: "record:cname", name: `gamma.${zone}` },
+      { type: "record:mx", name: `delta.${zone}` },
+      { type: "record:txt", name: `epsilon.${zone}` }
+    ].slice(0, entries) };
+});
+
+function inventoryFixture(manifests) {
+  const reads = [];
+  const files = new Map(manifests.map(m => [`/audit/${m.runId}/recovery.json`, m]));
+  return { reads, ops: {
+    lstat: async filename => ({ isSymbolicLink: () => false,
+      isDirectory: () => !files.has(filename), isFile: () => files.has(filename),
+      size: files.has(filename) ? Buffer.byteLength(JSON.stringify(files.get(filename))) : 0 }),
+    readdir: async root => {
+      assert.equal(root, "/audit");
+      return manifests.map(m => m.runId).reverse();
+    },
+    readFile: async (filename, encoding) => {
+      assert.equal(encoding, "utf8");
+      assert.ok(files.has(filename));
+      reads.push(filename);
+      return JSON.stringify(files.get(filename));
+    }
+  } };
+}
+
+for (const count of [33, 64]) {
+  test(`${count} manifests admitted directly and through inventory before exact GETs`, async () => {
+    const manifests = admissionManifests(count);
+    const fixture = inventoryFixture(manifests);
+    for (const fromInventory of [false, true]) {
+      let calls = 0;
+      const admitted = fromInventory ? await inventory("/audit", fixture.ops) : manifests;
+      assert.deepEqual(admitted.map(m => m.runId), manifests.map(m => m.runId));
+      const expected = admitted.flatMap(m => m.entries.map(e => ({ ...e, view: m.view })));
+      const result = await audit({ mode: "run", manifests: admitted,
+        transport: async (route, method, data) => {
+          if (fromInventory) assert.equal(fixture.reads.length, count);
+          assert.equal(method, "GET");
+          assert.equal(data, undefined);
+          const entry = expected[calls++];
+          const field = entry.type.startsWith("zone_") ? "fqdn" : "name";
+          const url = new URL(route, "https://example.invalid");
+          assert.equal(url.pathname, `/wapi/v2.14/${entry.type}`);
+          assert.deepEqual(Object.fromEntries(url.searchParams), { [field]: entry.name,
+            view: entry.view, _max_results: "2", _return_fields: `${field},view,comment` });
+          return response([]);
+        } });
+      assert.equal(calls, count * 4);
+      assert.equal(result.requests, count * 4);
+      assert.equal(result.disposition, "OBSERVED_ABSENT");
+    }
+  });
+}
+
+test("65 manifests and 257 identities reject directly and through inventory with zero HTTP", async () => {
+  const identities = admissionManifests(43, 6);
+  identities.at(-1).entries.pop(); // 42 * 6 + 5: individually valid, collectively over limit.
+  for (const [manifests, code] of [
+    [admissionManifests(65, 1), "MANIFEST_LIMIT"], [identities, "IDENTITY_LIMIT"]
+  ]) {
+    for (const fromInventory of [false, true]) {
+      let calls = 0;
+      const fixture = inventoryFixture(manifests);
+      await assert.rejects((async () => {
+        const admitted = fromInventory ? await inventory("/audit", fixture.ops) : manifests;
+        return audit({ mode: "run", manifests: admitted,
+          transport: async (_route, method, data) => {
+            calls++;
+            assert.equal(method, "GET");
+            assert.equal(data, undefined);
+            return response([]);
+          } });
+      })(), { code });
+      assert.equal(calls, 0);
+      if (fromInventory) assert.equal(fixture.reads.length, code === "MANIFEST_LIMIT" ? 0 : 43);
+    }
+  }
+});
+
+test("invalid final journal at 64 manifests rejects before any GET, including inventory", async () => {
+  for (const duplicate of [false, true]) {
+    const manifests = admissionManifests(64);
+    manifests[63] = duplicate ? structuredClone(manifests[0]) : { ...manifests[63], owner: "foreign" };
+    let calls = 0;
+    await assert.rejects(audit({ mode: "run", manifests,
+      transport: async () => { calls++; return response([]); } }),
+    duplicate ? { code: "DUPLICATE_RUN_ID" } : undefined);
+    assert.equal(calls, 0);
+    if (!duplicate) {
+      const fixture = inventoryFixture(manifests);
+      await assert.rejects((async () => audit({ mode: "run",
+        manifests: await inventory("/audit", fixture.ops),
+        transport: async () => { calls++; return response([]); } }))());
+      assert.equal(fixture.reads.length, 64);
+      assert.equal(calls, 0);
+    }
+  }
+});
+
 test("default dry-run needs no transport; invalid final manifest makes zero requests", async () => {
   assert.equal((await audit({ manifests: [manifest()] })).disposition, "PLANNED");
   let calls = 0;
