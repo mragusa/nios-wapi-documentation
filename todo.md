@@ -26,8 +26,9 @@ not exhaustive API or operational verification.
 | --- | --- | --- |
 | CP-01 | Committed | `1d62954e`; reviewed RPZ continuation, 71 offline runner tests, 32 explicit integration checks, build/validation pass |
 | CP-02 | Committed | `820bc02e`; exact pending proposal, 23 offline tests, canonical evidence check pass |
-| CP-03 | In progress | Durable register/traceability and [first machine-readable CAA/SRV case slice](LIVE_LAB_CASE_MATRIX.md):14 case/path cells,12 passed,one deferred,one not-tested; full object/field/run coverage and eligible denominators still needed |
+| CP-03 | In progress | [CAA/SRV case slice](LIVE_LAB_CASE_MATRIX.md) and [32-journal ledger](LIVE_LAB_RUN_LEDGER.md) separate selected cases, persisted authority, and latest advisories; full object/field/attempt coverage and eligible denominators still needed |
 | CP-03-CASE-MATRIX-01 | Committed | Curated JSON/guide with bounded case/path statuses, note/commit links, explicit denominator and decoder limits; docs/data checks and source-note/ancestry review passed. Broader CP-03 remains open |
+| CP-03-RUN-LEDGER-01 | Committed | Offline32-journal/120-entry inventory-cohort reconciliation; preserves23 passed,seven failed,two inconclusive saved advisories and unknown metadata. Assembly/65-source hash, independent row/source, and docs checks passed. No new observation or complete attempt-history claim |
 | CP-04-SCHEMA-01 | Verified | 280 root-name dispositions:263 schemas/5153 top-level entries, request400 retained,16 blocked; value/nested/function coverage remains open |
 | CP-07-PUT-01 | Verified | One owned A-record IPv4 PUT/readback and fresh absence70/15runs; other fields/values/families and multilingual writes remain open |
 | CP-07-TTL-01 | Verified | Paired TTL300/use_ttltrue API readback; independent absence72/16runs. DNS-effective, automatic-flag, range/search and other fields remain open |

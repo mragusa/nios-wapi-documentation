@@ -87,6 +87,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-03 | Establish versioned coverage/evidence inventory | P1 | In progress | Metadata inventory plus first14-cell CAA/SRV path slice; full behavior/run matrix and eligible denominators open | L |
 | CP-03-REGISTER-01 | Persist execution register and 67-section traceability | P1 | Committed | Root-document consistency; commit identified by checkpoint ID | M |
 | CP-03-CASE-MATRIX-01 | Index the bounded CAA/SRV execution-path evidence | P1 | Committed | JSON/source-note/commit snapshot,14cells; docs/data+source/ancestry checks passed; broader CP-03 remains open | M |
+| CP-03-RUN-LEDGER-01 | Reconcile persisted journals and saved advisory results | P1 | Committed | Inventory-cohort32-journal snapshot, not complete execution history; source/digest and docs checks passed | M |
 | CP-04 | Review/extend bounded read capabilities | P1 | In progress | 263 schema observations/5153 top-level entries plus root/view reads; value/nested/function tests open | M |
 | CP-05 | Validate selected reads by family | P1 | In progress | Exact view/networkview scalar and array reads verified; other families, values and contexts open | L |
 | CP-06 | Review CRUD safety and crash-consistent recovery | P1 | In progress | Per-file replacement and cooperating CLI lock complete; broader gaps open | M |
@@ -3343,6 +3344,54 @@ The 6,151 preview entries and 26 operational targets are not the active
   `git log -1 --format='%h %s' --grep='verify bounded networkview string-array reads'`.
 
 ## Safety and completion controls
+
+### CP-03-RUN-LEDGER-01 — Persisted journal cohort (Pass32)
+
+- Baselinece7eca6c; userrequestedremainingtasks. NextCP-03gap selected:
+  offlineprojectionofall32persistedrecoveryjournals/latestadjacentadvisories,
+  reconciledtosavedPass29post-audit. Notanewapplianceobservation/completeAPI
+  matrix/completeinitialorinterruptedattempt history.
+- Explorer ses_d8564fe67ffeSC6cMRPTDJfo50 calledinventory()DIRECT:
+  32validjournals/120entries/116withrefs/0unresolved. Resultsall32parse:
+ 23passed/7failed/2inconclusive; cleanup31passed/1failed.
+  Transport10declared(2eachPython/Go/Rust/cURL/Bash),22unknownNOTNode.
+  Resultmode/runId/scenariomissing32; journalprofilecanary19/missing13.
+- InitialexplorerreportincorrectlysaidresultcanaryCaseallmissing.
+  Builder ses_d856100e1ffe09Kp9t37KN3J8j STOPPEDbeforewrite.
+  Parentdirectinventory+all32resultreadconfirmedCAA6/SRV6/missing20;
+  othercountsmatched. Explorerretracted: aggregationusedslice11fora
+  seven-characterprefixandmangledlabels. No artifacthadchanged.
+  Actualvaluespreserved; no fabricatedNULLorretroactiveoutcomerewrite.
+- Parentbriefedboundeddata-onlyassembly. NEWLIVE_LAB_RUN_LEDGER.json
+  61477bytes/2240lines,32sortedruns; perrunjournal/resultrelativepath+
+  digest/bytes/declaredmetadata/type+method/status/phasecountsandsavedobservation.
+  No ownednames/refs/comments/bodies/credentialvaluesretained.
+  Failed/inconclusiveadvisoriesremainfailed/inconclusiveevenwithlaterabsence.
+- Sourceauditwrapperexit0, timestamp2026-12-15T12:05:28.785Z,TLSfalse:
+  120absent32runs/0present/0unresolved. RunIDs+entrycountsmatchcurrentjournals;
+  reportdoesNOTbindhistoricaljournalhashes. Newdigestsarenotretroactiveproof.
+  1251advisoryauditrows: GET969/POST124/PUT42/DELETE116;
+  HTTP2001112/201112/40021/4046; validation898/cleanup353.
+  Nottraffic/coveragepercentages orcompleteinitialoutcomeproof.
+- Assemblyusedexistingcooperatinglocalwriterlock, releasedafterward;
+  inventoryvalidatedbeforeprojection+againafter, all65sourcehashesstable
+  acrossreadsandafterrelease. No distributed/adversarial/transactional/
+  powerlossguarantee. One-offassembler+proofsunderignored
+  new/test-results/pass32-run-ledger, notnewpermanentrepositorytooling.
+- ParentreadproducedJSONheader/sample/proofs+entireassemblyscript.
+  Independentall32row/65sourcecomparisonexit0: paths/bytes/digests/metadata/
+  perrunauditcounts+summarymatch; savedreportcohort/counts/TLS/timestampmatch,
+  noforbiddenrawkeys, localwriterlockabsent.
+  No production/dependency/manifest/resultchanges, noHTTPaudit/main()/
+  appliancecalls/newfixtures. Privateartifactretentionremainsseparate.
+  Completenessisscopedtoinventory()run-directorycohort; otherrecovery/
+  diagnosticfiles(includingcleanup-recovery.json)notclassifiedorretired.
+  Finaldocs/data npmvalidate/secrets/provenance/newguide/whitespaceexit0;
+  logsnew/test-results/pass32-final-checks/attempt-20261216T000038-71914.
+  Codeunchanged, Pass30full1299pass3skipreused, notrerun.
+  Closingnewguide/secrets/provenance/whitespaceexit0.
+  FocusedcommitidentifiedbyCP-03-RUN-LEDGER-01, no push.
+  SeeLIVE_LAB_RUN_LEDGER.md; broaderCP-03remainsopen.
 
 ### CP-03-CASE-MATRIX-01 — Selected case/path index (Pass31)
 

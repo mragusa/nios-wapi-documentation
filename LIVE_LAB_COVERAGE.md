@@ -11,6 +11,9 @@ The [machine-readable CAA/SRV case slice](LIVE_LAB_CASE_MATRIX.md) indexes
 14 case/execution-path cells without claiming a complete object/field matrix
 or a complete historical-run inventory. Unknown runtime denominators remain
 explicit; schema counts are not runtime coverage percentages.
+The separate [32-journal ledger](LIVE_LAB_RUN_LEDGER.md) reconciles persisted
+authority and saved results against the last saved audit, without a fresh
+appliance observation or a claim of complete attempt history.
 
 An independent local join of the saved live root inventory, preserved appliance
 pages and digest-checked official sources established:

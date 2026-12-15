@@ -1,0 +1,2240 @@
+{
+  "formatVersion": 1,
+  "scope": {
+    "throughCommit": "ce7eca6c",
+    "liveWapiVersion": "2.14",
+    "completePersistedJournalCohort": true,
+    "completeExecutionHistory": false,
+    "completeObjectFieldCoverage": false,
+    "includesRawBodies": false,
+    "authority": "recovery.json",
+    "resultRole": "advisory",
+    "resultAssociation": "adjacent run-directory path; embedded run ID not recorded",
+    "cooperatingLocalLockOnly": true
+  },
+  "sourcePatterns": {
+    "journals": "new/test-results/live-lab/*/recovery.json",
+    "advisoryResults": "new/test-results/live-lab/*/result.json"
+  },
+  "validatedJournalOwnership": true,
+  "capturedSavedAudit": {
+    "path": "new/test-results/pass29-postaudit.json",
+    "sha256": "2ed02d5a74ac30309612aad489317af768bcce94a9d0beadc7cd9d70fc2d5a76",
+    "byteCount": 5613,
+    "wrapperExit": 0,
+    "timestamp": "2026-12-15T12:05:28.785Z",
+    "tlsVerification": false,
+    "requests": 120,
+    "runs": 32,
+    "identities": 120,
+    "absent": 120,
+    "present": 0,
+    "unresolved": 0,
+    "disposition": "OBSERVED_ABSENT",
+    "code": "FRESH_OBSERVATION_ONLY"
+  },
+  "reconciliation": {
+    "runIdsMatch": true,
+    "perRunEntryCountsMatch": true,
+    "totalEntryCountMatch": true,
+    "historicalManifestHashesBoundBySavedAudit": false
+  },
+  "limitations": [
+    "Digests describe this new local read snapshot, not retroactive proof of the historical audit identity sets; the saved audit records no journal hashes.",
+    "Latest advisory results are not initial-result proof. No inference is made about omitted attempts or complete execution history.",
+    "Saved absence observations are not a cleanup certificate, transaction guarantee, or new appliance observation.",
+    "This sanitized ledger does not replace retention of private source artifacts and makes no service-level or complete object-field coverage claims.",
+    "The writer lock gates cooperating local writers only; it is not a distributed or adversarial filesystem lock.",
+    "Missing declared values remain null and frequency summaries label them unknown."
+  ],
+  "summary": {
+    "journalCount": 32,
+    "resultCount": 32,
+    "entryCount": 120,
+    "entryTypeCounts": {
+      "zone_auth": 34,
+      "record:a": 35,
+      "zone_rp": 8,
+      "record:rpz:cname": 9,
+      "record:host": 1,
+      "record:aaaa": 10,
+      "record:cname": 6,
+      "record:rpz:a": 2,
+      "record:mx": 2,
+      "record:txt": 1,
+      "record:srv": 6,
+      "record:caa": 6
+    },
+    "entriesWithRef": 116,
+    "entriesWithoutRef": 4,
+    "unresolvedCount": 0,
+    "journalDeclaredFrequencies": {
+      "version": {
+        "v2.14": 32
+      },
+      "target": {
+        "disposable-lab": 32
+      },
+      "profile": {
+        "unknown": 13,
+        "canary": 19
+      },
+      "scenario": {
+        "unknown": 28,
+        "authoritative-copy": 3,
+        "rpz-copy": 1
+      },
+      "canaryCase": {
+        "unknown": 20,
+        "srv": 6,
+        "caa": 6
+      },
+      "transport": {
+        "unknown": 32
+      }
+    },
+    "resultDeclaredFrequencies": {
+      "profile": {
+        "unknown": 13,
+        "canary": 19
+      },
+      "scenario": {
+        "unknown": 32
+      },
+      "canaryCase": {
+        "unknown": 20,
+        "srv": 6,
+        "caa": 6
+      },
+      "transport": {
+        "unknown": 22,
+        "python": 2,
+        "go": 2,
+        "rust": 2,
+        "curl": 2,
+        "bash": 2
+      },
+      "mode": {
+        "unknown": 32
+      },
+      "runId": {
+        "unknown": 32
+      }
+    },
+    "advisoryStatusCounts": {
+      "failed": 7,
+      "passed": 23,
+      "inconclusive": 2
+    },
+    "advisoryCleanupCounts": {
+      "passed": 31,
+      "failed": 1
+    },
+    "requestAudit": {
+      "rowCount": 1251,
+      "methodCounts": {
+        "GET": 969,
+        "POST": 124,
+        "DELETE": 116,
+        "PUT": 42
+      },
+      "statusCounts": {
+        "200": 1112,
+        "201": 112,
+        "400": 21,
+        "404": 6
+      },
+      "phaseCounts": {
+        "validation": 898,
+        "cleanup": 353
+      }
+    }
+  },
+  "runs": [
+    {
+      "runId": "mxbjzla7ysho18sx",
+      "journal": {
+        "path": "new/test-results/live-lab/mxbjzla7ysho18sx/recovery.json",
+        "sha256": "1e61b4f974dfcdc3a2316653ba7c72f2d3ddd98e70e164e9479d635f8e1cbaa8",
+        "byteCount": 396,
+        "entryCount": 1,
+        "entryTypeCounts": {
+          "zone_auth": 1
+        },
+        "entriesWithRef": 1,
+        "unresolvedCount": 0,
+        "declared": {
+          "version": "v2.14",
+          "target": "disposable-lab",
+          "profile": null,
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null
+        }
+      },
+      "latestAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxbjzla7ysho18sx/result.json",
+        "sha256": "d6a2f57a2d9810462847e194256c10f38807f5bdd291ae6544c38554d8115053",
+        "byteCount": 2078,
+        "availability": "parsed",
+        "status": "failed",
+        "cleanup": "passed",
+        "declared": {
+          "profile": null,
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null,
+          "mode": null,
+          "runId": null
+        },
+        "requestAudit": {
+          "rowCount": 8,
+          "methodCounts": {
+            "GET": 6,
+            "POST": 1,
+            "DELETE": 1
+          },
+          "statusCounts": {
+            "200": 7,
+            "201": 1
+          },
+          "phaseCounts": {
+            "validation": 4,
+            "cleanup": 4
+          }
+        }
+      },
+      "savedObservation": {
+        "identities": 1,
+        "absent": 1,
+        "present": 0,
+        "unresolved": 0,
+        "disposition": "OBSERVED_ABSENT",
+        "code": "FRESH_OBSERVATION_ONLY"
+      }
+    },
+    {
+      "runId": "mxbk24w4qy1x3qp6",
+      "journal": {
+        "path": "new/test-results/live-lab/mxbk24w4qy1x3qp6/recovery.json",
+        "sha256": "6060b086b80ce2cf9e9feb8a33770ae95a1a9bf796bb5862f9b9b258a7f098b0",
+        "byteCount": 914,
+        "entryCount": 3,
+        "entryTypeCounts": {
+          "zone_auth": 1,
+          "record:a": 2
+        },
+        "entriesWithRef": 3,
+        "unresolvedCount": 0,
+        "declared": {
+          "version": "v2.14",
+          "target": "disposable-lab",
+          "profile": null,
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null
+        }
+      },
+      "latestAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxbk24w4qy1x3qp6/result.json",
+        "sha256": "a4dcd797ed75ee707ea39f56db1456a0065679fc55b779e7613b7ad8a6b0e825",
+        "byteCount": 4282,
+        "availability": "parsed",
+        "status": "failed",
+        "cleanup": "failed",
+        "declared": {
+          "profile": null,
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null,
+          "mode": null,
+          "runId": null
+        },
+        "requestAudit": {
+          "rowCount": 21,
+          "methodCounts": {
+            "GET": 16,
+            "POST": 3,
+            "PUT": 1,
+            "DELETE": 1
+          },
+          "statusCounts": {
+            "200": 16,
+            "201": 3,
+            "404": 2
+          },
+          "phaseCounts": {
+            "validation": 16,
+            "cleanup": 5
+          }
+        }
+      },
+      "savedObservation": {
+        "identities": 3,
+        "absent": 3,
+        "present": 0,
+        "unresolved": 0,
+        "disposition": "OBSERVED_ABSENT",
+        "code": "FRESH_OBSERVATION_ONLY"
+      }
+    },
+    {
+      "runId": "mxbk7p85xsbjdhnv",
+      "journal": {
+        "path": "new/test-results/live-lab/mxbk7p85xsbjdhnv/recovery.json",
+        "sha256": "617411881d7d9edee13fd068108e5f9b988cf989d36027622a5599755bf30e0f",
+        "byteCount": 914,
+        "entryCount": 3,
+        "entryTypeCounts": {
+          "zone_auth": 1,
+          "record:a": 2
+        },
+        "entriesWithRef": 3,
+        "unresolvedCount": 0,
+        "declared": {
+          "version": "v2.14",
+          "target": "disposable-lab",
+          "profile": null,
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null
+        }
+      },
+      "latestAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxbk7p85xsbjdhnv/result.json",
+        "sha256": "ee1ce147112032a54f1f70bd53256089513cff9770cc3c1842449c3bcf6bf637",
+        "byteCount": 6404,
+        "availability": "parsed",
+        "status": "failed",
+        "cleanup": "passed",
+        "declared": {
+          "profile": null,
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null,
+          "mode": null,
+          "runId": null
+        },
+        "requestAudit": {
+          "rowCount": 32,
+          "methodCounts": {
+            "GET": 25,
+            "POST": 3,
+            "PUT": 1,
+            "DELETE": 3
+          },
+          "statusCounts": {
+            "200": 28,
+            "201": 3,
+            "400": 1
+          },
+          "phaseCounts": {
+            "validation": 23,
+            "cleanup": 9
+          }
+        }
+      },
+      "savedObservation": {
+        "identities": 3,
+        "absent": 3,
+        "present": 0,
+        "unresolved": 0,
+        "disposition": "OBSERVED_ABSENT",
+        "code": "FRESH_OBSERVATION_ONLY"
+      }
+    },
+    {
+      "runId": "mxbkakd6z098wgpx",
+      "journal": {
+        "path": "new/test-results/live-lab/mxbkakd6z098wgpx/recovery.json",
+        "sha256": "17eded58ff1c9905517d7ca861f39c4c23b1d2632bbb485b6dadc6fc3b89d12d",
+        "byteCount": 1416,
+        "entryCount": 5,
+        "entryTypeCounts": {
+          "zone_auth": 1,
+          "record:a": 2,
+          "zone_rp": 1,
+          "record:rpz:cname": 1
+        },
+        "entriesWithRef": 5,
+        "unresolvedCount": 0,
+        "declared": {
+          "version": "v2.14",
+          "target": "disposable-lab",
+          "profile": null,
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null
+        }
+      },
+      "latestAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxbkakd6z098wgpx/result.json",
+        "sha256": "99b3df916826efadf456120e854ba2bb7c8a39b9f11f019302a27a0ce7e5dd16",
+        "byteCount": 9864,
+        "availability": "parsed",
+        "status": "failed",
+        "cleanup": "passed",
+        "declared": {
+          "profile": null,
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null,
+          "mode": null,
+          "runId": null
+        },
+        "requestAudit": {
+          "rowCount": 51,
+          "methodCounts": {
+            "GET": 39,
+            "POST": 5,
+            "PUT": 2,
+            "DELETE": 5
+          },
+          "statusCounts": {
+            "200": 44,
+            "201": 5,
+            "400": 2
+          },
+          "phaseCounts": {
+            "validation": 36,
+            "cleanup": 15
+          }
+        }
+      },
+      "savedObservation": {
+        "identities": 5,
+        "absent": 5,
+        "present": 0,
+        "unresolved": 0,
+        "disposition": "OBSERVED_ABSENT",
+        "code": "FRESH_OBSERVATION_ONLY"
+      }
+    },
+    {
+      "runId": "mxbkdgeddiag6gmr2l",
+      "journal": {
+        "path": "new/test-results/live-lab/mxbkdgeddiag6gmr2l/recovery.json",
+        "sha256": "58257b0f865a5908b47beb312c421bd1a4bd3ed91173b837ccf7f0a0941582bb",
+        "byteCount": 1453,
+        "entryCount": 5,
+        "entryTypeCounts": {
+          "zone_auth": 1,
+          "record:a": 2,
+          "zone_rp": 1,
+          "record:rpz:cname": 1
+        },
+        "entriesWithRef": 5,
+        "unresolvedCount": 0,
+        "declared": {
+          "version": "v2.14",
+          "target": "disposable-lab",
+          "profile": null,
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null
+        }
+      },
+      "latestAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxbkdgeddiag6gmr2l/result.json",
+        "sha256": "dc31dc35235816dca6ba6839381b2900e26c19734e493bb5264676f155f4719f",
+        "byteCount": 9878,
+        "availability": "parsed",
+        "status": "failed",
+        "cleanup": "passed",
+        "declared": {
+          "profile": null,
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null,
+          "mode": null,
+          "runId": null
+        },
+        "requestAudit": {
+          "rowCount": 51,
+          "methodCounts": {
+            "GET": 39,
+            "POST": 5,
+            "PUT": 2,
+            "DELETE": 5
+          },
+          "statusCounts": {
+            "200": 44,
+            "201": 5,
+            "400": 2
+          },
+          "phaseCounts": {
+            "validation": 36,
+            "cleanup": 15
+          }
+        }
+      },
+      "savedObservation": {
+        "identities": 5,
+        "absent": 5,
+        "present": 0,
+        "unresolved": 0,
+        "disposition": "OBSERVED_ABSENT",
+        "code": "FRESH_OBSERVATION_ONLY"
+      }
+    },
+    {
+      "runId": "mxbkg2ce7lgb4z8x",
+      "journal": {
+        "path": "new/test-results/live-lab/mxbkg2ce7lgb4z8x/recovery.json",
+        "sha256": "9c658e14f7a823167a91aef75c5753ed2aea57c1147b4fe5916e6894d7d26877",
+        "byteCount": 1416,
+        "entryCount": 5,
+        "entryTypeCounts": {
+          "zone_auth": 1,
+          "record:a": 2,
+          "zone_rp": 1,
+          "record:rpz:cname": 1
+        },
+        "entriesWithRef": 5,
+        "unresolvedCount": 0,
+        "declared": {
+          "version": "v2.14",
+          "target": "disposable-lab",
+          "profile": null,
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null
+        }
+      },
+      "latestAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxbkg2ce7lgb4z8x/result.json",
+        "sha256": "0986ce2fd1c3633b630bf3ffd50be42c8dbde2d8466e5417d388ed22ed9f42fe",
+        "byteCount": 9864,
+        "availability": "parsed",
+        "status": "failed",
+        "cleanup": "passed",
+        "declared": {
+          "profile": null,
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null,
+          "mode": null,
+          "runId": null
+        },
+        "requestAudit": {
+          "rowCount": 51,
+          "methodCounts": {
+            "GET": 39,
+            "POST": 5,
+            "PUT": 2,
+            "DELETE": 5
+          },
+          "statusCounts": {
+            "200": 44,
+            "201": 5,
+            "400": 2
+          },
+          "phaseCounts": {
+            "validation": 36,
+            "cleanup": 15
+          }
+        }
+      },
+      "savedObservation": {
+        "identities": 5,
+        "absent": 5,
+        "present": 0,
+        "unresolved": 0,
+        "disposition": "OBSERVED_ABSENT",
+        "code": "FRESH_OBSERVATION_ONLY"
+      }
+    },
+    {
+      "runId": "mxbkiijpassoc3qal3z",
+      "journal": {
+        "path": "new/test-results/live-lab/mxbkiijpassoc3qal3z/recovery.json",
+        "sha256": "511b97e9d8925982a1ac6e71154e218ac41bb0cc511a25ce5f521c3d024c7595",
+        "byteCount": 1472,
+        "entryCount": 5,
+        "entryTypeCounts": {
+          "zone_auth": 1,
+          "record:a": 2,
+          "zone_rp": 1,
+          "record:rpz:cname": 1
+        },
+        "entriesWithRef": 5,
+        "unresolvedCount": 0,
+        "declared": {
+          "version": "v2.14",
+          "target": "disposable-lab",
+          "profile": null,
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null
+        }
+      },
+      "latestAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxbkiijpassoc3qal3z/result.json",
+        "sha256": "d057e1e4ffd00b37ee8357424562be0fdce780169525c9af7fba851f1ac87435",
+        "byteCount": 9885,
+        "availability": "parsed",
+        "status": "failed",
+        "cleanup": "passed",
+        "declared": {
+          "profile": null,
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null,
+          "mode": null,
+          "runId": null
+        },
+        "requestAudit": {
+          "rowCount": 51,
+          "methodCounts": {
+            "GET": 39,
+            "POST": 5,
+            "PUT": 2,
+            "DELETE": 5
+          },
+          "statusCounts": {
+            "200": 44,
+            "201": 5,
+            "400": 2
+          },
+          "phaseCounts": {
+            "validation": 36,
+            "cleanup": 15
+          }
+        }
+      },
+      "savedObservation": {
+        "identities": 5,
+        "absent": 5,
+        "present": 0,
+        "unresolved": 0,
+        "disposition": "OBSERVED_ABSENT",
+        "code": "FRESH_OBSERVATION_ONLY"
+      }
+    },
+    {
+      "runId": "mxbkkwbt2go18tkj",
+      "journal": {
+        "path": "new/test-results/live-lab/mxbkkwbt2go18tkj/recovery.json",
+        "sha256": "5752015ea3e0c0cbf8a715e85093f099d0c9bc6deb8eeccf1ad57184aaf2e9a4",
+        "byteCount": 1416,
+        "entryCount": 5,
+        "entryTypeCounts": {
+          "zone_auth": 1,
+          "record:a": 2,
+          "zone_rp": 1,
+          "record:rpz:cname": 1
+        },
+        "entriesWithRef": 5,
+        "unresolvedCount": 0,
+        "declared": {
+          "version": "v2.14",
+          "target": "disposable-lab",
+          "profile": null,
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null
+        }
+      },
+      "latestAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxbkkwbt2go18tkj/result.json",
+        "sha256": "cf8d70cbced86b2d2f43c8edf48ed26e9123996337837f1d34e6b8c103ab621b",
+        "byteCount": 10225,
+        "availability": "parsed",
+        "status": "passed",
+        "cleanup": "passed",
+        "declared": {
+          "profile": null,
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null,
+          "mode": null,
+          "runId": null
+        },
+        "requestAudit": {
+          "rowCount": 52,
+          "methodCounts": {
+            "GET": 40,
+            "POST": 5,
+            "PUT": 2,
+            "DELETE": 5
+          },
+          "statusCounts": {
+            "200": 45,
+            "201": 5,
+            "400": 2
+          },
+          "phaseCounts": {
+            "validation": 37,
+            "cleanup": 15
+          }
+        }
+      },
+      "savedObservation": {
+        "identities": 5,
+        "absent": 5,
+        "present": 0,
+        "unresolved": 0,
+        "disposition": "OBSERVED_ABSENT",
+        "code": "FRESH_OBSERVATION_ONLY"
+      }
+    },
+    {
+      "runId": "mxblcrruqa9yl505",
+      "journal": {
+        "path": "new/test-results/live-lab/mxblcrruqa9yl505/recovery.json",
+        "sha256": "590d760b753fb2bef0fedf6910673e10526d9ac81a00bd2a4ab34712ea09573e",
+        "byteCount": 1662,
+        "entryCount": 6,
+        "entryTypeCounts": {
+          "zone_auth": 1,
+          "record:a": 2,
+          "record:host": 1,
+          "zone_rp": 1,
+          "record:rpz:cname": 1
+        },
+        "entriesWithRef": 6,
+        "unresolvedCount": 0,
+        "declared": {
+          "version": "v2.14",
+          "target": "disposable-lab",
+          "profile": null,
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null
+        }
+      },
+      "latestAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxblcrruqa9yl505/result.json",
+        "sha256": "5655125184f0c34b697d95bd3630214d790750a413d707bc6119002159e6cfc6",
+        "byteCount": 19821,
+        "availability": "parsed",
+        "status": "passed",
+        "cleanup": "passed",
+        "declared": {
+          "profile": null,
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null,
+          "mode": null,
+          "runId": null
+        },
+        "requestAudit": {
+          "rowCount": 71,
+          "methodCounts": {
+            "GET": 56,
+            "POST": 6,
+            "PUT": 3,
+            "DELETE": 6
+          },
+          "statusCounts": {
+            "200": 63,
+            "201": 6,
+            "400": 2
+          },
+          "phaseCounts": {
+            "validation": 53,
+            "cleanup": 18
+          }
+        }
+      },
+      "savedObservation": {
+        "identities": 6,
+        "absent": 6,
+        "present": 0,
+        "unresolved": 0,
+        "disposition": "OBSERVED_ABSENT",
+        "code": "FRESH_OBSERVATION_ONLY"
+      }
+    },
+    {
+      "runId": "mxd3sl9du8iw2iqm",
+      "journal": {
+        "path": "new/test-results/live-lab/mxd3sl9du8iw2iqm/recovery.json",
+        "sha256": "431cf762071217420a17ea3b06277c3dd7a35225fc45e36a31341234e6077aa1",
+        "byteCount": 1746,
+        "entryCount": 7,
+        "entryTypeCounts": {
+          "zone_auth": 2,
+          "record:a": 2,
+          "record:aaaa": 2,
+          "record:cname": 1
+        },
+        "entriesWithRef": 5,
+        "unresolvedCount": 0,
+        "declared": {
+          "version": "v2.14",
+          "target": "disposable-lab",
+          "profile": null,
+          "scenario": "authoritative-copy",
+          "canaryCase": null,
+          "transport": null
+        }
+      },
+      "latestAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxd3sl9du8iw2iqm/result.json",
+        "sha256": "4c5b341638efde0a5e00e49d52365ca7407da39b79eef8d5348c1ca96c7dc60a",
+        "byteCount": 14435,
+        "availability": "parsed",
+        "status": "inconclusive",
+        "cleanup": "passed",
+        "declared": {
+          "profile": null,
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null,
+          "mode": null,
+          "runId": null
+        },
+        "requestAudit": {
+          "rowCount": 87,
+          "methodCounts": {
+            "GET": 74,
+            "POST": 8,
+            "DELETE": 5
+          },
+          "statusCounts": {
+            "200": 79,
+            "201": 5,
+            "400": 3
+          },
+          "phaseCounts": {
+            "validation": 68,
+            "cleanup": 19
+          }
+        }
+      },
+      "savedObservation": {
+        "identities": 7,
+        "absent": 7,
+        "present": 0,
+        "unresolved": 0,
+        "disposition": "OBSERVED_ABSENT",
+        "code": "FRESH_OBSERVATION_ONLY"
+      }
+    },
+    {
+      "runId": "mxd3wu7otfzejtm1",
+      "journal": {
+        "path": "new/test-results/live-lab/mxd3wu7otfzejtm1/recovery.json",
+        "sha256": "28522b0851b740d72be890aa713d6b1aefe5cd1e83dbad3e96a7a4be6810bb1b",
+        "byteCount": 1746,
+        "entryCount": 7,
+        "entryTypeCounts": {
+          "zone_auth": 2,
+          "record:a": 2,
+          "record:aaaa": 2,
+          "record:cname": 1
+        },
+        "entriesWithRef": 5,
+        "unresolvedCount": 0,
+        "declared": {
+          "version": "v2.14",
+          "target": "disposable-lab",
+          "profile": null,
+          "scenario": "authoritative-copy",
+          "canaryCase": null,
+          "transport": null
+        }
+      },
+      "latestAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxd3wu7otfzejtm1/result.json",
+        "sha256": "e90a797e0d54690eb99645b81dcc221318fa1c460caf5379d8bac86ea2219e1c",
+        "byteCount": 15098,
+        "availability": "parsed",
+        "status": "inconclusive",
+        "cleanup": "passed",
+        "declared": {
+          "profile": null,
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null,
+          "mode": null,
+          "runId": null
+        },
+        "requestAudit": {
+          "rowCount": 87,
+          "methodCounts": {
+            "GET": 74,
+            "POST": 8,
+            "DELETE": 5
+          },
+          "statusCounts": {
+            "200": 79,
+            "201": 5,
+            "400": 3
+          },
+          "phaseCounts": {
+            "validation": 68,
+            "cleanup": 19
+          }
+        }
+      },
+      "savedObservation": {
+        "identities": 7,
+        "absent": 7,
+        "present": 0,
+        "unresolved": 0,
+        "disposition": "OBSERVED_ABSENT",
+        "code": "FRESH_OBSERVATION_ONLY"
+      }
+    },
+    {
+      "runId": "mxd3zh1l6bpgkaas",
+      "journal": {
+        "path": "new/test-results/live-lab/mxd3zh1l6bpgkaas/recovery.json",
+        "sha256": "232d16060b32e13b2f0943243e0ac41c6942002e62b42dc9ec086b3545c90c6d",
+        "byteCount": 2115,
+        "entryCount": 7,
+        "entryTypeCounts": {
+          "zone_auth": 2,
+          "record:a": 2,
+          "record:aaaa": 2,
+          "record:cname": 1
+        },
+        "entriesWithRef": 7,
+        "unresolvedCount": 0,
+        "declared": {
+          "version": "v2.14",
+          "target": "disposable-lab",
+          "profile": null,
+          "scenario": "authoritative-copy",
+          "canaryCase": null,
+          "transport": null
+        }
+      },
+      "latestAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxd3zh1l6bpgkaas/result.json",
+        "sha256": "bf4fd2c77c7d25bfdf592f98c0ddb37094cb2edb682ecd522704afb842f5ad30",
+        "byteCount": 16356,
+        "availability": "parsed",
+        "status": "passed",
+        "cleanup": "passed",
+        "declared": {
+          "profile": null,
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null,
+          "mode": null,
+          "runId": null
+        },
+        "requestAudit": {
+          "rowCount": 98,
+          "methodCounts": {
+            "GET": 82,
+            "POST": 8,
+            "DELETE": 8
+          },
+          "statusCounts": {
+            "200": 90,
+            "201": 5,
+            "400": 1,
+            "404": 2
+          },
+          "phaseCounts": {
+            "validation": 77,
+            "cleanup": 21
+          }
+        }
+      },
+      "savedObservation": {
+        "identities": 7,
+        "absent": 7,
+        "present": 0,
+        "unresolved": 0,
+        "disposition": "OBSERVED_ABSENT",
+        "code": "FRESH_OBSERVATION_ONLY"
+      }
+    },
+    {
+      "runId": "mxd7hxpxfxx26ca4",
+      "journal": {
+        "path": "new/test-results/live-lab/mxd7hxpxfxx26ca4/recovery.json",
+        "sha256": "d9dad2aeefa7d091068a3cbf046eccfb07cb316d887cf0173de01ea662ae22c8",
+        "byteCount": 2204,
+        "entryCount": 7,
+        "entryTypeCounts": {
+          "zone_rp": 2,
+          "record:rpz:cname": 3,
+          "record:rpz:a": 2
+        },
+        "entriesWithRef": 7,
+        "unresolvedCount": 0,
+        "declared": {
+          "version": "v2.14",
+          "target": "disposable-lab",
+          "profile": null,
+          "scenario": "rpz-copy",
+          "canaryCase": null,
+          "transport": null
+        }
+      },
+      "latestAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxd7hxpxfxx26ca4/result.json",
+        "sha256": "a62406bb6ffe4c596c22cad210583e071c56567299054e78d45659a026c33b73",
+        "byteCount": 17015,
+        "availability": "parsed",
+        "status": "passed",
+        "cleanup": "passed",
+        "declared": {
+          "profile": null,
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null,
+          "mode": null,
+          "runId": null
+        },
+        "requestAudit": {
+          "rowCount": 98,
+          "methodCounts": {
+            "GET": 82,
+            "POST": 8,
+            "DELETE": 8
+          },
+          "statusCounts": {
+            "200": 90,
+            "201": 5,
+            "400": 1,
+            "404": 2
+          },
+          "phaseCounts": {
+            "validation": 77,
+            "cleanup": 21
+          }
+        }
+      },
+      "savedObservation": {
+        "identities": 7,
+        "absent": 7,
+        "present": 0,
+        "unresolved": 0,
+        "disposition": "OBSERVED_ABSENT",
+        "code": "FRESH_OBSERVATION_ONLY"
+      }
+    },
+    {
+      "runId": "mxfdgwf4ikb8lh3s",
+      "journal": {
+        "path": "new/test-results/live-lab/mxfdgwf4ikb8lh3s/recovery.json",
+        "sha256": "361287a3d56124280a0915b9d8864bf95b8a26e5e254235a06b2c3fee6631ced",
+        "byteCount": 680,
+        "entryCount": 2,
+        "entryTypeCounts": {
+          "zone_auth": 1,
+          "record:a": 1
+        },
+        "entriesWithRef": 2,
+        "unresolvedCount": 0,
+        "declared": {
+          "version": "v2.14",
+          "target": "disposable-lab",
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null
+        }
+      },
+      "latestAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxfdgwf4ikb8lh3s/result.json",
+        "sha256": "0585b03da02341a0cb7c5e381f85ca395be2684a0e0688289702e46e85328656",
+        "byteCount": 2723,
+        "availability": "parsed",
+        "status": "passed",
+        "cleanup": "passed",
+        "declared": {
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null,
+          "mode": null,
+          "runId": null
+        },
+        "requestAudit": {
+          "rowCount": 15,
+          "methodCounts": {
+            "GET": 11,
+            "POST": 2,
+            "DELETE": 2
+          },
+          "statusCounts": {
+            "200": 13,
+            "201": 2
+          },
+          "phaseCounts": {
+            "validation": 9,
+            "cleanup": 6
+          }
+        }
+      },
+      "savedObservation": {
+        "identities": 2,
+        "absent": 2,
+        "present": 0,
+        "unresolved": 0,
+        "disposition": "OBSERVED_ABSENT",
+        "code": "FRESH_OBSERVATION_ONLY"
+      }
+    },
+    {
+      "runId": "mxforuw3v263zcr7",
+      "journal": {
+        "path": "new/test-results/live-lab/mxforuw3v263zcr7/recovery.json",
+        "sha256": "d57d2cf6b08cd9b88e107cf49c5567be7f8ea921ec475cadd5026e351bb02339",
+        "byteCount": 680,
+        "entryCount": 2,
+        "entryTypeCounts": {
+          "zone_auth": 1,
+          "record:a": 1
+        },
+        "entriesWithRef": 2,
+        "unresolvedCount": 0,
+        "declared": {
+          "version": "v2.14",
+          "target": "disposable-lab",
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null
+        }
+      },
+      "latestAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxforuw3v263zcr7/result.json",
+        "sha256": "d80f6ac886ce8315d6484d09ab95a23f987a67d96b75bd2981f00d0ee2e71dae",
+        "byteCount": 3342,
+        "availability": "parsed",
+        "status": "passed",
+        "cleanup": "passed",
+        "declared": {
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null,
+          "mode": null,
+          "runId": null
+        },
+        "requestAudit": {
+          "rowCount": 19,
+          "methodCounts": {
+            "GET": 14,
+            "POST": 2,
+            "PUT": 1,
+            "DELETE": 2
+          },
+          "statusCounts": {
+            "200": 17,
+            "201": 2
+          },
+          "phaseCounts": {
+            "validation": 13,
+            "cleanup": 6
+          }
+        }
+      },
+      "savedObservation": {
+        "identities": 2,
+        "absent": 2,
+        "present": 0,
+        "unresolved": 0,
+        "disposition": "OBSERVED_ABSENT",
+        "code": "FRESH_OBSERVATION_ONLY"
+      }
+    },
+    {
+      "runId": "mxfrc87wcvpgjgu0",
+      "journal": {
+        "path": "new/test-results/live-lab/mxfrc87wcvpgjgu0/recovery.json",
+        "sha256": "bf933f3e87cfcb9e7bab26e7ef86602cff48bd988e76b5771180a788dc7008a2",
+        "byteCount": 680,
+        "entryCount": 2,
+        "entryTypeCounts": {
+          "zone_auth": 1,
+          "record:a": 1
+        },
+        "entriesWithRef": 2,
+        "unresolvedCount": 0,
+        "declared": {
+          "version": "v2.14",
+          "target": "disposable-lab",
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null
+        }
+      },
+      "latestAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxfrc87wcvpgjgu0/result.json",
+        "sha256": "3fe9a15c8157d832a9d0f87f69b6779806a74873fe2443495212593ac38823dc",
+        "byteCount": 3795,
+        "availability": "parsed",
+        "status": "passed",
+        "cleanup": "passed",
+        "declared": {
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null,
+          "mode": null,
+          "runId": null
+        },
+        "requestAudit": {
+          "rowCount": 22,
+          "methodCounts": {
+            "GET": 16,
+            "POST": 2,
+            "PUT": 2,
+            "DELETE": 2
+          },
+          "statusCounts": {
+            "200": 20,
+            "201": 2
+          },
+          "phaseCounts": {
+            "validation": 16,
+            "cleanup": 6
+          }
+        }
+      },
+      "savedObservation": {
+        "identities": 2,
+        "absent": 2,
+        "present": 0,
+        "unresolved": 0,
+        "disposition": "OBSERVED_ABSENT",
+        "code": "FRESH_OBSERVATION_ONLY"
+      }
+    },
+    {
+      "runId": "mxfst95y0th61r3j",
+      "journal": {
+        "path": "new/test-results/live-lab/mxfst95y0th61r3j/recovery.json",
+        "sha256": "5e5607bc414e14ca9362176ef9c5942dfc7dbb3e4acdebb9071f85c0f47020d4",
+        "byteCount": 950,
+        "entryCount": 3,
+        "entryTypeCounts": {
+          "zone_auth": 1,
+          "record:a": 1,
+          "record:aaaa": 1
+        },
+        "entriesWithRef": 3,
+        "unresolvedCount": 0,
+        "declared": {
+          "version": "v2.14",
+          "target": "disposable-lab",
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null
+        }
+      },
+      "latestAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxfst95y0th61r3j/result.json",
+        "sha256": "bdd4d4328c50488a35493c959038debb6ee8f8a20f144d878f64b5bd03030bb1",
+        "byteCount": 5479,
+        "availability": "parsed",
+        "status": "passed",
+        "cleanup": "passed",
+        "declared": {
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null,
+          "mode": null,
+          "runId": null
+        },
+        "requestAudit": {
+          "rowCount": 32,
+          "methodCounts": {
+            "GET": 23,
+            "POST": 3,
+            "PUT": 3,
+            "DELETE": 3
+          },
+          "statusCounts": {
+            "200": 29,
+            "201": 3
+          },
+          "phaseCounts": {
+            "validation": 23,
+            "cleanup": 9
+          }
+        }
+      },
+      "savedObservation": {
+        "identities": 3,
+        "absent": 3,
+        "present": 0,
+        "unresolved": 0,
+        "disposition": "OBSERVED_ABSENT",
+        "code": "FRESH_OBSERVATION_ONLY"
+      }
+    },
+    {
+      "runId": "mxftaxw0y6hs3xdk",
+      "journal": {
+        "path": "new/test-results/live-lab/mxftaxw0y6hs3xdk/recovery.json",
+        "sha256": "021cfb743a72136a1eb87a2d90504910bae6f79b1443f2ea05d91452111c3b5e",
+        "byteCount": 1209,
+        "entryCount": 4,
+        "entryTypeCounts": {
+          "zone_auth": 1,
+          "record:a": 1,
+          "record:aaaa": 1,
+          "record:cname": 1
+        },
+        "entriesWithRef": 4,
+        "unresolvedCount": 0,
+        "declared": {
+          "version": "v2.14",
+          "target": "disposable-lab",
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null
+        }
+      },
+      "latestAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxftaxw0y6hs3xdk/result.json",
+        "sha256": "188a263dbe9e353510b491c956ab5b9bca28ca9ea65eac75beedd133c71105b4",
+        "byteCount": 7020,
+        "availability": "parsed",
+        "status": "passed",
+        "cleanup": "passed",
+        "declared": {
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null,
+          "mode": null,
+          "runId": null
+        },
+        "requestAudit": {
+          "rowCount": 41,
+          "methodCounts": {
+            "GET": 29,
+            "POST": 4,
+            "PUT": 4,
+            "DELETE": 4
+          },
+          "statusCounts": {
+            "200": 37,
+            "201": 4
+          },
+          "phaseCounts": {
+            "validation": 29,
+            "cleanup": 12
+          }
+        }
+      },
+      "savedObservation": {
+        "identities": 4,
+        "absent": 4,
+        "present": 0,
+        "unresolved": 0,
+        "disposition": "OBSERVED_ABSENT",
+        "code": "FRESH_OBSERVATION_ONLY"
+      }
+    },
+    {
+      "runId": "mxg091d7r67327h5",
+      "journal": {
+        "path": "new/test-results/live-lab/mxg091d7r67327h5/recovery.json",
+        "sha256": "c68017569a4ae464533cc5ee2e7721eb6e657069283e26db2954311f2651208d",
+        "byteCount": 1514,
+        "entryCount": 5,
+        "entryTypeCounts": {
+          "zone_auth": 1,
+          "record:a": 1,
+          "record:aaaa": 1,
+          "record:cname": 1,
+          "record:mx": 1
+        },
+        "entriesWithRef": 5,
+        "unresolvedCount": 0,
+        "declared": {
+          "version": "v2.14",
+          "target": "disposable-lab",
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null
+        }
+      },
+      "latestAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxg091d7r67327h5/result.json",
+        "sha256": "52195741bfe103366949115bbca1764a17bc07dc946ab6aeea5dc2d0dd54cf0b",
+        "byteCount": 8680,
+        "availability": "parsed",
+        "status": "passed",
+        "cleanup": "passed",
+        "declared": {
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null,
+          "mode": null,
+          "runId": null
+        },
+        "requestAudit": {
+          "rowCount": 51,
+          "methodCounts": {
+            "GET": 36,
+            "POST": 5,
+            "PUT": 5,
+            "DELETE": 5
+          },
+          "statusCounts": {
+            "200": 46,
+            "201": 5
+          },
+          "phaseCounts": {
+            "validation": 36,
+            "cleanup": 15
+          }
+        }
+      },
+      "savedObservation": {
+        "identities": 5,
+        "absent": 5,
+        "present": 0,
+        "unresolved": 0,
+        "disposition": "OBSERVED_ABSENT",
+        "code": "FRESH_OBSERVATION_ONLY"
+      }
+    },
+    {
+      "runId": "mxg9q5xi4caeit8s",
+      "journal": {
+        "path": "new/test-results/live-lab/mxg9q5xi4caeit8s/recovery.json",
+        "sha256": "eb63e25a06129615a59c808f87b015acc8195ae0dff84d4301e114e2581b8953",
+        "byteCount": 1804,
+        "entryCount": 6,
+        "entryTypeCounts": {
+          "zone_auth": 1,
+          "record:a": 1,
+          "record:aaaa": 1,
+          "record:cname": 1,
+          "record:mx": 1,
+          "record:txt": 1
+        },
+        "entriesWithRef": 6,
+        "unresolvedCount": 0,
+        "declared": {
+          "version": "v2.14",
+          "target": "disposable-lab",
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null
+        }
+      },
+      "latestAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxg9q5xi4caeit8s/result.json",
+        "sha256": "d0e1bec2160d6c6c0014c126c101851902bbaee54ad7701ed9a9fa129006d6e7",
+        "byteCount": 10352,
+        "availability": "parsed",
+        "status": "passed",
+        "cleanup": "passed",
+        "declared": {
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": null,
+          "transport": null,
+          "mode": null,
+          "runId": null
+        },
+        "requestAudit": {
+          "rowCount": 61,
+          "methodCounts": {
+            "GET": 43,
+            "POST": 6,
+            "PUT": 6,
+            "DELETE": 6
+          },
+          "statusCounts": {
+            "200": 55,
+            "201": 6
+          },
+          "phaseCounts": {
+            "validation": 43,
+            "cleanup": 18
+          }
+        }
+      },
+      "savedObservation": {
+        "identities": 6,
+        "absent": 6,
+        "present": 0,
+        "unresolved": 0,
+        "disposition": "OBSERVED_ABSENT",
+        "code": "FRESH_OBSERVATION_ONLY"
+      }
+    },
+    {
+      "runId": "mxgh5y1vfqkand96",
+      "journal": {
+        "path": "new/test-results/live-lab/mxgh5y1vfqkand96/recovery.json",
+        "sha256": "2d369839fd08bb48807e18160fce3e02ab2d5f2908ecb5de1a80afbd89dd62e2",
+        "byteCount": 1066,
+        "entryCount": 3,
+        "entryTypeCounts": {
+          "zone_auth": 1,
+          "record:a": 1,
+          "record:srv": 1
+        },
+        "entriesWithRef": 3,
+        "unresolvedCount": 0,
+        "declared": {
+          "version": "v2.14",
+          "target": "disposable-lab",
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": "srv",
+          "transport": null
+        }
+      },
+      "latestAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxgh5y1vfqkand96/result.json",
+        "sha256": "2286d1602c25c027bff0e8a333d008dd17490e1545e10198c5229df175756cb1",
+        "byteCount": 4571,
+        "availability": "parsed",
+        "status": "passed",
+        "cleanup": "passed",
+        "declared": {
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": "srv",
+          "transport": null,
+          "mode": null,
+          "runId": null
+        },
+        "requestAudit": {
+          "rowCount": 26,
+          "methodCounts": {
+            "GET": 19,
+            "POST": 3,
+            "PUT": 1,
+            "DELETE": 3
+          },
+          "statusCounts": {
+            "200": 23,
+            "201": 3
+          },
+          "phaseCounts": {
+            "validation": 17,
+            "cleanup": 9
+          }
+        }
+      },
+      "savedObservation": {
+        "identities": 3,
+        "absent": 3,
+        "present": 0,
+        "unresolved": 0,
+        "disposition": "OBSERVED_ABSENT",
+        "code": "FRESH_OBSERVATION_ONLY"
+      }
+    },
+    {
+      "runId": "mxho6smkg7lggsb9",
+      "journal": {
+        "path": "new/test-results/live-lab/mxho6smkg7lggsb9/recovery.json",
+        "sha256": "1c39744ca781c9404cb7bd009787df1785e02f48e8f1e499cad7aecd1bc22430",
+        "byteCount": 901,
+        "entryCount": 2,
+        "entryTypeCounts": {
+          "zone_auth": 1,
+          "record:caa": 1
+        },
+        "entriesWithRef": 2,
+        "unresolvedCount": 0,
+        "declared": {
+          "version": "v2.14",
+          "target": "disposable-lab",
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": "caa",
+          "transport": null
+        }
+      },
+      "latestAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxho6smkg7lggsb9/result.json",
+        "sha256": "22e66e8f68fd980ffb301f955bd6c0d041ed2d6a5331514da54406b19d676274",
+        "byteCount": 2944,
+        "availability": "parsed",
+        "status": "passed",
+        "cleanup": "passed",
+        "declared": {
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": "caa",
+          "transport": null,
+          "mode": null,
+          "runId": null
+        },
+        "requestAudit": {
+          "rowCount": 16,
+          "methodCounts": {
+            "GET": 12,
+            "POST": 2,
+            "DELETE": 2
+          },
+          "statusCounts": {
+            "200": 14,
+            "201": 2
+          },
+          "phaseCounts": {
+            "validation": 10,
+            "cleanup": 6
+          }
+        }
+      },
+      "savedObservation": {
+        "identities": 2,
+        "absent": 2,
+        "present": 0,
+        "unresolved": 0,
+        "disposition": "OBSERVED_ABSENT",
+        "code": "FRESH_OBSERVATION_ONLY"
+      }
+    },
+    {
+      "runId": "mxhq1cf7867gss7d",
+      "journal": {
+        "path": "new/test-results/live-lab/mxhq1cf7867gss7d/recovery.json",
+        "sha256": "ccce4c5c23ed49af2bcbc9663f806700aa8860b166dbc8ebf63e113525867451",
+        "byteCount": 901,
+        "entryCount": 2,
+        "entryTypeCounts": {
+          "zone_auth": 1,
+          "record:caa": 1
+        },
+        "entriesWithRef": 2,
+        "unresolvedCount": 0,
+        "declared": {
+          "version": "v2.14",
+          "target": "disposable-lab",
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": "caa",
+          "transport": null
+        }
+      },
+      "latestAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxhq1cf7867gss7d/result.json",
+        "sha256": "361f08afdb573dba9f9330722d20c46cec78fb7c7b29f833a1abe5861c96880c",
+        "byteCount": 2969,
+        "availability": "parsed",
+        "status": "passed",
+        "cleanup": "passed",
+        "declared": {
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": "caa",
+          "transport": "python",
+          "mode": null,
+          "runId": null
+        },
+        "requestAudit": {
+          "rowCount": 16,
+          "methodCounts": {
+            "GET": 12,
+            "POST": 2,
+            "DELETE": 2
+          },
+          "statusCounts": {
+            "200": 14,
+            "201": 2
+          },
+          "phaseCounts": {
+            "validation": 10,
+            "cleanup": 6
+          }
+        }
+      },
+      "savedObservation": {
+        "identities": 2,
+        "absent": 2,
+        "present": 0,
+        "unresolved": 0,
+        "disposition": "OBSERVED_ABSENT",
+        "code": "FRESH_OBSERVATION_ONLY"
+      }
+    },
+    {
+      "runId": "mxhsfm2ieqzqlx4j",
+      "journal": {
+        "path": "new/test-results/live-lab/mxhsfm2ieqzqlx4j/recovery.json",
+        "sha256": "a803ac45fb18401fdc6d1d6b44a0faba87ff660d652c0ba969dfccae67c7e0bb",
+        "byteCount": 901,
+        "entryCount": 2,
+        "entryTypeCounts": {
+          "zone_auth": 1,
+          "record:caa": 1
+        },
+        "entriesWithRef": 2,
+        "unresolvedCount": 0,
+        "declared": {
+          "version": "v2.14",
+          "target": "disposable-lab",
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": "caa",
+          "transport": null
+        }
+      },
+      "latestAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxhsfm2ieqzqlx4j/result.json",
+        "sha256": "1b8098d035c34489acbd80875b7b01f6c2721801a3c962460ae2142545b1d304",
+        "byteCount": 2965,
+        "availability": "parsed",
+        "status": "passed",
+        "cleanup": "passed",
+        "declared": {
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": "caa",
+          "transport": "go",
+          "mode": null,
+          "runId": null
+        },
+        "requestAudit": {
+          "rowCount": 16,
+          "methodCounts": {
+            "GET": 12,
+            "POST": 2,
+            "DELETE": 2
+          },
+          "statusCounts": {
+            "200": 14,
+            "201": 2
+          },
+          "phaseCounts": {
+            "validation": 10,
+            "cleanup": 6
+          }
+        }
+      },
+      "savedObservation": {
+        "identities": 2,
+        "absent": 2,
+        "present": 0,
+        "unresolved": 0,
+        "disposition": "OBSERVED_ABSENT",
+        "code": "FRESH_OBSERVATION_ONLY"
+      }
+    },
+    {
+      "runId": "mxnae4jud4ysk16y",
+      "journal": {
+        "path": "new/test-results/live-lab/mxnae4jud4ysk16y/recovery.json",
+        "sha256": "133331312d396da3573dd716cc6dafd503c5d73f2ea549bb75dd8d9a927064f4",
+        "byteCount": 901,
+        "entryCount": 2,
+        "entryTypeCounts": {
+          "zone_auth": 1,
+          "record:caa": 1
+        },
+        "entriesWithRef": 2,
+        "unresolvedCount": 0,
+        "declared": {
+          "version": "v2.14",
+          "target": "disposable-lab",
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": "caa",
+          "transport": null
+        }
+      },
+      "latestAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxnae4jud4ysk16y/result.json",
+        "sha256": "977bb53f567520b2d25f5811b043f784d855b63101be4e8bf71ed17b53fcf97c",
+        "byteCount": 2967,
+        "availability": "parsed",
+        "status": "passed",
+        "cleanup": "passed",
+        "declared": {
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": "caa",
+          "transport": "rust",
+          "mode": null,
+          "runId": null
+        },
+        "requestAudit": {
+          "rowCount": 16,
+          "methodCounts": {
+            "GET": 12,
+            "POST": 2,
+            "DELETE": 2
+          },
+          "statusCounts": {
+            "200": 14,
+            "201": 2
+          },
+          "phaseCounts": {
+            "validation": 10,
+            "cleanup": 6
+          }
+        }
+      },
+      "savedObservation": {
+        "identities": 2,
+        "absent": 2,
+        "present": 0,
+        "unresolved": 0,
+        "disposition": "OBSERVED_ABSENT",
+        "code": "FRESH_OBSERVATION_ONLY"
+      }
+    },
+    {
+      "runId": "mxnfkfd3tlynrjsy",
+      "journal": {
+        "path": "new/test-results/live-lab/mxnfkfd3tlynrjsy/recovery.json",
+        "sha256": "2779f77f9be9bd3520fe3c4e4ccc08de461811f69b24390997b38bf257d2ea24",
+        "byteCount": 901,
+        "entryCount": 2,
+        "entryTypeCounts": {
+          "zone_auth": 1,
+          "record:caa": 1
+        },
+        "entriesWithRef": 2,
+        "unresolvedCount": 0,
+        "declared": {
+          "version": "v2.14",
+          "target": "disposable-lab",
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": "caa",
+          "transport": null
+        }
+      },
+      "latestAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxnfkfd3tlynrjsy/result.json",
+        "sha256": "b6e0577af86f50d43d1b1a9ab1fbc820793a0241c260eb88696420820f2525c4",
+        "byteCount": 2967,
+        "availability": "parsed",
+        "status": "passed",
+        "cleanup": "passed",
+        "declared": {
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": "caa",
+          "transport": "curl",
+          "mode": null,
+          "runId": null
+        },
+        "requestAudit": {
+          "rowCount": 16,
+          "methodCounts": {
+            "GET": 12,
+            "POST": 2,
+            "DELETE": 2
+          },
+          "statusCounts": {
+            "200": 14,
+            "201": 2
+          },
+          "phaseCounts": {
+            "validation": 10,
+            "cleanup": 6
+          }
+        }
+      },
+      "savedObservation": {
+        "identities": 2,
+        "absent": 2,
+        "present": 0,
+        "unresolved": 0,
+        "disposition": "OBSERVED_ABSENT",
+        "code": "FRESH_OBSERVATION_ONLY"
+      }
+    },
+    {
+      "runId": "mxnfmpbt0evnw87m",
+      "journal": {
+        "path": "new/test-results/live-lab/mxnfmpbt0evnw87m/recovery.json",
+        "sha256": "795b2226839148e1d099016213ed1e75c011ad08ede06b5f7e32b9629b1954e6",
+        "byteCount": 901,
+        "entryCount": 2,
+        "entryTypeCounts": {
+          "zone_auth": 1,
+          "record:caa": 1
+        },
+        "entriesWithRef": 2,
+        "unresolvedCount": 0,
+        "declared": {
+          "version": "v2.14",
+          "target": "disposable-lab",
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": "caa",
+          "transport": null
+        }
+      },
+      "latestAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxnfmpbt0evnw87m/result.json",
+        "sha256": "78e8d5abbc071eb8c5d7ce71bf1843993505116fe70e5199a9296a76f98b7fb7",
+        "byteCount": 2967,
+        "availability": "parsed",
+        "status": "passed",
+        "cleanup": "passed",
+        "declared": {
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": "caa",
+          "transport": "bash",
+          "mode": null,
+          "runId": null
+        },
+        "requestAudit": {
+          "rowCount": 16,
+          "methodCounts": {
+            "GET": 12,
+            "POST": 2,
+            "DELETE": 2
+          },
+          "statusCounts": {
+            "200": 14,
+            "201": 2
+          },
+          "phaseCounts": {
+            "validation": 10,
+            "cleanup": 6
+          }
+        }
+      },
+      "savedObservation": {
+        "identities": 2,
+        "absent": 2,
+        "present": 0,
+        "unresolved": 0,
+        "disposition": "OBSERVED_ABSENT",
+        "code": "FRESH_OBSERVATION_ONLY"
+      }
+    },
+    {
+      "runId": "mxnnxkrzlty9dfe0",
+      "journal": {
+        "path": "new/test-results/live-lab/mxnnxkrzlty9dfe0/recovery.json",
+        "sha256": "0578aab1690c1812cb8e0fb06b6a100ebe250ecb9d146191e97dedb0ca021e5e",
+        "byteCount": 1066,
+        "entryCount": 3,
+        "entryTypeCounts": {
+          "zone_auth": 1,
+          "record:a": 1,
+          "record:srv": 1
+        },
+        "entriesWithRef": 3,
+        "unresolvedCount": 0,
+        "declared": {
+          "version": "v2.14",
+          "target": "disposable-lab",
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": "srv",
+          "transport": null
+        }
+      },
+      "latestAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxnnxkrzlty9dfe0/result.json",
+        "sha256": "c511deb245759aa95e707e32c42aaf9bca20059e4bb764e0c37e2fba9048f80e",
+        "byteCount": 4596,
+        "availability": "parsed",
+        "status": "passed",
+        "cleanup": "passed",
+        "declared": {
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": "srv",
+          "transport": "python",
+          "mode": null,
+          "runId": null
+        },
+        "requestAudit": {
+          "rowCount": 26,
+          "methodCounts": {
+            "GET": 19,
+            "POST": 3,
+            "PUT": 1,
+            "DELETE": 3
+          },
+          "statusCounts": {
+            "200": 23,
+            "201": 3
+          },
+          "phaseCounts": {
+            "validation": 17,
+            "cleanup": 9
+          }
+        }
+      },
+      "savedObservation": {
+        "identities": 3,
+        "absent": 3,
+        "present": 0,
+        "unresolved": 0,
+        "disposition": "OBSERVED_ABSENT",
+        "code": "FRESH_OBSERVATION_ONLY"
+      }
+    },
+    {
+      "runId": "mxomd5ilw7l6q4ax",
+      "journal": {
+        "path": "new/test-results/live-lab/mxomd5ilw7l6q4ax/recovery.json",
+        "sha256": "8f53f76a1d74ee4f10e8bbf1a6d96a1058fb38cfd383a718804722c4af4c65ec",
+        "byteCount": 1066,
+        "entryCount": 3,
+        "entryTypeCounts": {
+          "zone_auth": 1,
+          "record:a": 1,
+          "record:srv": 1
+        },
+        "entriesWithRef": 3,
+        "unresolvedCount": 0,
+        "declared": {
+          "version": "v2.14",
+          "target": "disposable-lab",
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": "srv",
+          "transport": null
+        }
+      },
+      "latestAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxomd5ilw7l6q4ax/result.json",
+        "sha256": "bb9f6f4bd70b9b88f649cc14a3415955e1fa3a9e52b08c4be9c3b9b4d01ef163",
+        "byteCount": 4592,
+        "availability": "parsed",
+        "status": "passed",
+        "cleanup": "passed",
+        "declared": {
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": "srv",
+          "transport": "go",
+          "mode": null,
+          "runId": null
+        },
+        "requestAudit": {
+          "rowCount": 26,
+          "methodCounts": {
+            "GET": 19,
+            "POST": 3,
+            "PUT": 1,
+            "DELETE": 3
+          },
+          "statusCounts": {
+            "200": 23,
+            "201": 3
+          },
+          "phaseCounts": {
+            "validation": 17,
+            "cleanup": 9
+          }
+        }
+      },
+      "savedObservation": {
+        "identities": 3,
+        "absent": 3,
+        "present": 0,
+        "unresolved": 0,
+        "disposition": "OBSERVED_ABSENT",
+        "code": "FRESH_OBSERVATION_ONLY"
+      }
+    },
+    {
+      "runId": "mxomzie3qdhuwlfz",
+      "journal": {
+        "path": "new/test-results/live-lab/mxomzie3qdhuwlfz/recovery.json",
+        "sha256": "1215db1b509e6d3d886350a7e50aef39a12a6e8a70c8be037f3b2bec5afa1740",
+        "byteCount": 1066,
+        "entryCount": 3,
+        "entryTypeCounts": {
+          "zone_auth": 1,
+          "record:a": 1,
+          "record:srv": 1
+        },
+        "entriesWithRef": 3,
+        "unresolvedCount": 0,
+        "declared": {
+          "version": "v2.14",
+          "target": "disposable-lab",
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": "srv",
+          "transport": null
+        }
+      },
+      "latestAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxomzie3qdhuwlfz/result.json",
+        "sha256": "3bb3df3dce280eba9394ba834a97a731fa899388a274fdb3ac0b49cb0a73f618",
+        "byteCount": 4594,
+        "availability": "parsed",
+        "status": "passed",
+        "cleanup": "passed",
+        "declared": {
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": "srv",
+          "transport": "rust",
+          "mode": null,
+          "runId": null
+        },
+        "requestAudit": {
+          "rowCount": 26,
+          "methodCounts": {
+            "GET": 19,
+            "POST": 3,
+            "PUT": 1,
+            "DELETE": 3
+          },
+          "statusCounts": {
+            "200": 23,
+            "201": 3
+          },
+          "phaseCounts": {
+            "validation": 17,
+            "cleanup": 9
+          }
+        }
+      },
+      "savedObservation": {
+        "identities": 3,
+        "absent": 3,
+        "present": 0,
+        "unresolved": 0,
+        "disposition": "OBSERVED_ABSENT",
+        "code": "FRESH_OBSERVATION_ONLY"
+      }
+    },
+    {
+      "runId": "mxonhztg6iv3yqbc",
+      "journal": {
+        "path": "new/test-results/live-lab/mxonhztg6iv3yqbc/recovery.json",
+        "sha256": "b0d72995d0abeb1de1c152cf48ac10fff43262681d439f0a33ece939d93e8366",
+        "byteCount": 1066,
+        "entryCount": 3,
+        "entryTypeCounts": {
+          "zone_auth": 1,
+          "record:a": 1,
+          "record:srv": 1
+        },
+        "entriesWithRef": 3,
+        "unresolvedCount": 0,
+        "declared": {
+          "version": "v2.14",
+          "target": "disposable-lab",
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": "srv",
+          "transport": null
+        }
+      },
+      "latestAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxonhztg6iv3yqbc/result.json",
+        "sha256": "16ff55f06b74bd467e6cadc690fb520ea846be64a5e40e16d7a205b45ef7c9b8",
+        "byteCount": 4594,
+        "availability": "parsed",
+        "status": "passed",
+        "cleanup": "passed",
+        "declared": {
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": "srv",
+          "transport": "curl",
+          "mode": null,
+          "runId": null
+        },
+        "requestAudit": {
+          "rowCount": 26,
+          "methodCounts": {
+            "GET": 19,
+            "POST": 3,
+            "PUT": 1,
+            "DELETE": 3
+          },
+          "statusCounts": {
+            "200": 23,
+            "201": 3
+          },
+          "phaseCounts": {
+            "validation": 17,
+            "cleanup": 9
+          }
+        }
+      },
+      "savedObservation": {
+        "identities": 3,
+        "absent": 3,
+        "present": 0,
+        "unresolved": 0,
+        "disposition": "OBSERVED_ABSENT",
+        "code": "FRESH_OBSERVATION_ONLY"
+      }
+    },
+    {
+      "runId": "mxonkl5omik8w1qw",
+      "journal": {
+        "path": "new/test-results/live-lab/mxonkl5omik8w1qw/recovery.json",
+        "sha256": "c63f52223325053a4e8dddc55d44aee830ac1ec1c34a26369dc43765180f4d73",
+        "byteCount": 1066,
+        "entryCount": 3,
+        "entryTypeCounts": {
+          "zone_auth": 1,
+          "record:a": 1,
+          "record:srv": 1
+        },
+        "entriesWithRef": 3,
+        "unresolvedCount": 0,
+        "declared": {
+          "version": "v2.14",
+          "target": "disposable-lab",
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": "srv",
+          "transport": null
+        }
+      },
+      "latestAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxonkl5omik8w1qw/result.json",
+        "sha256": "505609fc933de7bda21f816430876f5fa04ff73f33d351dfed5d75118aeead64",
+        "byteCount": 4594,
+        "availability": "parsed",
+        "status": "passed",
+        "cleanup": "passed",
+        "declared": {
+          "profile": "canary",
+          "scenario": null,
+          "canaryCase": "srv",
+          "transport": "bash",
+          "mode": null,
+          "runId": null
+        },
+        "requestAudit": {
+          "rowCount": 26,
+          "methodCounts": {
+            "GET": 19,
+            "POST": 3,
+            "PUT": 1,
+            "DELETE": 3
+          },
+          "statusCounts": {
+            "200": 23,
+            "201": 3
+          },
+          "phaseCounts": {
+            "validation": 17,
+            "cleanup": 9
+          }
+        }
+      },
+      "savedObservation": {
+        "identities": 3,
+        "absent": 3,
+        "present": 0,
+        "unresolved": 0,
+        "disposition": "OBSERVED_ABSENT",
+        "code": "FRESH_OBSERVATION_ONLY"
+      }
+    }
+  ]
+}

@@ -91,6 +91,11 @@ and one not-tested. This is a curated snapshot, not complete API coverage,
 complete run history, or six independent HTTP/decoder implementations.
 CP-03 stays In progress; eligible runtime-case denominators remain unknown.
 No new appliance observation or approval is supplied by the index.
+The separate `LIVE_LAB_RUN_LEDGER.json` projection covers the 32 journals
+admitted by the current inventory contract and their latest saved advisories,
+not all original or overwritten
+attempts. Its saved-audit match is by cohort and counts, not retrospective
+manifest-hash binding.
 
 ### Object/field review
 

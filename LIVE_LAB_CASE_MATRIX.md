@@ -60,6 +60,10 @@ historical runs. Earlier A, AAAA, CNAME, MX, TXT, RPZ, copy, scalar/search,
 and networkview evidence is **outside this selected slice**, not erased or
 newly classified as untested.
 
+The separate [persisted-journal ledger](LIVE_LAB_RUN_LEDGER.md) reconciles
+the 32-journal population and latest stored advisories. It is not a complete
+attempt history and does not enlarge this selected case/path population.
+
 The current work should therefore reconcile known evidence before proposing
 another fixture. MX preference, TXT text, and AAAA address updates already
 have bounded evidence; repeating them would not add a new behavior.
