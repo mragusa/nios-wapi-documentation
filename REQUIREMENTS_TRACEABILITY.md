@@ -96,6 +96,9 @@ admitted by the current inventory contract and their latest saved advisories,
 not all original or overwritten
 attempts. Its saved-audit match is by cohort and counts, not retrospective
 manifest-hash binding.
+The supplementary-artifact index classifies three identified reports outside
+the accepted manifest filename. Its three-identity GET-only follow-up is a
+separate subset observation, not a new fixture or a full-cohort refresh.
 
 ### Object/field review
 

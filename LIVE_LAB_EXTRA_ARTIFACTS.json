@@ -1,0 +1,222 @@
+{
+  "formatVersion": 1,
+  "scope": {
+    "throughCommit": "cf400bbb",
+    "population": "three identified supplemental artifacts beside inventoried journals",
+    "completeRepositoryArtifactInventory": false,
+    "completeProducerAttribution": false,
+    "retainedAllSourceArtifacts": true,
+    "authorityRetired": false,
+    "newFixtureRuns": 0,
+    "cooperatingLocalLockOnly": true
+  },
+  "consumerContract": {
+    "source": "new/scripts/audit-live-lab-disposition.mjs",
+    "function": "inventory()",
+    "acceptedFilename": "recovery.json"
+  },
+  "producerAttribution": {
+    "status": "source-producer-not-located-in-scoped-search",
+    "scopedPaths": [
+      "new/scripts",
+      "*.md",
+      "checkpoints.md"
+    ],
+    "evidenceBasis": "Parent-provided focused exact-filename and run-ID search; not proof of absence elsewhere."
+  },
+  "authorityImplication": "Not accepted by current validator/inventory; supplemental evidence retained. External authority is unknown.",
+  "artifacts": [
+    {
+      "file": {
+        "path": "new/test-results/live-lab/mxbk24w4qy1x3qp6/cleanup-recovery.json",
+        "sha256": "9533d8f75e9e2fe56a4ac387b666bf3c990966141356ba7bb08568351b06e5cb",
+        "bytes": 661
+      },
+      "classification": "cleanup-outcome-advisory",
+      "currentManifestValidation": {
+        "accepted": false,
+        "code": "INVALID_MANIFEST"
+      },
+      "currentInventoryAdmitsFile": false,
+      "adjacentJournal": {
+        "path": "new/test-results/live-lab/mxbk24w4qy1x3qp6/recovery.json",
+        "sha256": "6060b086b80ce2cf9e9feb8a33770ae95a1a9bf796bb5862f9b9b258a7f098b0",
+        "bytes": 914,
+        "entries": 3,
+        "typeCounts": {
+          "zone_auth": 1,
+          "record:a": 2
+        },
+        "valid": true,
+        "artifactRunIdMatches": true
+      },
+      "adjacentAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxbk24w4qy1x3qp6/result.json",
+        "sha256": "a4dcd797ed75ee707ea39f56db1456a0065679fc55b779e7613b7ad8a6b0e825",
+        "bytes": 4282,
+        "status": "failed",
+        "cleanup": "failed"
+      },
+      "reportedEvidence": {
+        "timestamp": "2026-12-06T08:05:55.860Z",
+        "status": "passed",
+        "cleanup": "passed",
+        "requests": 13,
+        "threatProtectionRequests": 0,
+        "originalFailurePreserved": true,
+        "tlsVerification": false,
+        "eventCount": 3,
+        "eventTypeCounts": {
+          "record:a": 2,
+          "zone_auth": 1
+        },
+        "allEventsCleanupPassed": true,
+        "allEventsAbsenceVerified": true,
+        "eventsBindJournalIdentities": false
+      }
+    },
+    {
+      "file": {
+        "path": "new/test-results/live-lab/mxbkdgeddiag6gmr2l/rpz-collection-diagnostic.json",
+        "sha256": "4309c6c4ac27bd2b129b6a28b0526d837eedd09f7c0b5acf6e9051a17bbee1a8",
+        "bytes": 536
+      },
+      "classification": "rpz-collection-diagnostic",
+      "currentManifestValidation": {
+        "accepted": false,
+        "code": "INVALID_MANIFEST"
+      },
+      "currentInventoryAdmitsFile": false,
+      "adjacentJournal": {
+        "path": "new/test-results/live-lab/mxbkdgeddiag6gmr2l/recovery.json",
+        "sha256": "58257b0f865a5908b47beb312c421bd1a4bd3ed91173b837ccf7f0a0941582bb",
+        "bytes": 1453,
+        "entries": 5,
+        "typeCounts": {
+          "zone_auth": 1,
+          "record:a": 2,
+          "zone_rp": 1,
+          "record:rpz:cname": 1
+        },
+        "valid": true,
+        "artifactRunIdMatches": true
+      },
+      "adjacentAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxbkdgeddiag6gmr2l/result.json",
+        "sha256": "dc31dc35235816dca6ba6839381b2900e26c19734e493bb5264676f155f4719f",
+        "bytes": 9878,
+        "status": "failed",
+        "cleanup": "passed"
+      },
+      "reportedEvidence": {
+        "status": null,
+        "cleanup": null,
+        "requests": null,
+        "diagnosticCount": 1,
+        "diagnostics": [
+          {
+            "status": 200,
+            "isArray": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "file": {
+        "path": "new/test-results/live-lab/mxbkiijpassoc3qal3z/rpz-association-diagnostic.json",
+        "sha256": "952dbf477d5a86b4a93346b5b7f3d29bdbbc3903e5d857709516d7ffcfdb7aa5",
+        "bytes": 1212
+      },
+      "classification": "rpz-association-diagnostic",
+      "currentManifestValidation": {
+        "accepted": false,
+        "code": "INVALID_MANIFEST"
+      },
+      "currentInventoryAdmitsFile": false,
+      "adjacentJournal": {
+        "path": "new/test-results/live-lab/mxbkiijpassoc3qal3z/recovery.json",
+        "sha256": "511b97e9d8925982a1ac6e71154e218ac41bb0cc511a25ce5f521c3d024c7595",
+        "bytes": 1472,
+        "entries": 5,
+        "typeCounts": {
+          "zone_auth": 1,
+          "record:a": 2,
+          "zone_rp": 1,
+          "record:rpz:cname": 1
+        },
+        "valid": true,
+        "artifactRunIdMatches": true
+      },
+      "adjacentAdvisoryResult": {
+        "path": "new/test-results/live-lab/mxbkiijpassoc3qal3z/result.json",
+        "sha256": "d057e1e4ffd00b37ee8357424562be0fdce780169525c9af7fba851f1ac87435",
+        "bytes": 9885,
+        "status": "failed",
+        "cleanup": "passed"
+      },
+      "reportedEvidence": {
+        "status": "failed",
+        "cleanup": "passed",
+        "requests": 51,
+        "extraAssociationReads": 0,
+        "threatProtectionRequests": 0,
+        "diagnosticCount": 1,
+        "diagnostics": [
+          {
+            "status": 200,
+            "isArray": null,
+            "count": 1
+          }
+        ]
+      }
+    }
+  ],
+  "newLiveSubsetObservation": {
+    "sourceProof": {
+      "path": "new/test-results/pass33-cleanup-run-live-disposition.json",
+      "sha256": "c5cca56e1f2793cdce30fdaba45719eb8b7096a2d799239f20ef0bb2baad3716",
+      "bytes": 905
+    },
+    "capturedAt": "2026-12-15T18:28:21.776Z",
+    "target": "10.113.21.86",
+    "version": "v2.14",
+    "tlsVerification": false,
+    "sourceJournal": {
+      "path": "new/test-results/live-lab/mxbk24w4qy1x3qp6/recovery.json",
+      "sha256": "6060b086b80ce2cf9e9feb8a33770ae95a1a9bf796bb5862f9b9b258a7f098b0",
+      "bytes": 914
+    },
+    "requests": 3,
+    "runs": 1,
+    "identities": 3,
+    "absent": 3,
+    "present": 0,
+    "unresolved": 0,
+    "disposition": "OBSERVED_ABSENT",
+    "code": "FRESH_OBSERVATION_ONLY",
+    "mutations": 0,
+    "retries": 0,
+    "newFixtureRun": false,
+    "doesNotRefreshFullCohort": true
+  },
+  "priorFullObservation": {
+    "source": "LIVE_LAB_RUN_LEDGER.json",
+    "sha256": "9c0a525fb74325a7ccf587923f0d3bf933e277bfe191418923d9d4c0388605b4",
+    "sourceAuditCommit": "7541bb6a",
+    "requests": 120,
+    "runs": 32,
+    "identities": 120,
+    "absent": 120,
+    "present": 0,
+    "unresolved": 0,
+    "timestamp": "2026-12-15T12:05:28.785Z"
+  },
+  "limitations": [
+    "Directory and matching validated run ID associate supplemental reports; cleanup events do not bind individual journal identities.",
+    "Reported request counts do not prove individual actions. Latest advisory failure statuses remain unchanged.",
+    "The three-identity live observation is separate from, and does not refresh or add to, the saved 120-identity/32-run cohort observation.",
+    "No source artifacts were pruned, renamed, retired or replaced. No new live requests were made by this assembler.",
+    "Absence observations are not cleanup certificates or service guarantees. Raw rows, names, references, comments, payloads and reasons are omitted."
+  ]
+}

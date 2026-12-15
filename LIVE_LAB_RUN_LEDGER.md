@@ -48,6 +48,9 @@ outside this population, including the separately observed
 `cleanup-recovery.json`. They are not deleted, declared irrelevant, or retired
 as authority by this ledger. Completeness across all repository recovery
 artifacts is not established.
+The subsequent [supplementary-artifact classification](LIVE_LAB_EXTRA_ARTIFACTS.md)
+addresses these three identified files without changing this ledger's
+historical cohort or promoting supplemental reports to cleanup inputs.
 
 ## Counts are not coverage percentages
 

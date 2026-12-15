@@ -88,6 +88,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-03-REGISTER-01 | Persist execution register and 67-section traceability | P1 | Committed | Root-document consistency; commit identified by checkpoint ID | M |
 | CP-03-CASE-MATRIX-01 | Index the bounded CAA/SRV execution-path evidence | P1 | Committed | JSON/source-note/commit snapshot,14cells; docs/data+source/ancestry checks passed; broader CP-03 remains open | M |
 | CP-03-RUN-LEDGER-01 | Reconcile persisted journals and saved advisory results | P1 | Committed | Inventory-cohort32-journal snapshot, not complete execution history; source/digest and docs checks passed | M |
+| CP-03-EXTRA-ARTIFACTS-01 | Classify identified supplemental files beside journals | P1 | Committed | Three reports reject manifest validation; scoped3GET/source/data/semantic/docs checks passed; provenance remains limited | M |
 | CP-04 | Review/extend bounded read capabilities | P1 | In progress | 263 schema observations/5153 top-level entries plus root/view reads; value/nested/function tests open | M |
 | CP-05 | Validate selected reads by family | P1 | In progress | Exact view/networkview scalar and array reads verified; other families, values and contexts open | L |
 | CP-06 | Review CRUD safety and crash-consistent recovery | P1 | In progress | Per-file replacement and cooperating CLI lock complete; broader gaps open | M |
@@ -3344,6 +3345,66 @@ The 6,151 preview entries and 26 operational targets are not the active
   `git log -1 --format='%h %s' --grep='verify bounded networkview string-array reads'`.
 
 ## Safety and completion controls
+
+### CP-03-EXTRA-ARTIFACTS-01 — Supplementary reports (Pass33)
+
+- Baselinecf400bbb; next remainingCP-03gap is the three identified JSON
+  files beside admittedjournals, not a recursive repository/retention audit.
+  Actual paths are WITHIN three admittedrun directories, not root extras.
+  Producer searches by ses_d852c8d12ffeKXcitUIV0mZF3R found no attribution
+  in current scripts/rootnotes/checkpoints; not proof of absence elsewhere.
+- Parent directly validated/projected all three files without raw names,
+  refs/comments/bodies/rows/reasons/credentials. All reject current
+  validateManifest with INVALID_MANIFEST; inventory only admits recovery.json.
+  cleanup-recovery.json is a supplemental outcome report, not recovery input:
+  recorded passed/passed,13requests,3event summaries, originalFailurePreserved,
+  TLSfalse,timestamp2026-12-06T08:05:55.860Z. Events do not bind identities.
+  Adjacent validjournal has zone_auth1+record:a2; stored advisory remains
+  failed/cleanupfailed. RPZ collection/association files are diagnostics,
+  not currentmanifest inputs; recorded failed outcomes are retained.
+- User explicitly authorized requiredlive testing using shellconnectionvars.
+  Parent checked host allowlist/credentials without outputting values,
+  and selected the actual validated adjacentjournal, NOT the misleading report,
+  for an existing three-identity disposition subset. Versionmatchedv2.14;
+  target .86/TLSexception remained scoped to the approved environment.
+- Exactly3GETs/1existingrun observed3absent/0present/0unresolved, exit0.
+  Mutations0/retries0/newfixturefalse. SourcejournalSHA6060b086...bound before
+  requests and rawbytes unchanged afterward; cooperatinglocalwriterlock
+  held/released. Evidence:
+  new/test-results/pass33-cleanup-run-live-disposition.json,
+  capturedAt2026-12-15T18:28:21.776Z/TLSverificationfalse.
+  This doesNOTrefresh/addto the full120identity/32run Pass29 observation.
+  No schema, DNS/RPZservice, restart or threatprotection call.
+- Data lane ses_d856100e1ffe09Kp9t37KN3J8j created sanitized
+  LIVE_LAB_EXTRA_ARTIFACTS.json: three classifications/currentvalidator
+  rejections/adjacentauthority+advisory/sourcehashes/separatesubsetobservation.
+  All11sourcehashes stable. Parent read all222lines+proofs and corrected
+  descriptive searchlocation labels to actual rootglobs/checkpoints.md;
+  no sourcefacts changed. One-off assembler/proofs are ignored under
+  new/test-results/pass33-extra-artifacts; no permanent production tool.
+- Independent checker twice used incorrect JSON paths instead of the
+  artifact's reportedEvidence and saved proof's nested report fields.
+  No data defect was established and no live check was repeated.
+  Parent stopped that retry loop and ran explicit per-field comparison:
+  all11sources/digests/projections,3manifestrejections,sourcebinding,
+  preservedfailedresult,privacy andlock-release checks exit0.
+  Current index SHA f523f3c7.../7537bytes; metadata searchlocation correction
+  is covered by this fresh proof:
+  new/test-results/pass33-extra-artifacts/
+  parent-explicit-verification-20261216T013953.json.
+  Oracle ses_d9f60f6ceffenzgqHnDfcBndRC semanticreviewGO, no blockers.
+- Newguide focused lint first failed3longtable rows; converted those
+  new rows to wrapped prose without changing facts. Finaldocschecks next.
+- No source was renamed/pruned/retired, no historical result overwritten,
+  no new journal or fixture. Complete producer/consumer attribution, all
+  artifact populations and API/attempt coverage remain open.
+  All-source comparison passed; finaldocs/data npmvalidate/secrets/
+  provenance/newguide/whitespace all exit0, logs
+  new/test-results/pass33-final-checks/attempt-20261216T014155-79268.
+  Sourcecodeunchanged; prior1299pass3skip fullsuite evidence reused.
+  No furtherlivecalls. FocusedcommitidentifiedbyCP-03-EXTRA-ARTIFACTS-01,
+  no push. Closingnewguide/secrets/provenance/whitespaceexit0.
+  SeeLIVE_LAB_EXTRA_ARTIFACTS.md.
 
 ### CP-03-RUN-LEDGER-01 — Persisted journal cohort (Pass32)
 
