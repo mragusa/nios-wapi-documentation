@@ -3346,6 +3346,29 @@ The 6,151 preview entries and 26 operational targets are not the active
 
 ## Safety and completion controls
 
+### CP-09-AAAA-TTL-01 — Offline case; live pre-audit blocked (Pass34)
+
+- Baseline `2be188a1`. Matching WAPI 2.14 manual and saved schema metadata
+  support a narrowly scoped AAAA TTL/use-flag candidate, not runtime acceptance.
+- Implemented exact Node-only `aaaa-ttl`: disabled owned zone plus one AAAA,
+  sole paired PUT `ttl:300,use_ttl:true`, unchanged address and ownership.
+  Native admissions, operational exclusions and all safety limits remain unchanged.
+- Parent inspected source/test diffs; risk-scoped review found no live blocker
+  conditional on fresh capacity/environment/disposition gates.
+- Full `npm test`: 1,313 passed, three skipped, zero failed. Initial validation
+  failed on stale generated provenance; previous manifest and failure retained.
+  Regeneration, validation, guide lint and whitespace checks passed.
+- Historical pre-existing test suffix: 153,100 bytes, unchanged SHA-256
+  `37b2f6a37379d6755e4f9369148ea7c0469c80504631e9d701f425bc7fca9963`.
+- Fresh locked inventory found 32 manifests / 120 entries, zero unresolved;
+  prospective 33 / 122 fits 64 / 256. This is not a reservation or live absence.
+- Authorized shell-variable pre-audit used approved host/version and target-only
+  TLS exception. Its first GET timed out: one request, `BLOCKED/TIMEOUT`,
+  no fixture/journal creation, no POST/PUT/DELETE and no retry.
+  No new full-cohort absence observation or AAAA TTL behavior was established.
+- Evidence: `new/test-results/pass34-final-checks/attempt-20261218T212245602126Z/`.
+  See `OWNED_AAAA_TTL_CANARY.md`. Live canary and broader CP-09 remain open.
+
 ### CP-03-EXTRA-ARTIFACTS-01 — Supplementary reports (Pass33)
 
 - Baselinecf400bbb; next remainingCP-03gap is the three identified JSON

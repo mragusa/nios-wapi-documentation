@@ -4,7 +4,7 @@ import { EventEmitter } from "node:events";
 import * as artifactFS from "node:fs/promises";
 import path from "node:path";
 import { createArtifactStore } from "./lab-artifact-store.mjs";
-import { main, runLab, context, HOST, VERSION, OUTPUT, createTransport, assertSafeOutput } from "./live-validate-lab.mjs";
+import { main, runLab, context, validateManifest, HOST, VERSION, OUTPUT, createTransport, assertSafeOutput } from "./live-validate-lab.mjs";
 
 const env = { WAPI_HOST: HOST, WAPI_LAB_MUTATION: "1" };
 // Public, runtime-generated noncredential marker; used only by mock CLI runners.
@@ -14,6 +14,140 @@ const syntheticCredentialFixture = `noncredential-fixture-${process.pid}`;
 function canaryFixture(options = {}) {
   return fixture({ ...options, canary: true });
 }
+
+test("aaaa-ttl exact two-fixture payload, journal, projection and order", async () => {
+  const f = canaryFixture();
+  const snapshots = [];
+  const result = await runLab({ env, mode: "run", profile: "canary", canaryCase: "aaaa-ttl",
+    runId: "fixture123", transport: f.transport, persist: async m => snapshots.push(structuredClone(m)) });
+  assert.equal(result.status, "passed");
+  assert.equal(result.cleanup, "passed");
+  assert.equal(result.canaryCase, "aaaa-ttl");
+  assert.ok(snapshots.every(m => m.canaryCase === "aaaa-ttl"));
+  assert.deepEqual(f.calls.filter(c => c.method === "POST").map(c => c.data), [
+    { fqdn: "wapi-qa-fixture123.invalid", view: "default", comment: "wapi-lab-owner:fixture123", disable: true },
+    { name: "beta.wapi-qa-fixture123.invalid", view: "default", comment: "wapi-lab-owner:fixture123", ipv6addr: "2001:db8::10" }
+  ]);
+  assert.deepEqual(f.calls.filter(c => c.method === "PUT").map(c => c.data), [{ ttl: 300, use_ttl: true }]);
+  for (const c of f.calls.filter(c => c.method === "GET" && c.endpoint.startsWith("record:aaaa")))
+    assert.equal(c.params._return_fields, "name,view,comment,ipv6addr,ttl,use_ttl");
+  assert.deepEqual(f.calls.filter(c => c.method === "DELETE").map(c => c.endpoint.split("/")[0]), ["record:aaaa", "zone_auth"]);
+  assert.deepEqual(result.plan.map(p => p.object), ["zone_auth", "record:aaaa"]);
+  for (const length of [0, 1, 2]) {
+    const manifest = { ...snapshots.at(-1), entries: snapshots.at(-1).entries.slice(0, length) };
+    validateManifest(manifest);
+    const g = canaryFixture();
+    await runLab({ env, mode: "recover", manifest, transport: g.transport });
+    assert.equal(g.calls.filter(c => ["POST", "PUT"].includes(c.method)).length, 0);
+  }
+});
+
+test("aaaa-ttl closed manifest and exact programmatic/CLI admission before HTTP", async () => {
+  const base = { ...context("fixture123"), profile: "canary", canaryCase: "aaaa-ttl", view: "default" };
+  const child = { type: "record:aaaa", name: "beta.wapi-qa-fixture123.invalid" };
+  for (const entries of [[child, child], [{ ...child, name: "alpha.wapi-qa-fixture123.invalid" }],
+    [{ type: "record:a", name: "alpha.wapi-qa-fixture123.invalid" }], [child, { type: "record:txt", name: "epsilon.wapi-qa-fixture123.invalid" }]]) {
+    await assert.rejects(runLab({ env, mode: "recover", manifest: { ...base, entries },
+      transport: () => assert.fail("HTTP") }), { code: "INVALID_MANIFEST" });
+  }
+  for (const options of [{ canaryCase: "unknown" }, { canaryCase: "aaaa-ttl" },
+    { mode: "recover", canaryCase: "srv", manifest: base }])
+    await assert.rejects(runLab({ env, ...options, transport: () => assert.fail("HTTP") }));
+  for (const transportKind of ["python", "go", "rust", "curl", "bash"]) {
+    await assert.rejects(runLab({ env, profile: "canary", canaryCase: "aaaa-ttl", transportKind }), { code: "INVALID_TRANSPORT" });
+    await assert.rejects(main(["--dry-run", "--profile=canary", "--canary-case=aaaa-ttl", `--transport=${transportKind}`], env),
+      { code: "INVALID_TRANSPORT" });
+  }
+  await assert.rejects(main(["--dry-run", "--canary-case=aaaa-ttl"], env), { code: "INVALID_CANARY_CASE" });
+  assert.equal((await runLab({ env, profile: "canary", canaryCase: "aaaa-ttl" })).canaryCase, "aaaa-ttl");
+});
+
+for (const fault of ["missing-ttl", "wrong-ttl", "missing-flag", "wrong-flag", "reject", "lost", "malformed", "changed-ref", "persist", "child-delete", "schema"]) {
+  test(`aaaa-ttl fail closed ${fault}`, async () => {
+    const f = canaryFixture({ omitCanaryType: fault === "schema" ? "record:aaaa" : undefined });
+    let updated = false, manifest, failed = false, puts = 0;
+    const result = await runLab({ env, mode: "run", profile: "canary", canaryCase: "aaaa-ttl",
+      runId: "fixture123", persist: async m => {
+        manifest = structuredClone(m);
+        if (fault === "persist" && !failed && m.entries.some(e => e.type === "record:aaaa" && e.ref && e.unresolved)) {
+          failed = true;
+          throw new Error("persistence");
+        }
+      }, transport: async (route, method, data) => {
+        if (method === "PUT") {
+          puts++;
+          if (fault === "reject") return { statusCode: 400, body: "{}" };
+        }
+        if (fault === "child-delete" && method === "DELETE" && route.includes("/record:aaaa/"))
+          return { statusCode: 400, body: "{}" };
+        const r = await f.transport(route, method, data);
+        if (method === "PUT") {
+          updated = true;
+          if (fault === "lost") throw Object.assign(new Error(), { code: "TIMEOUT" });
+          if (fault === "malformed") return { statusCode: 200, body: "{}" };
+          if (fault === "changed-ref") return { statusCode: 200, body: JSON.stringify("record:aaaa/unknown") };
+        }
+        if (updated && method === "GET" && route.includes("/record:aaaa/") && ["missing-ttl", "wrong-ttl", "missing-flag", "wrong-flag"].includes(fault)) {
+          const value = JSON.parse(r.body);
+          if (fault === "missing-ttl") delete value.ttl;
+          if (fault === "wrong-ttl") value.ttl = "300";
+          if (fault === "missing-flag") delete value.use_ttl;
+          if (fault === "wrong-flag") value.use_ttl = "true";
+          r.body = JSON.stringify(value);
+        }
+        return r;
+      } });
+    assert.equal(result.status, "failed");
+    assert.equal(puts, ["persist", "schema"].includes(fault) ? 0 : 1);
+    if (["lost", "malformed", "changed-ref", "child-delete"].includes(fault))
+      assert.equal(f.calls.filter(c => c.method === "DELETE" && c.endpoint.startsWith("zone_auth/")).length, 0);
+    if (["lost", "malformed", "changed-ref"].includes(fault)) {
+      const before = f.calls.length;
+      const recovery = await runLab({ env, mode: "recover", manifest, transport: f.transport });
+      assert.equal(recovery.status, "failed");
+      assert.equal(f.calls.slice(before).filter(c => ["POST", "PUT"].includes(c.method)).length, 0);
+      assert.equal(f.calls.slice(before).filter(c => c.method === "DELETE" && c.endpoint.startsWith("zone_auth/")).length, 0);
+    }
+  });
+}
+
+test("aaaa-ttl verified changed ref and CLI exact case recovery gates", async () => {
+  const f = canaryFixture({ moveRefs: true });
+  let manifest;
+  const result = await runLab({ env, mode: "run", profile: "canary", canaryCase: "aaaa-ttl",
+    runId: "fixture123", transport: f.transport, persist: async m => { manifest = structuredClone(m); } });
+  assert.equal(result.status, "passed");
+  const put = f.calls.findIndex(c => c.method === "PUT");
+  assert.notEqual(f.calls[put + 1].endpoint, f.calls[put].endpoint);
+  const root = await artifactFS.mkdtemp(path.join(
+    "/private/var/folders/6y/ndp9mb5927d8nkh9blv96vfh0000gp/T/opencode", "aaaa-ttl-cli-"));
+  const log = console.log;
+  console.log = () => {};
+  try {
+    await main(["--dry-run", "--profile=canary", "--canary-case=aaaa-ttl"], env, {
+      outputRoot: root, runner: async options => {
+        assert.equal(options.canaryCase, "aaaa-ttl");
+        return { status: "dry-run" };
+      }
+    });
+    for (const selected of [undefined, "aaaa-ttl", "srv"]) {
+      const action = main(["--recover", "fixture123", ...(selected ? [`--canary-case=${selected}`] : [])],
+        { ...env, WAPI_USERNAME: syntheticCredentialFixture, WAPI_PASSWORD: syntheticCredentialFixture }, {
+          outputRoot: root, readManifest: async () => JSON.stringify(manifest),
+          runner: async options => {
+            assert.notEqual(selected, "srv");
+            assert.equal(options.manifest.canaryCase, "aaaa-ttl");
+            return { status: "passed" };
+          }
+        });
+      if (selected === "srv") await assert.rejects(action, { code: "CANARY_CASE_MISMATCH" });
+      else await action;
+    }
+  } finally {
+    console.log = log;
+    await artifactFS.rm(root, { recursive: true, force: true });
+  }
+});
 
 test("canary profile is closed and dry-run exposes only six identities", async () => {
   const result = await runLab({ env, profile: "canary", transport: () => assert.fail() });
