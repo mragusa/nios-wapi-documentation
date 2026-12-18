@@ -3346,6 +3346,42 @@ The 6,151 preview entries and 26 operational targets are not the active
 
 ## Safety and completion controls
 
+### CP-09-MX-EXCHANGER-01 — Bounded update and cleanup (Pass36)
+
+- Baseline `ecbab73d`. Prior MX evidence covers preference updates only.
+  Matching manual `record.mx.html:353–367` and saved schema metadata
+  support a new exchanger-update candidate, not prior runtime acceptance.
+- Exact Node-only `mx-exchanger` case: disabled owned zone, two owned A
+  targets and one MX; one PUT changes exchanger from `alpha` to `beta`,
+  preserving preference 10 and ownership. The A targets are chosen fixtures,
+  not a source-mandated MX prerequisite.
+- Parent inspected production/test diffs. Focused runner tests reported
+  341 passed; integrated tests passed 1,327 with three skipped and zero
+  failures. Provenance regeneration, validation, guide lint and whitespace
+  checks passed. Risk-scoped review found no blocking code issue, conditional
+  on the fresh live gates.
+  Existing native transport admissions, exclusions and limits are unchanged.
+- Offline verification evidence:
+  `new/test-results/pass36-final-checks/attempt-20261218T232936555844Z/`.
+  One gated live attempt passed: `mxtmsifs4bdy8zr1`, 32 canary requests,
+  cleanup passed. The cooperative writer lock covered capacity inventory,
+  independent pre-audit, single canary and independent post-audit.
+  Pre-audit observed 122 identities absent across 33 runs; post-audit
+  observed 126 absent across 34 runs, zero present or unresolved.
+  Target-only TLS exception retained; no service/operational expansion.
+  Live evidence:
+  `new/test-results/pass36-mx-exchanger/attempt-1797637172081/`.
+  Saved-evidence/hash verification passed: all 67 pre/post journal-hash
+  references match, 33 old journals unchanged; invocation equals advisory.
+  Canary: four POST201, one PUT200, four DELETE200, 23 GET200;
+  20 validation / 12 cleanup requests. Post-audit timestamp
+  `2026-12-18T23:41:40.926Z`; `independent-offline-proof.json`.
+  New journal SHA-256
+  `f72cf01992c88674bb99fe3d39cf33e26db183c1c2da3c895e891b777de4b9e7`.
+  No additional live call queued.
+- See `OWNED_MX_EXCHANGER_CANARY.md`; no DNS/mail delivery or selection,
+  search behavior or native-client parity claim.
+
 ### CP-09-AAAA-TTL-02 — Successful bounded continuation (Pass35)
 
 - Resumed clean `507d86be` on explicit user continuation. One cooperative

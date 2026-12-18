@@ -149,6 +149,142 @@ test("aaaa-ttl verified changed ref and CLI exact case recovery gates", async ()
   }
 });
 
+test("mx-exchanger exact four-fixture payload, journal, projection and order", async () => {
+  const f = canaryFixture();
+  const snapshots = [];
+  const result = await runLab({ env, mode: "run", profile: "canary", canaryCase: "mx-exchanger",
+    runId: "fixture123", transport: f.transport, persist: async m => snapshots.push(structuredClone(m)) });
+  assert.equal(result.status, "passed");
+  assert.equal(result.cleanup, "passed");
+  assert.equal(result.canaryCase, "mx-exchanger");
+  assert.ok(snapshots.every(m => m.canaryCase === "mx-exchanger"));
+  assert.deepEqual(f.calls.filter(c => c.method === "POST").map(c => c.data), [
+    { fqdn: "wapi-qa-fixture123.invalid", view: "default", comment: "wapi-lab-owner:fixture123", disable: true },
+    { name: "alpha.wapi-qa-fixture123.invalid", view: "default", comment: "wapi-lab-owner:fixture123", ipv4addr: "192.0.2.10" },
+    { name: "beta.wapi-qa-fixture123.invalid", view: "default", comment: "wapi-lab-owner:fixture123", ipv4addr: "192.0.2.11" },
+    { name: "delta.wapi-qa-fixture123.invalid", view: "default", comment: "wapi-lab-owner:fixture123", mail_exchanger: "alpha.wapi-qa-fixture123.invalid", preference: 10 }
+  ]);
+  assert.deepEqual(f.calls.filter(c => c.method === "PUT").map(c => c.data), [{ mail_exchanger: "beta.wapi-qa-fixture123.invalid" }]);
+  for (const c of f.calls.filter(c => c.method === "GET" && c.endpoint.startsWith("record:mx")))
+    assert.equal(c.params._return_fields, "name,view,comment,mail_exchanger,preference");
+  assert.deepEqual(f.calls.filter(c => c.method === "DELETE").map(c => c.endpoint.split("/")[0]), ["record:mx", "record:a", "record:a", "zone_auth"]);
+  assert.deepEqual(result.plan.map(p => p.object), ["zone_auth", "record:a", "record:mx"]);
+  for (const length of [0, 1, 2, 3, 4]) {
+    const manifest = { ...snapshots.at(-1), entries: snapshots.at(-1).entries.slice(0, length) };
+    validateManifest(manifest);
+    const g = canaryFixture();
+    await runLab({ env, mode: "recover", manifest, transport: g.transport });
+    assert.equal(g.calls.filter(c => ["POST", "PUT"].includes(c.method)).length, 0);
+  }
+});
+
+test("mx-exchanger closed manifest and exact programmatic/CLI admission before HTTP", async () => {
+  const base = { ...context("fixture123"), profile: "canary", canaryCase: "mx-exchanger", view: "default" };
+  const child = { type: "record:mx", name: "delta.wapi-qa-fixture123.invalid" };
+  for (const entries of [[child, child], [{ ...child, name: "alpha.wapi-qa-fixture123.invalid" }],
+    [{ type: "record:a", name: "gamma.wapi-qa-fixture123.invalid" }], [child, { type: "record:txt", name: "epsilon.wapi-qa-fixture123.invalid" }]]) {
+    await assert.rejects(runLab({ env, mode: "recover", manifest: { ...base, entries },
+      transport: () => assert.fail("HTTP") }), { code: "INVALID_MANIFEST" });
+  }
+  for (const options of [{ canaryCase: "unknown" }, { canaryCase: "mx-exchanger" },
+    { mode: "recover", canaryCase: "srv", manifest: base }])
+    await assert.rejects(runLab({ env, ...options, transport: () => assert.fail("HTTP") }));
+  for (const transportKind of ["python", "go", "rust", "curl", "bash"]) {
+    await assert.rejects(runLab({ env, profile: "canary", canaryCase: "mx-exchanger", transportKind }), { code: "INVALID_TRANSPORT" });
+    await assert.rejects(main(["--dry-run", "--profile=canary", "--canary-case=mx-exchanger", `--transport=${transportKind}`], env),
+      { code: "INVALID_TRANSPORT" });
+  }
+  await assert.rejects(main(["--dry-run", "--canary-case=mx-exchanger"], env), { code: "INVALID_CANARY_CASE" });
+  assert.equal((await runLab({ env, profile: "canary", canaryCase: "mx-exchanger" })).canaryCase, "mx-exchanger");
+});
+
+for (const fault of ["missing-exchanger", "wrong-exchanger", "missing-preference", "wrong-preference", "reject", "lost", "malformed", "changed-ref", "persist", "child-delete", "schema"]) {
+  test(`mx-exchanger fail closed ${fault}`, async () => {
+    const f = canaryFixture({ omitCanaryType: fault === "schema" ? "record:mx" : undefined });
+    let updated = false, manifest, failed = false, puts = 0;
+    const result = await runLab({ env, mode: "run", profile: "canary", canaryCase: "mx-exchanger",
+      runId: "fixture123", persist: async m => {
+        manifest = structuredClone(m);
+        if (fault === "persist" && !failed && m.entries.some(e => e.type === "record:mx" && e.ref && e.unresolved)) {
+          failed = true;
+          throw new Error("persistence");
+        }
+      }, transport: async (route, method, data) => {
+        if (method === "PUT") {
+          puts++;
+          if (fault === "reject") return { statusCode: 400, body: "{}" };
+        }
+        if (fault === "child-delete" && method === "DELETE" && route.includes("/record:mx/"))
+          return { statusCode: 400, body: "{}" };
+        const r = await f.transport(route, method, data);
+        if (method === "PUT") {
+          updated = true;
+          if (fault === "lost") throw Object.assign(new Error(), { code: "TIMEOUT" });
+          if (fault === "malformed") return { statusCode: 200, body: "{}" };
+          if (fault === "changed-ref") return { statusCode: 200, body: JSON.stringify("record:mx/unknown") };
+        }
+        if (updated && method === "GET" && route.includes("/record:mx/") && ["missing-exchanger", "wrong-exchanger", "missing-preference", "wrong-preference"].includes(fault)) {
+          const value = JSON.parse(r.body);
+          if (fault === "missing-exchanger") delete value.mail_exchanger;
+          if (fault === "wrong-exchanger") value.mail_exchanger = "alpha.wapi-qa-fixture123.invalid";
+          if (fault === "missing-preference") delete value.preference;
+          if (fault === "wrong-preference") value.preference = 20;
+          r.body = JSON.stringify(value);
+        }
+        return r;
+      } });
+    assert.equal(result.status, "failed");
+    assert.equal(puts, ["persist", "schema"].includes(fault) ? 0 : 1);
+    if (["lost", "malformed", "changed-ref", "child-delete"].includes(fault))
+      assert.equal(f.calls.filter(c => c.method === "DELETE" && c.endpoint.startsWith("zone_auth/")).length, 0);
+    if (["lost", "malformed", "changed-ref"].includes(fault)) {
+      const before = f.calls.length;
+      const recovery = await runLab({ env, mode: "recover", manifest, transport: f.transport });
+      assert.equal(recovery.status, "failed");
+      assert.equal(f.calls.slice(before).filter(c => ["POST", "PUT"].includes(c.method)).length, 0);
+      assert.equal(f.calls.slice(before).filter(c => c.method === "DELETE" && c.endpoint.startsWith("zone_auth/")).length, 0);
+    }
+  });
+}
+
+test("mx-exchanger verified changed ref and CLI exact case recovery gates", async () => {
+  const f = canaryFixture({ moveRefs: true });
+  let manifest;
+  const result = await runLab({ env, mode: "run", profile: "canary", canaryCase: "mx-exchanger",
+    runId: "fixture123", transport: f.transport, persist: async m => { manifest = structuredClone(m); } });
+  assert.equal(result.status, "passed");
+  const put = f.calls.findIndex(c => c.method === "PUT");
+  assert.notEqual(f.calls[put + 1].endpoint, f.calls[put].endpoint);
+  const root = await artifactFS.mkdtemp(path.join(
+    "/private/var/folders/6y/ndp9mb5927d8nkh9blv96vfh0000gp/T/opencode", "mx-exchanger-cli-"));
+  const log = console.log;
+  console.log = () => {};
+  try {
+    await main(["--dry-run", "--profile=canary", "--canary-case=mx-exchanger"], env, {
+      outputRoot: root, runner: async options => {
+        assert.equal(options.canaryCase, "mx-exchanger");
+        return { status: "dry-run" };
+      }
+    });
+    for (const selected of [undefined, "mx-exchanger", "srv"]) {
+      const action = main(["--recover", "fixture123", ...(selected ? [`--canary-case=${selected}`] : [])],
+        { ...env, WAPI_USERNAME: syntheticCredentialFixture, WAPI_PASSWORD: syntheticCredentialFixture }, {
+          outputRoot: root, readManifest: async () => JSON.stringify(manifest),
+          runner: async options => {
+            assert.notEqual(selected, "srv");
+            assert.equal(options.manifest.canaryCase, "mx-exchanger");
+            return { status: "passed" };
+          }
+        });
+      if (selected === "srv") await assert.rejects(action, { code: "CANARY_CASE_MISMATCH" });
+      else await action;
+    }
+  } finally {
+    console.log = log;
+    await artifactFS.rm(root, { recursive: true, force: true });
+  }
+});
+
 test("canary profile is closed and dry-run exposes only six identities", async () => {
   const result = await runLab({ env, profile: "canary", transport: () => assert.fail() });
   assert.equal(result.profile, "canary");

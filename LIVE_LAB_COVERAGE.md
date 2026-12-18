@@ -23,6 +23,12 @@ An earlier pre-audit timeout remains preserved; the successful continuation
 used a new gated attempt. No DNS-effective TTL or native-language parity
 claim follows.
 
+The subsequent [Node-only MX exchanger case](OWNED_MX_EXCHANGER_CANARY.md)
+passed one exchanger-only update/readback with preference unchanged, followed
+by cleanup. Its independent post-audit observed 126 identities absent across
+34 runs. This is stored-value evidence, not DNS/mail delivery or selection,
+and does not rewrite the historical matrix or ledger snapshots.
+
 An independent local join of the saved live root inventory, preserved appliance
 pages and digest-checked official sources established:
 
