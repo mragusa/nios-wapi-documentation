@@ -3346,6 +3346,30 @@ The 6,151 preview entries and 26 operational targets are not the active
 
 ## Safety and completion controls
 
+### CP-09-AAAA-TTL-02 — Successful bounded continuation (Pass35)
+
+- Resumed clean `507d86be` on explicit user continuation. One cooperative
+  writer lock covered capacity inventory, independent pre-audit, one canary
+  and independent post-audit; shell connection variables remained private.
+- Fresh pre-audit observed 120 identities absent across 32 runs.
+  Node-only `aaaa-ttl` run `mxtlwwyvjjc4txol` passed paired stored-value
+  readback and cleanup; no address, ownership or parent-state update.
+- Fresh post-audit observed 122 identities absent across 33 runs, zero
+  present or unresolved. Reports bind source-journal hashes and retain the
+  target-only TLS exception (`tlsVerification:false`).
+- Evidence: `new/test-results/pass35-aaaa-ttl/attempt-1797635683213/`.
+  Offline independent evidence verification passed: 19 canary requests
+  (14 GET200, two POST201, one PUT200, two DELETE200), 13 validation /
+  six cleanup; all 65 pre/post journal-hash references matched and all
+  32 older journals were unchanged. Post-audit timestamp
+  `2026-12-18T23:16:59.023Z`; proof `offline-evidence-proof.json`.
+  New journal SHA-256
+  `011c270e4db2c80820d0b7ccfadcd165164306c6b3b20ea5d7de1bbb0ddf2909`.
+  No production code changed after the prior full-suite/validation pass.
+- Original Pass34 timeout is retained. Historical CAA/SRV matrix and
+  32-journal ledger remain scoped snapshots, not enlarged coverage claims.
+  DNS-effective TTL, inheritance and native-client parity remain untested.
+
 ### CP-09-AAAA-TTL-01 — Offline case; live pre-audit blocked (Pass34)
 
 - Baseline `2be188a1`. Matching WAPI 2.14 manual and saved schema metadata

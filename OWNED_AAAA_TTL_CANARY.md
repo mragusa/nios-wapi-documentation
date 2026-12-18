@@ -2,13 +2,13 @@
 
 ## Status and scope
 
-The exact Node-only `aaaa-ttl` case is implemented for offline validation.
-No live canary execution or AAAA TTL acceptance is established by this change.
+The exact Node-only `aaaa-ttl` case passed one authorized WAPI 2.14 live run,
+including paired stored-value readback and cleanup.
 The active documentation contract remains WAPI 2.13.7; this candidate targets
 the separately authorized WAPI 2.14 lab.
 
 The case creates one disabled owned `.invalid` authoritative zone and one
-owned AAAA record at `beta` with reserved address `2001:db8::10`. It attempts
+owned AAAA record at `beta` with reserved address `2001:db8::10`. It performs
 exactly one PUT, `{"ttl":300,"use_ttl":true}`, and checks explicit API readback.
 The address, ownership comment and parent-zone state are not updated.
 
@@ -72,7 +72,27 @@ request and established no absent/present disposition. The gate prevented
 creation of a new journal or any fixture. No POST, PUT, DELETE or retry occurred.
 The previous full-cohort absence observation remains unchanged, not refreshed.
 See `live-capacity.json` and `live-pre-audit.json` in the evidence directory.
-Live canary execution remains blocked pending a successful fresh audit.
+On the user's subsequent continuation, a new bounded attempt passed its
+full-cohort pre-audit: 120 identities absent across 32 runs. One canary,
+`mxtlwwyvjjc4txol`, then passed with cleanup. The independent post-audit
+observed 122 identities absent across 33 runs, zero present or unresolved.
+This later success does not erase the original timeout or establish a
+continuous absence guarantee.
+
+The canary recorded 19 requests: 14 GET 200, two POST 201, one PUT 200
+and two DELETE 200; 13 validation requests and six cleanup requests.
+The post-audit timestamp is `2026-12-18T23:16:59.023Z`.
+Offline verification matched all 65 pre/post journal-hash references,
+confirmed all 32 older journals unchanged, and joined the new advisory result
+to its invocation. The new journal SHA-256 is
+`011c270e4db2c80820d0b7ccfadcd165164306c6b3b20ea5d7de1bbb0ddf2909`.
+
+Live evidence:
+`new/test-results/pass35-aaaa-ttl/attempt-1797635683213/`.
+Pre/post reports bind source-journal hashes; one cooperative writer lock
+covered inventory, pre-audit, canary and post-audit. TLS verification remained
+false under the approved target-only exception. This is Node-only stored-value
+acceptance/readback, not independent native-client parity.
 Use authorized shell connection variables without logging their values,
 verify the approved target and WAPI version, and retain the target-only TLS
 exception. A subsequent independent audit must establish fixture disposition.

@@ -12,8 +12,16 @@ The [machine-readable CAA/SRV case slice](LIVE_LAB_CASE_MATRIX.md) indexes
 or a complete historical-run inventory. Unknown runtime denominators remain
 explicit; schema counts are not runtime coverage percentages.
 The separate [32-journal ledger](LIVE_LAB_RUN_LEDGER.md) reconciles persisted
-authority and saved results against the last saved audit, without a fresh
+authority and saved results against its saved audit, without a fresh
 appliance observation or a claim of complete attempt history.
+
+The later [Node-only AAAA TTL case](OWNED_AAAA_TTL_CANARY.md) passed one
+paired `ttl:300,use_ttl:true` update/readback and cleanup. Its fresh post-audit
+observed 122 identities absent across 33 runs. This later cohort does not
+enlarge or rewrite the historical CAA/SRV matrix or 32-journal ledger.
+An earlier pre-audit timeout remains preserved; the successful continuation
+used a new gated attempt. No DNS-effective TTL or native-language parity
+claim follows.
 
 An independent local join of the saved live root inventory, preserved appliance
 pages and digest-checked official sources established:
