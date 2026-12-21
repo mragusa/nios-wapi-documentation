@@ -5,6 +5,11 @@ source-linked CP-03 snapshot through `cf5cfda2`. It contributes to the
 67-section traceability plan without declaring CP-03 or the broader API
 validation complete.
 
+The later [field/attempt register](LIVE_LAB_FIELD_ATTEMPTS.md) separately
+reconciles three Node-only field cases and their five selected attempts.
+It does not enlarge this historical 14-cell slice or establish an eligible
+runtime denominator.
+
 ## Population and interpretation
 
 The selected population is **two closed cases by seven execution paths**:

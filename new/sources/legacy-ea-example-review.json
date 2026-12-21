@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Bounded OFFLINE source review only; no execution, HTTP/body/schema validation, or version compatibility established.",
+  "scope": {
+    "sourcePath": "current/10.113.21.71/wapidoc/additional/extattrsearch.html",
+    "selection": "all seven indexed legacy-html records on this page only",
+    "bodyStorage": "hashes, byte offsets and line references only; no snippets or raw bodies",
+    "broaderClassification": "not-performed"
+  },
+  "stats": {
+    "totalIndexed": 16932,
+    "legacyEligible": 494,
+    "selected": 7,
+    "remainingLegacyUnreviewed": 487,
+    "modernUnreviewed": 16438,
+    "selectedOnly": {
+      "forms": {
+        "request": 1,
+        "partial-or-other": 6,
+        "response": 0,
+        "unknown": 0
+      },
+      "methods": {
+        "GET": 1,
+        "unknown": 6
+      },
+      "targets": {
+        "network": 1,
+        "unknown": 6
+      },
+      "sourceVersions": {
+        "2.13.7": 7,
+        "unknown": 0
+      },
+      "explicitRequestVersions": {
+        "2.13.7": 1,
+        "unknown": 6
+      },
+      "languageUnknown": 7,
+      "runnableNotEstablished": 7,
+      "invalidUnknown": 7,
+      "compatibilityNotAssessed": 7
+    }
+  },
+  "inputs": {
+    "script": {
+      "sourcePath": "new/scripts/classify-legacy-ea-examples.mjs",
+      "sha256": "c7d84feb543dfd5dcd471f7c74682f578355c9d40303e79ee50805979fda5b41"
+    },
+    "index": {
+      "sourcePath": "new/sources/documentation-example-inventory.json",
+      "sha256": "a95b186743816991f954d734b1e54def0ee9d3b928a126d5d2a7778ce938494e"
+    },
+    "objectsMetadata": {
+      "sourcePath": "new/src/data/objects.json",
+      "sha256": "bba21b646bde1ff9175b4fb1ed6cb5e064600f930cb4716aa41300b5ab7ae3f3"
+    },
+    "page": {
+      "sourcePath": "current/10.113.21.71/wapidoc/additional/extattrsearch.html",
+      "sha256": "1fa8299ce44ba7a2456da032112a01fea688f6e8eefc3f2eda2255e43828b751"
+    }
+  },
+  "records": [
+    {"id":"be6158e3f6b57ffd1abcfe0e10eab6540d7d46210a33ff26101dcb247cabf2bf","sourcePopulation":"legacy-html","sourcePath":"current/10.113.21.71/wapidoc/additional/extattrsearch.html","fileSha256":"1fa8299ce44ba7a2456da032112a01fea688f6e8eefc3f2eda2255e43828b751","bodySha256":"45a72a8444c21a9827b87ebe40e419c4f4e1d2ce5c0a21e21553e4c4478aabb4","locators":{"bodyStartByte":3183,"bodyEndByte":4571,"bodyStartLine":63,"bodyEndLine":70,"containerStartLine":63,"containerEndLine":70},"headingPath":["Valid values for extensible attributes"],"context":{"startLine":62,"endLine":72},"review":{"status":"source-reviewed","basis":"closed-curated-mapping","rationale":"EA field encoding JSON member fragment"},"form":"partial-or-other","requestKind":null,"method":{"value":null,"status":"unknown"},"target":{"value":null,"status":"unknown","kind":null},"language":{"value":null,"status":"unknown"},"sourceVersion":{"value":"2.13.7","status":"verified-banner","evidence":"literal-documentation-banner"},"explicitRequestVersions":[],"compatibility":"not-assessed","classification":{"runnable":"not-established","invalid":"unknown","validity":"not-assessed","httpEncoding":"not-assessed","body":"not-assessed","schema":"not-assessed","quality":"not-assessed"}},
+    {"id":"4b66526229264c836d12582fd7c52a4fa748b412b358eaf57ff9f56d2a0717a0","sourcePopulation":"legacy-html","sourcePath":"current/10.113.21.71/wapidoc/additional/extattrsearch.html","fileSha256":"1fa8299ce44ba7a2456da032112a01fea688f6e8eefc3f2eda2255e43828b751","bodySha256":"4c5d3844a54421fa37f83c400a5fab042bb298b371b70b6e51282cb7655168fc","locators":{"bodyStartByte":5136,"bodyEndByte":7334,"bodyStartLine":78,"bodyEndLine":91,"containerStartLine":78,"containerEndLine":91},"headingPath":["Extensible attributes inheritance"],"context":{"startLine":76,"endLine":94},"review":{"status":"source-reviewed","basis":"closed-curated-mapping","rationale":"Value-object field-description fragment with comments and placeholders"},"form":"partial-or-other","requestKind":null,"method":{"value":null,"status":"unknown"},"target":{"value":null,"status":"unknown","kind":null},"language":{"value":null,"status":"unknown"},"sourceVersion":{"value":"2.13.7","status":"verified-banner","evidence":"literal-documentation-banner"},"explicitRequestVersions":[],"compatibility":"not-assessed","classification":{"runnable":"not-established","invalid":"unknown","validity":"not-assessed","httpEncoding":"not-assessed","body":"not-assessed","schema":"not-assessed","quality":"not-assessed"}},
+    {"id":"17ffcf3306306625e006095f0e5e075e1ace9ed7ccb9172262a05b273703a4d2","sourcePopulation":"legacy-html","sourcePath":"current/10.113.21.71/wapidoc/additional/extattrsearch.html","fileSha256":"1fa8299ce44ba7a2456da032112a01fea688f6e8eefc3f2eda2255e43828b751","bodySha256":"265464879b6ca1a326b69b94314299db4f7cde3cad5766d1d79cbf1dbd364678","locators":{"bodyStartByte":7540,"bodyEndByte":8327,"bodyStartLine":95,"bodyEndLine":101,"containerStartLine":95,"containerEndLine":101},"headingPath":["Extensible attributes inheritance"],"context":{"startLine":93,"endLine":107},"review":{"status":"source-reviewed","basis":"closed-curated-mapping","rationale":"Extattrs insertion fragment"},"form":"partial-or-other","requestKind":null,"method":{"value":null,"status":"unknown"},"target":{"value":null,"status":"unknown","kind":null},"language":{"value":null,"status":"unknown"},"sourceVersion":{"value":"2.13.7","status":"verified-banner","evidence":"literal-documentation-banner"},"explicitRequestVersions":[],"compatibility":"not-assessed","classification":{"runnable":"not-established","invalid":"unknown","validity":"not-assessed","httpEncoding":"not-assessed","body":"not-assessed","schema":"not-assessed","quality":"not-assessed"}},
+    {"id":"b1259ca61268b4ea2ddc62ff813198aab979d269170e2bbcdb44a727856925df","sourcePopulation":"legacy-html","sourcePath":"current/10.113.21.71/wapidoc/additional/extattrsearch.html","fileSha256":"1fa8299ce44ba7a2456da032112a01fea688f6e8eefc3f2eda2255e43828b751","bodySha256":"fecb2f31a86cfaa1cac4b0c6ba71df7a681e74d88120dc368c390f73a2037a7b","locators":{"bodyStartByte":12594,"bodyEndByte":12666,"bodyStartLine":162,"bodyEndLine":163,"containerStartLine":162,"containerEndLine":163},"headingPath":["Extensible attributes search"],"context":{"startLine":155,"endLine":164},"review":{"status":"source-reviewed","basis":"closed-curated-mapping","rationale":"Source-authored GET request illustration; literal query spaces and quotes are not established HTTP encoding"},"form":"request","requestKind":"source-authored-request-illustration","method":{"value":"GET","status":"explicit"},"target":{"value":"network","status":"explicit-path-active-object-match","kind":"collection","metadataRecord":{"objectName":"network","slug":"network","sourcePath":"objects/network.html","sha256":"15fda72d4ffbaf2b815bd9f8dd960000ca57750121f9f0a771551d8ca63635e9"}},"language":{"value":null,"status":"unknown"},"sourceVersion":{"value":"2.13.7","status":"verified-banner","evidence":"literal-documentation-banner"},"explicitRequestVersions":["2.13.7"],"compatibility":"not-assessed","classification":{"runnable":"not-established","invalid":"unknown","validity":"not-assessed","httpEncoding":"not-assessed","body":"not-assessed","schema":"not-assessed","quality":"not-assessed"}},
+    {"id":"b1b00761352f2c1af00266f736f5a9ff8a4fd9f364d3bcbe86b46e0b2ce14ced","sourcePopulation":"legacy-html","sourcePath":"current/10.113.21.71/wapidoc/additional/extattrsearch.html","fileSha256":"1fa8299ce44ba7a2456da032112a01fea688f6e8eefc3f2eda2255e43828b751","bodySha256":"f1d68593cb2de5bbf5dfa50f0701af5745de2a9d50af4ae3c213739a8e9acf00","locators":{"bodyStartByte":13479,"bodyEndByte":13847,"bodyStartLine":175,"bodyEndLine":179,"containerStartLine":175,"containerEndLine":179},"headingPath":["Extensible attributes update"],"context":{"startLine":168,"endLine":180},"review":{"status":"source-reviewed","basis":"closed-curated-mapping","rationale":"Extattrs removal fragment; no DELETE method inferred"},"form":"partial-or-other","requestKind":null,"method":{"value":null,"status":"unknown"},"target":{"value":null,"status":"unknown","kind":null},"language":{"value":null,"status":"unknown"},"sourceVersion":{"value":"2.13.7","status":"verified-banner","evidence":"literal-documentation-banner"},"explicitRequestVersions":[],"compatibility":"not-assessed","classification":{"runnable":"not-established","invalid":"unknown","validity":"not-assessed","httpEncoding":"not-assessed","body":"not-assessed","schema":"not-assessed","quality":"not-assessed"}},
+    {"id":"670642c613be57f23bdb7bddd0ffc1265787c186e00e3ea7dbd9a8b4e9d681d3","sourcePopulation":"legacy-html","sourcePath":"current/10.113.21.71/wapidoc/additional/extattrsearch.html","fileSha256":"1fa8299ce44ba7a2456da032112a01fea688f6e8eefc3f2eda2255e43828b751","bodySha256":"cc6850fea15e684b1bbfc36a27ae70dcdd53353f86d899497c9c7c51fbcfe0f6","locators":{"bodyStartByte":14060,"bodyEndByte":14453,"bodyStartLine":183,"bodyEndLine":186,"containerStartLine":183,"containerEndLine":186},"headingPath":["Extensible attributes update"],"context":{"startLine":181,"endLine":189},"review":{"status":"source-reviewed","basis":"closed-curated-mapping","rationale":"Conditional-value removal fragment; following error prose is not a response example"},"form":"partial-or-other","requestKind":null,"method":{"value":null,"status":"unknown"},"target":{"value":null,"status":"unknown","kind":null},"language":{"value":null,"status":"unknown"},"sourceVersion":{"value":"2.13.7","status":"verified-banner","evidence":"literal-documentation-banner"},"explicitRequestVersions":[],"compatibility":"not-assessed","classification":{"runnable":"not-established","invalid":"unknown","validity":"not-assessed","httpEncoding":"not-assessed","body":"not-assessed","schema":"not-assessed","quality":"not-assessed"}},
+    {"id":"cca5295bda496e1feb078196f786a78721f4a90f663a5a7ace98f3f03d465717","sourcePopulation":"legacy-html","sourcePath":"current/10.113.21.71/wapidoc/additional/extattrsearch.html","fileSha256":"1fa8299ce44ba7a2456da032112a01fea688f6e8eefc3f2eda2255e43828b751","bodySha256":"82af861adaa11338c2d43b3aa71d867bdf9ece7d813a27a50ff74430f6b1080e","locators":{"bodyStartByte":14785,"bodyEndByte":15176,"bodyStartLine":192,"bodyEndLine":195,"containerStartLine":192,"containerEndLine":195},"headingPath":["Extensible attributes update"],"context":{"startLine":190,"endLine":195},"review":{"status":"source-reviewed","basis":"closed-curated-mapping","rationale":"Extattrs add/update fragment; no method inferred"},"form":"partial-or-other","requestKind":null,"method":{"value":null,"status":"unknown"},"target":{"value":null,"status":"unknown","kind":null},"language":{"value":null,"status":"unknown"},"sourceVersion":{"value":"2.13.7","status":"verified-banner","evidence":"literal-documentation-banner"},"explicitRequestVersions":[],"compatibility":"not-assessed","classification":{"runnable":"not-established","invalid":"unknown","validity":"not-assessed","httpEncoding":"not-assessed","body":"not-assessed","schema":"not-assessed","quality":"not-assessed"}}
+  ]
+}

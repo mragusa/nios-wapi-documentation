@@ -7,6 +7,11 @@ bounded live outcome are recorded in
 [LIVE_LAB_TEST_AUTHORIZATION.md](LIVE_LAB_TEST_AUTHORIZATION.md).
 The active WAPI 2.13.7 contract and pending corrections remain separate.
 
+The [scoped field/attempt register](LIVE_LAB_FIELD_ATTEMPTS.md) separates
+three later Node field cases, their successful assertion evidence and two
+blocked pre-audits. Its unknown eligible denominator is not a coverage
+percentage; the register does not replace private journals or failure evidence.
+
 The [machine-readable CAA/SRV case slice](LIVE_LAB_CASE_MATRIX.md) indexes
 14 case/execution-path cells without claiming a complete object/field matrix
 or a complete historical-run inventory. Unknown runtime denominators remain

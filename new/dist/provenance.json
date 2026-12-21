@@ -3212,7 +3212,7 @@
     ]
   },
   "generator": {
-    "treeSha256": "111875134f352d8bd668db4cf8d2cfd833e324fdb4c2709093d58db28b0d5727",
+    "treeSha256": "093ae0071ac9b19e988398794870d03c3db4be1f10a5f4f4d39cc0980fa90c5b",
     "files": [
       {
         "path": "active-copy-selector-review.test.mjs",
@@ -3425,6 +3425,16 @@
         "bytes": 2257
       },
       {
+        "path": "classify-legacy-ea-examples.mjs",
+        "sha256": "c7d84feb543dfd5dcd471f7c74682f578355c9d40303e79ee50805979fda5b41",
+        "bytes": 10053
+      },
+      {
+        "path": "classify-legacy-ea-examples.test.mjs",
+        "sha256": "1e173bf00f57fc2c8e133e7e4fb36da26bd677302c74b1f91f12ccfa0a65e2f3",
+        "bytes": 6813
+      },
+      {
         "path": "clean-pagefind.mjs",
         "sha256": "1837f0443e65743d40d20f3d2fc53c12327e7d5d085a804630dd4dc94e429c52",
         "bytes": 287
@@ -3553,6 +3563,16 @@
         "path": "inventory-ea-search-evidence.test.mjs",
         "sha256": "be57292dd196317c89e3265cefa0bed8022973035da755f4d80798d35d91fc54",
         "bytes": 7194
+      },
+      {
+        "path": "inventory-live-field-attempts.mjs",
+        "sha256": "a145b51f65a6ed52837bd07c0956822c58d9be2d4675fa104056e6691818cb30",
+        "bytes": 19270
+      },
+      {
+        "path": "inventory-live-field-attempts.test.mjs",
+        "sha256": "90ab7b5873b4e7fdc5f37fbcfeff89e29c2be86b6f20b6bfcc1226db2bb8f6b3",
+        "bytes": 10315
       },
       {
         "path": "lab-artifact-store.mjs",
@@ -4022,12 +4042,12 @@
     ]
   },
   "configuration": {
-    "treeSha256": "9758d9bd6412e9eed2e77adaaa31791256bac07d8155e13246070a1e627997f6",
+    "treeSha256": "fd881fe410e22af544bf1b8f047f13e5b7dc88297d3987cbe69520d9ed8f3ed5",
     "files": [
       {
         "path": "package.json",
-        "sha256": "c8dbb89a5be216d832270969d630a617755143186008c689bc07abd3fe6784fd",
-        "bytes": 12603
+        "sha256": "4cc18af4d8d4069815e4d4ab7d2c358b95b3baafa8d895a516b03b4afeea13bd",
+        "bytes": 13056
       },
       {
         "path": "eleventy.config.mjs",

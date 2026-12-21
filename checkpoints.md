@@ -3346,6 +3346,35 @@ The 6,151 preview entries and 26 operational targets are not the active
 
 ## Safety and completion controls
 
+### CP-03-FIELD-ATTEMPTS-01 / CP-22-EA-REVIEW-01 — Offline reconciliation (Pass39)
+
+- Baseline `556af7bb`; user requested completion of outstanding tasks.
+  Two disjoint offline lanes advance coverage accounting and example review
+  before another object-specific live case. No appliance calls.
+- CP-03: `LIVE_LAB_FIELD_ATTEMPTS.json` records three Node cases,
+  four mutation stages, five changed object fields and five selected attempts:
+  three successful canaries and two first-GET pre-audit timeouts.
+  Exact expectations and passed code assertions are not raw observed values.
+  Eligible runtime denominator remains unknown; historical 14-cell matrix
+  and 32-journal ledger are unchanged snapshots.
+- CP-22: `new/sources/legacy-ea-example-review.json` classifies all seven
+  indexed records on one legacy 2.13.7 EA page: one GET illustration,
+  six fragments, no response. None established runnable or valid.
+  Stable IDs, hashes, locators and active `network` target metadata are bound;
+  487 other legacy and 16,438 modern records remain unreviewed.
+- New deterministic scripts and synthetic tests are integrated into package
+  test commands. Full suite ran once: 1,397 passed, three skipped, zero
+  failures. Both real artifact checks, provenance generation, validation,
+  two-guide lint and whitespace checks passed; scoped evidence gate GO.
+  Evidence:
+  `new/test-results/pass39-final-checks/attempt-20261221T145808485132Z/`.
+  Original extractor/index, preserved legacy source, historical matrix JSON
+  and ledger JSON remain unchanged from `556af7bb`. No repairs or live calls.
+  Separate schema/Java/CI/publication approvals and live safety gates unchanged.
+- See `LIVE_LAB_FIELD_ATTEMPTS.md` and `LEGACY_EA_EXAMPLE_REVIEW.md`.
+  The task list now distinguishes historical cohorts from the latest
+  successful 129-identity / 35-run observation without refreshing it.
+
 ### CP-09-SRV-FIELDS-02 — Successful requested retry (Pass38)
 
 - User explicitly requested live retry; resumed clean `7f87e703`.
