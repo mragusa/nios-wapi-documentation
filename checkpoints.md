@@ -41,6 +41,17 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 
 ## Current dashboard
 
+The older checkpoint metrics below retain their original scope. The latest
+saved full suite is Pass40: 1,412 passed, three skipped, zero failed.
+Its failed post-suite metadata check and reviewed snapshot refresh are recorded
+under CP-03-BASELINE-RECON-01; source tests were not rerun or weakened.
+The latest saved full-cohort audit is Pass38 at
+`2026-12-21T14:35:20.590Z`: 129 identities absent across35runs, zero
+present/unresolved, target-only TLS exception explicit. Neither is a fresh
+appliance survey at resume. The old13-run/66-identity row is historical.
+The Java declaration-only experiment is separate from the retained broad
+consumer compilation with134duplicate-local errors across20models.
+
 | Metric | Verified baseline | Current disposition |
 | --- | --- | --- |
 | Active object pages | 282, excluding index | Generated parity inventory, not operational review coverage |
@@ -72,6 +83,27 @@ unresolved; this Git register does not make those files available on a new host.
 
 ## Checkpoint index
 
+### Consolidated approval index
+
+This index identifies existing restrictions; it grants no authorization.
+Reviewer identities and decision dates remain unknown unless the referenced
+record contains an explicit decision. General continuation or lab-testing
+permission does not approve these scopes.
+
+| Gate ID | Exact scope / existing reference | State / missing decision |
+| --- | --- | --- |
+| GATE-ACTIVE-LOGLEVEL-9 | Active2.13.7 nine enum roots, independent REST-labeled6/DXL3 groups; `ENDPOINT_LOG_LEVEL_ENUM_PROPOSAL.md` and its hash-bound JSON | Awaiting exact group approval; no implementation |
+| GATE-PREVIEW-214 | Preview five diagnostics /58shapes and coordinated activation; CP-10/11/19 | Representation-specific proposals/evidence and separate correction/cutover approvals |
+| GATE-JAVA-COMPAT | Tracked generator/template/schema/client compatibility adoption; `JAVA_CONSUMER_INVESTIGATION.md` | Awaiting exact compatibility proposal/approval; compile and runtime acceptance separate |
+| GATE-PS-WRITES | Any live PowerShell mutation; `POWERSHELL_CAA_DEFERRED.md` | Blocked by replay evidence; offline investigation is not live approval |
+| GATE-OPERATIONAL | Threat protection, restarts, interface/member changes, failover and service-affecting expansion; `LIVE_LAB_TEST_AUTHORIZATION.md` | Existing exclusions retained; NS CRUD remains deferred |
+| GATE-RESTRICTED-EXPORT | Export/restore of restricted ignored evidence outside existing local evidence storage | Destination, retention policy, access controls and authorization not established; private local metadata inventory is not export |
+| GATE-RELEASE | CI/remote branch policy, licensing, human accessibility, publication and version cutover | Required reviewer/owner decisions outstanding; no push, publication or activation |
+
+Any later proposal must identify its exact diff/hash, dependencies, reviewer
+role, recorded authorization/date, affected checkpoints and reapproval conditions.
+An investigation checkpoint can close while its implementation gate remains open.
+
 Status vocabulary: Not started, Ready, In progress, Awaiting approval, Blocked,
 Implemented, Validating, Failed validation, Validated, Committed, Deferred.
 Investigation closure does not close the underlying unresolved issue.
@@ -85,6 +117,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-01 | Preserve reviewed RPZ continuation | P0 | Committed | `1d62954e`; no schema corrections | M |
 | CP-02 | Prepare exact two-selector proposal | P0 | Committed | `820bc02e`; application still requires exact approval | M |
 | CP-03 | Establish versioned coverage/evidence inventory | P1 | In progress | Metadata inventory plus first14-cell CAA/SRV path slice; full behavior/run matrix and eligible denominators open | L |
+| CP-03-BASELINE-RECON-01 | Reconcile consolidated baseline and available evidence | P0 | Validated | `b788db4c` baseline; source populations and sealed-file metadata accounted; fullsuite1,412pass/3skip, refresh/proofs/gate passed. Runtime eligibility and unreconstructable history remain open | L |
 | CP-03-REGISTER-01 | Persist execution register and 67-section traceability | P1 | Committed | Root-document consistency; commit identified by checkpoint ID | M |
 | CP-03-CASE-MATRIX-01 | Index the bounded CAA/SRV execution-path evidence | P1 | Committed | JSON/source-note/commit snapshot,14cells; docs/data+source/ancestry checks passed; broader CP-03 remains open | M |
 | CP-03-RUN-LEDGER-01 | Reconcile persisted journals and saved advisory results | P1 | Committed | Inventory-cohort32-journal snapshot, not complete execution history; source/digest and docs checks passed | M |
@@ -3345,6 +3378,63 @@ The 6,151 preview entries and 26 operational targets are not the active
   `git log -1 --format='%h %s' --grep='verify bounded networkview string-array reads'`.
 
 ## Safety and completion controls
+
+### CP-03-BASELINE-RECON-01 — Consolidated continuation baseline (Pass40)
+
+- User approved continuation of the reviewed plan after switching from Plan
+  to Build. Starting HEAD `b788db4c`; the untracked user-provided
+  `opencode-wapi-master-continuation.md` is preserved and not staged.
+- No tracked or staged changes existed at start. The local branch reported
+  three commits ahead of its tracking reference; this is not push permission.
+- Reuse existing field/search/example IDs and evidence snapshots. Add compatible
+  source-scoped population accounting and a metadata-only discovery snapshot;
+  do not reclassify all files as attempts or sum overlapping ledgers.
+- A read-only filesystem count found41,475regular files under ignored
+  `new/test-results`, including generated code/build caches, and35live journals.
+  This is discovery metadata, not41,475attempts or a resource observation.
+  Detailed unknown filenames remain in a private manifest, not ordinary Git.
+- Review dimensions remain separate: the seven EA classifications and the
+  seven historical-version contextual reviews require a stable-ID union,
+  not a claim that all other records have never been reviewed.
+- Correct the master baseline's grouping: the nine-node endpoint log-level
+  proposal targets active2.13.7; five diagnostics/58shapes concern preview2.14.
+  No schema or compatibility correction is authorized by this continuation.
+- Both offline implementation lanes completed; focused population7/7 and
+  evidence-inventory8/8 tests passed. No appliance requests, private evidence
+  export or live fault simulation.
+- The scoped source review gate found no blocker. Initial real checks passed;
+  full suite ran once with1,412passes/three skips/zero failures, and full
+  validation/provenance generation passed. A subsequent sealed-membership
+  check failed on two changed local diagnostics rewritten by the tests.
+  Failure and hash discrepancies remain in
+  `new/test-results/pass40-final-checks/attempt-20261221T200554004930Z/`.
+- Producer-source inspection confirms local test-report writes, not appliance
+  mutation or recovery-journal changes. An explicit post-test derived snapshot
+  refresh is authorized with old manifests archived and discrepancies retained;
+  old diagnostic bodies are not claimed preserved by their hashes. Refresh,
+  membership verification and remaining integrity/permission/source proofs
+  passed. Inventory-derived refresh logs stay in the already excluded private
+  output namespace to avoid self-referential mutation of a captured log.
+- Final sealed metadata snapshot:41,498regular files /2,124,235,074bytes,
+  +23files, no removals. It accounts for offline35journals/129entries,
+  92allowlisted public associations and the unknown-provenance remainder.
+  679protected paths match `b788db4c`; the master file is unchanged/untracked;
+  private files/directories satisfy0600/0700 and remain ignored.
+- Old manifest SHA-256
+  `ce6449a66624bae5133e41c386c85a9a9b305f5d71ed0a7eda80dc56941fb73a`;
+  new manifest SHA-256
+  `c57ac0dcbc92d8f9c150b1aa6433500fc980fce7477274b0f713731d546f9a6d`.
+  Both archives verified. Refresh/proofs:
+  `new/test-results/evidence-inventory/validation/attempt-20261221T201149848322Z/`.
+  Scoped post-test evidence gate GO; failed original check remains exit1.
+- First acceptance boundary: every measured source population has a named
+  scope/revision/rule or explicit unknown; available files have reproducible
+  accounting and attempt links only when supported. Complete physical history
+  and runtime eligibility must remain open where evidence cannot establish them.
+- Next executable checkpoint: bounded offline diagnostic-report preservation
+  for the two discovered test producers, before another full regression run.
+  Then review96modern DNS read tabs on16pages excluding previously reviewed
+  `record:a`; neither task authorizes live execution or new SDK parity claims.
 
 ### CP-03-FIELD-ATTEMPTS-01 / CP-22-EA-REVIEW-01 — Offline reconciliation (Pass39)
 

@@ -7,6 +7,48 @@ bounded live outcome are recorded in
 [LIVE_LAB_TEST_AUTHORIZATION.md](LIVE_LAB_TEST_AUTHORIZATION.md).
 The active WAPI 2.13.7 contract and pending corrections remain separate.
 
+## Source-scoped population reconciliation
+
+`new/sources/wapi-coverage-populations.json` is an additive bridge across
+existing inventories, not a replacement source or new runtime test matrix.
+Active2.13.7 object/group-qualified field identities, documented path/method
+contexts, query-dispatched functions, structures and indexed examples remain
+separate populations. Preview2.14 manifest categories and the historical
+schema-GET summary retain their different versions, sources and limits.
+
+Source-accounting eligibility means only that an exact identity can be counted
+in its declared source scope. Runnable, mock, authorized/executable live-read,
+live-write and operational denominators remain unknown where no complete
+case/fixture/safety review exists. Do not add path/method entries to per-object
+supported contexts, or treat generated POST/function dispatch as CRUD permission.
+Structure metadata supplies declared field totals but not an exact member list;
+that missing population is explicit rather than invented.
+
+Example reviews are joined by stable ID and stage. The EA-form ledger selects
+seven legacy records; the historical-version context ledger selects six other
+legacy records and one modern record. Their intersection is zero and their
+two-ledger union is14. This is not a union of every repository review.
+The EA-form stage still has487legacy/16,438modern records outside its selection;
+481legacy/16,437modern records are absent from both named ledgers. Neither
+count establishes runnability or absence of other semantic/request reviews.
+
+The bridge reconciles 282 active objects, 5,879 group-qualified fields,
+254 structures with 1,649 declared but not enumerated members, 283 paths /
+462 method entries, 1,097 supported-object method contexts, and 183 functions
+across 54 objects. The function catalogs declare 581 field occurrences /
+580 unique qualified members; one repeated `user_name` declaration in
+`fileop.creategcpuser` is retained as a source gap, not repaired.
+Preview manifest scope remains 19 categories / 278 expected objects.
+These counts must not be summed into one API or validation denominator.
+
+Focused population tests passed 7/7; real generation/check passed.
+The reconciled full suite reported 1,412 passes / three skips / zero failures,
+and full validation passed. The private evidence-file snapshot's later
+membership failure and reviewed refresh are recorded separately in
+`checkpoints.md`; they do not invalidate or refresh a live observation.
+
+## Live evidence snapshots
+
 The [scoped field/attempt register](LIVE_LAB_FIELD_ATTEMPTS.md) separates
 three later Node field cases, their successful assertion evidence and two
 blocked pre-audits. Its unknown eligible denominator is not a coverage

@@ -68,3 +68,54 @@ whitespace checks passed. The scoped evidence review found no blocker.
 Evidence:
 `new/test-results/pass39-final-checks/attempt-20261221T145808485132Z/`.
 This pass issued no appliance requests and did not refresh the Pass38 audit.
+
+## Available-evidence discovery
+
+`LIVE_LAB_EVIDENCE_INVENTORY.json` adds sanitized filesystem accounting for
+the available ignored evidence tree, including generated clients and build
+caches. It is not an attempt ledger: physical file paths, equal content hashes,
+journal runs and selected attempts are different identities.
+Unknown producer, version, operation and attempt association remain unknown.
+
+Detailed filenames and file hashes stay in the private mode-0600 manifest
+under `new/test-results/evidence-inventory/`, with a mode-0700 directory.
+The tracked summary exposes aggregate classes/counts and only associations
+already supported by the existing sanitized registers. No arbitrary evidence
+bodies are parsed or published. This local inventory is not an approved
+portable export or a replacement for restricted retention policy.
+
+The discovered path list is a sealed snapshot. Checking it rehashes its listed
+members; it does not claim that subsequently created files were inventoried.
+Missing/changed members fail verification. Symlinks are enumerated privately
+without following them; special files are not read. Inventory output files
+are explicitly excluded to avoid self-reference. Previous private snapshots
+must be preserved when the derived inventory is regenerated.
+
+The reviewed post-test snapshot has 41,498 regular files / 2,124,235,074 bytes,
+including 23 files added since the initial 41,475-file snapshot.
+It validates 35 journal manifests / 129 entries offline, joining 32 historical
+runs with three later selected runs without adding the five overlapping
+selected attempts as five new runs. Three supplemental files remain separate
+from cleanup authority. Two symlinks were enumerated but not followed.
+
+The eight focused metadata-inventory tests passed. The full suite ran once
+with 1,412 passes / three skips / zero failures, and full validation passed.
+Its post-suite membership check failed when two known local diagnostic
+producers rewrote their outputs. That failure is retained in
+`new/test-results/pass40-final-checks/attempt-20261221T200554004930Z/`.
+An explicitly authorized post-test refresh/check passed; old and new private
+manifests remain SHA-addressed archives with restricted permissions.
+Refresh/proof logs are inventory-derived outputs under the already excluded
+`new/test-results/evidence-inventory/validation/attempt-20261221T201149848322Z/`
+namespace. The previous diagnostic bodies are not claimed retained.
+
+A metadata manifest archive does not retain the original file bodies. Existing
+offline tests can overwrite their local diagnostic reports; post-suite membership
+drift must remain a recorded failure until reviewed and a new snapshot is
+explicitly authorized. Preserve both manifests and discrepancy hashes, and mark
+earlier body versions unavailable if no permitted copy exists. Do not describe
+manifest archiving as complete evidence retention or erase the failed check.
+
+Original, overwritten, unrecorded or interrupted physical attempts can remain
+unreconstructable even after all available files are accounted for. Those gaps
+must not be closed by counting filenames, retry labels or advisory event rows.

@@ -58,6 +58,43 @@ to source IDs, hashes and locators, while retaining original classification
 defaults. Contextual review and normalized path/query relationships are
 not SDK serialization, compatibility or live-behavior evidence.
 
+`new/sources/legacy-ea-example-review.json` adds a separate source-form review
+of all seven indexed blocks on the legacy EA page. Its pinned IDs, page/body
+hashes and locators distinguish a GET illustration from six fragments; method,
+target and version remain unknown when not stated. Runtime, compatibility and
+runnability are not established. This dimension must not be conflated with the
+earlier historical-version contextual review.
+
+`LIVE_LAB_FIELD_ATTEMPTS.json` joins three later Node field cases to five
+selected attempts, keeping first-GET timeouts separate from mutation failures
+and saved absence observations. Exact expectations and passed reviewed runner
+assertions do not supply retained raw readbacks. Private inputs are explicitly
+hash-bound; missing evidence fails the real checker rather than being replaced
+with synthetic success. The historical 14-cell matrix and 32-journal ledger
+remain immutable scoped snapshots. Global runtime eligibility and complete
+physical-attempt reconstruction remain open.
+
+The endpoint log-level nine-node proposal is active-version2.13.7 work.
+It is not part of the2.14preview's five diagnostics or58unresolved shapes;
+version and exact proposal identity belong in every approval/evidence link.
+
+The consolidated baseline adds a compatible source-population bridge,
+`new/sources/wapi-coverage-populations.json`, retaining existing field/example
+IDs and explicit version/source boundaries. Source accounting is not runtime
+eligibility. Generic reference operations, object-supported method contexts,
+function dispatch and function-field occurrences are counted independently.
+Repeated declared function members are reported as occurrence gaps with a
+separate unique-member count, not repaired in the active schema.
+
+`LIVE_LAB_EVIDENCE_INVENTORY.json` summarizes a sealed metadata-only inventory.
+Its detailed manifest stays under the existing ignored local evidence root with
+restricted permissions. Build caches and generated clients are included as file
+classes, not attempts. Equal hashes do not deduplicate physical attempts, and
+unknown provenance remains unknown. Check mode verifies the sealed membership;
+later files require a newly reviewed discovery snapshot. This introduces no
+appliance execution, recovery authority, distributed guarantee or authorized
+external retention destination.
+
 `search-guidance.mjs` exposes the existing regex URL assembly as a pure helper.
 It accepts trusted source object context and encodes the field/operator key and
 pattern while preserving the fixed 2.13.7 template and `_max_results=20`.

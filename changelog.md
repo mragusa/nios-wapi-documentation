@@ -2,6 +2,41 @@
 
 ## Unreleased
 
+### CP-03-BASELINE-RECON-01 — Consolidated source/evidence accounting
+
+- Added version-scoped population accounting and a sanitized evidence-file
+  summary with a private sealed manifest; existing source/index/ledger bytes
+  remain unchanged. Source counts do not establish runnable or runtime eligibility.
+- Joined two named source-review ledgers by stable ID:14distinct examples,
+  not a claim about every repository review. Preserved a duplicate declared
+  function member as an occurrence gap rather than changing the active schema.
+- Full suite ran once:1,412passed, three skipped, zero failed; validation passed.
+  Post-suite snapshot verification detected two overwritten local diagnostics.
+  Preserved the failed check and old manifest, then explicitly refreshed the
+  derived snapshot to41,498files; old body versions are not claimed retained.
+- No appliance calls, schema/Java changes, private export, push or cutover.
+  The untracked user continuation document remains untouched.
+
+### CP-03 / CP-22 — Scoped field attempts and legacy EA review
+
+- `b788db4c` adds deterministic offline ledgers for three Node field cases /
+  five selected attempts and seven source-reviewed legacy EA examples.
+- Preserve original case-matrix, run-ledger, example index and source bytes.
+  Two pre-audit timeouts remain failures, not mutations or absence observations.
+- Integrated suite:1,397 passed, three skipped, zero failed; real artifact
+  checks, validation and provenance passed. No appliance calls in this pass.
+- Remaining487legacy /16,438modern counts describe the EA classification
+  dimension only; contextual review and runnability remain separate.
+
+### CP-09 — Node stored-field updates and successful requested retries
+
+- AAAA paired TTL/use-flag, MX exchanger-only and separate SRV priority/weight
+  updates passed exact stored-value assertions and cleanup in bounded cases.
+- `556af7bb` records the latest successful full-cohort audit:
+  129 identities absent across35runs at2026-12-21T14:35:20.590Z, zero
+  present/unresolved, target-only TLS exception explicit. Earlier failed
+  pre-audits remain preserved; no effective-service or native parity claim.
+
 ### CP-28 - Direct cURL/Bash CAA execution paths
 
 - Added private config-stdin cURL HTTP and a Bash exec wrapper, reusing Node authority without changing native JSON IPC.

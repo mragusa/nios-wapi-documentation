@@ -1,0 +1,138 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { buildPopulations, identity, reviewUnion } from "./inventory-coverage-populations.mjs";
+
+function fixture() {
+  const record = { id: "old-id", sourcePath: "a", fileSha256: "file", bodySha256: "body",
+    sourceVersion: { value: null }, sourcePopulation: "markdown", explicitRequestVersions: ["1.0"] };
+  return {
+    sources: { examples: { sha256: "index" }, objects: { sha256: "objects" } },
+    data: {
+      openapi: { info: { version: "2.13.7" }, paths: {
+        "/thing": { post: { operationId: "dispatch", "x-wapi-functions": [
+          { name: "run", inputFields: ["a"], outputFields: [], inputSchema: "#/a" },
+        ] } },
+        "/{object_reference}": { get: { operationId: "read", "x-wapi-supported-objects": ["thing"] },
+          post: { "x-wapi-functions": [{ name: "run" }] } },
+        "/": { get: {} },
+      }, "x-wapi-source": { functionCount: 1, objectCount: 1 } },
+      objects: [{ objectName: "thing", canCreate: false }],
+      structures: { total: 1, structures: [{ name: "nested", fieldCount: 4 }] },
+      search: { version: "2.13.7", stats: { generatedObjects: 1, eligibleFields: 1, fieldsByGroup: { fields: 1 } },
+        source: { generatedObjects: { sha256: "objects" } }, objects: [{ name: "thing", groups: {
+        fields: { fields: [{ id: "2.13.7:thing:fields:a", name: "a" }] },
+      } }], gaps: [{ reason: "unparsed" }], exclusions: [] },
+      examples: { records: [record], stats: { extractedBlocks: 1, blockPopulations: { markdown: 1 } }, scope: { excluded: [] } },
+      ea: { stats: { selected: 1 }, inputs: { index: { sha256: "index" } }, records: [{ ...record }] },
+      historical: { stats: { selectedBlocks: 0 }, baselineIndex: { sha256: "index" }, entries: [] },
+      preview: { version: "2.14", commit: "a".repeat(40), categories: [{ category: "x", expectedObjects: ["thing"] }] },
+      historicalSchema: { scope: { liveWapiVersion: "2.14", caseIds: [] },
+        denominators: { blockedRootObjectNames: 16 } },
+    },
+  };
+}
+test("deterministic source-scoped contexts, POST functions, missing struct members and unknown eligibility", () => {
+  const { data, sources } = fixture();
+  const result = buildPopulations(data, sources);
+  assert.deepEqual(result, buildPopulations(data, sources));
+  const get = d => result.populations.find(p => p.dimension === d);
+  assert.equal(get("path-method-entries").count, 4);
+  assert.deepEqual(new Set(get("path-method-entries").records.map(r => r.context)), new Set(["generic", "reference", "collection"]));
+  assert.equal(get("query-dispatched-functions").count, 1);
+  assert.equal(get("function-field-entries").records[0].direction, "input");
+  assert.equal(get("query-dispatched-functions").records[0].outputSchemaPointer, null);
+  assert.equal(get("structures").records[0].memberIds, null);
+  assert.equal(get("documented-object-field-entries").parseGapCount, 1);
+  for (const p of result.populations) assert.equal(p.eligibleForValidationLevels.liveWrite, null);
+  assert.equal(get("historical-schema-summary").count, null);
+  assert.equal(get("preview-manifest-categories").version, "2.14");
+});
+test("version qualified keys cannot collide at delimiters", () => {
+  assert.notEqual(identity("2.14", "a|b"), identity("2.14|a", "b"));
+  assert.notEqual(identity("2.14", "thing"), identity("2.13.7", "thing"));
+  const { data, sources } = fixture();
+  data.search.version = "2.14";
+  assert.throws(() => buildPopulations(data, sources), /version drift/);
+});
+test("fileop.creategcpuser repeated input user_name preserves occurrences without inventing members", () => {
+  const { data, sources } = fixture();
+  data.openapi.paths["/thing"].post["x-wapi-functions"] = [{
+    name: "creategcpuser", inputFields: ["user_name", "user_name"], outputFields: [],
+    inputSchema: "#/components/schemas/FileopCreategcpuserInput",
+  }];
+  data.openapi.paths["/fileop"] = data.openapi.paths["/thing"];
+  delete data.openapi.paths["/thing"];
+  const pop = buildPopulations(data, sources).populations.find(p => p.dimension === "function-field-entries");
+  assert.equal(pop.declaredOccurrenceCount, 2);
+  assert.equal(pop.uniqueQualifiedMemberCount, 1);
+  assert.equal(pop.records.length, 1);
+  assert.deepEqual(pop.sourceOccurrenceGaps[0], {
+    functionId: identity("2.13.7", "fileop", "function", "creategcpuser", "collection-post"),
+    object: "fileop", function: "creategcpuser", context: "collection-post", direction: "input",
+    name: "user_name", schemaPointer: "#/components/schemas/FileopCreategcpuserInput",
+    declaredOccurrenceCount: 2, uniqueQualifiedMemberCount: 1,
+    reason: "source-declared-duplicate-member-occurrence; not repaired",
+  });
+});
+test("review union supports zero and nonzero overlap without changing stage classifications", () => {
+  const { data } = fixture();
+  const run = () => reviewUnion(data.examples.records, data.ea, data.historical, "index");
+  assert.equal(run().intersection, 0);
+  data.historical.entries.push({ ...data.examples.records[0] });
+  assert.equal(run().intersection, 1);
+  assert.equal(run().union.size, 1);
+});
+test("duplicate IDs, missing IDs and hash drift fail closed", () => {
+  for (const mutation of [
+    d => d.examples.records.push({ ...d.examples.records[0] }),
+    d => { d.ea.records[0].id = "missing"; },
+    d => { d.ea.records[0].fileSha256 = "drift"; },
+    d => { d.ea.inputs.index.sha256 = "drift"; },
+    d => d.ea.records.push({ ...d.ea.records[0] }),
+    d => d.objects.push({ ...d.objects[0] }),
+    d => { d.search.objects[0].groups.fields.fields[0].id = "wrong"; },
+  ]) {
+    const { data, sources } = fixture();
+    mutation(data);
+    assert.throws(() => buildPopulations(data, sources));
+  }
+});
+test("declared totals, exact sets, version and upstream bindings fail closed", () => {
+  for (const mutate of [
+    d => { d.openapi["x-wapi-source"].objectCount = 2; },
+    d => { d.search.stats.generatedObjects = 2; },
+    d => { d.search.objects[0].name = "different"; },
+    d => { d.search.stats.eligibleFields = 2; },
+    d => { d.search.stats.fieldsByGroup.fields = 2; },
+    d => { d.structures.total = 2; },
+    d => { d.structures.structures[0].fieldCount = -1; },
+    d => { d.examples.stats.extractedBlocks = 2; },
+    d => { d.examples.stats.blockPopulations.markdown = 2; },
+    d => { d.ea.stats.selected = 2; },
+    d => { d.historical.stats.selectedBlocks = 2; },
+    d => { d.search.source.generatedObjects.sha256 = "stale"; },
+    d => { delete d.search.stats; },
+    d => { d.historicalSchema.scope.liveWapiVersion = "2.13.7"; },
+    d => { delete d.preview.commit; },
+    d => { d.openapi.paths["/thing"].post["x-wapi-functions"].push(
+      { ...d.openapi.paths["/thing"].post["x-wapi-functions"][0] }); },
+  ]) {
+    const { data, sources } = fixture();
+    mutate(data);
+    assert.throws(() => buildPopulations(data, sources));
+  }
+});
+test("missing declared member lists remain unknown and review union is scoped", () => {
+  const { data, sources } = fixture();
+  delete data.openapi.paths["/thing"].post["x-wapi-functions"][0].inputFields;
+  const result = buildPopulations(data, sources);
+  const fields = result.populations.find(p => p.dimension === "function-field-entries");
+  assert.equal(fields.declaredOccurrenceCount, null);
+  assert.equal(fields.completeMemberPopulation, false);
+  assert.equal(fields.missingMemberLists.length, 1);
+  const examples = result.populations.find(p => p.dimension === "documentation-examples");
+  assert.match(examples.reviewUnionScope, /not all repository reviews/);
+  assert.deepEqual(examples.sourceReviewCounts.unionByPopulation, { markdown: 1 });
+  assert.deepEqual(examples.sourceReviewCounts.notInListedReviewsByPopulation, {});
+  assert.equal(examples.globallyUnreviewedCount, null);
+});

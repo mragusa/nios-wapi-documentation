@@ -20,6 +20,9 @@ Historical completed phases below do not imply complete operational review.
 | Establish durable coverage | CP-03 / CP-20 / CP-22 | CP-20 source inventory measures 5,879 parsed entries across 282 active-version objects; full operational/function/struct/example denominators and gaps remain separate work |
 | Follow indirect source evidence | CP-20-EA-01 | Resolve the 123 EA Search links independently; retain type-dependent suffix restrictions and original baseline gaps without inferring live support |
 | Index example sources | CP-22-EXTRACT-01 | Stable source/body identities and locators for bounded block populations; no automatic runnable classification, execution or cross-language equivalence claims |
+| Reconcile selected field attempts | CP-03-FIELD-ATTEMPTS-01 | `b788db4c`: three Node cases/four stages/five changed fields, three successful and two blocked attempts; unknown eligible denominator and original historical snapshots preserved |
+| Review legacy EA source forms | CP-22-EA-REVIEW-01 | `b788db4c`: all seven indexed EA-page blocks source-classified; one request illustration/six fragments, no runnable/validity claim; other review stages remain separate |
+| Reconcile consolidated baseline | CP-03-BASELINE-RECON-01 | Offline implementation from `b788db4c`: declared-count-checked populations, sealed evidence-file accounting and tracker reconciliation. Full suite1,412pass/3skip and validation passed; post-test snapshot drift retained and explicitly refreshed, evidence gate GO |
 | Review selected contexts | CP-21-VERSIONS-01 | Seven older-path blocks reviewed without auto-upgrading them; preserve source discrepancies and separate literal version, schema format and runtime compatibility |
 | Verify query encoding | CP-27-ENCODING-01 | Reserved-character round trips and 216 generated URL/source-field joins; unchanged rendered examples, no six-language or live acceptance assertion |
 | Compare representative source intent | CP-28-REQUEST-01 | Six maintained `record:a` tabs under authored defaults; keep override differences and unobserved SDK wire behavior explicit |
@@ -76,6 +79,28 @@ approval, acceptance criteria, commands, lab/cleanup requirements and owner.
 At completion record actual results, remaining issues, completion commit and
 next action. Use family/language/context subdivisions for large inventories,
 not time-based or trivial per-file checkpoints.
+
+The consolidated continuation prioritizes baseline and attempt accounting before
+another isolated field case. Extend compatible existing inventories and reviews;
+do not collapse source, schema, runtime, client and operational populations into
+one denominator. Distinguish all available evidence files from reconstructable
+physical attempts, retaining unknown metadata and overwritten/interrupted gaps.
+Example form classification, contextual review and runnability are independent
+stages; join stable IDs before reporting unique reviewed or remaining examples.
+
+After the offline baseline checkpoint, independent bounded example batches,
+recovery/mock assessment, authorized operational research, SDK parity and
+diagnostics may proceed. Live write expansion still needs the applicable safety
+review, fresh capacity, and uninterrupted locked pre-audit/canary/post-audit.
+Restricted evidence export needs an approved destination; schema/Java changes,
+PowerShell writes, operational exclusions and release/cutover remain gated.
+
+The baseline exposed two local test producers that overwrite diagnostic files.
+Prioritize a bounded offline report-preservation checkpoint before another full
+suite, retaining the original paths/evidence and unchanged request assertions.
+This follows the evidence-integrity priority rather than masking snapshot drift.
+The next classified-example candidate remains96read tabs across16DNS pages,
+excluding the already reviewed `record:a` group.
 
 Parallel research may proceed while schema approval is pending. Writers must
 have non-overlapping file scopes; an integration owner serializes shared
