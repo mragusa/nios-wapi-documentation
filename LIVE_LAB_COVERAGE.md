@@ -29,6 +29,12 @@ by cleanup. Its independent post-audit observed 126 identities absent across
 34 runs. This is stored-value evidence, not DNS/mail delivery or selection,
 and does not rewrite the historical matrix or ledger snapshots.
 
+The later [Node-only SRV priority/weight case](OWNED_SRV_SELECTION_FIELDS_CANARY.md)
+passed separate updates and readback after each, preserving target and port,
+then cleanup. Its post-audit observed 129 identities absent across 35 runs.
+An initial pre-audit timeout is retained separately from the successful
+requested retry. No DNS selection/distribution or service-behavior claim follows.
+
 An independent local join of the saved live root inventory, preserved appliance
 pages and digest-checked official sources established:
 

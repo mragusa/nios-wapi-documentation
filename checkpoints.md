@@ -3346,6 +3346,30 @@ The 6,151 preview entries and 26 operational targets are not the active
 
 ## Safety and completion controls
 
+### CP-09-SRV-FIELDS-02 — Successful requested retry (Pass38)
+
+- User explicitly requested live retry; resumed clean `7f87e703`.
+  One uninterrupted cooperative lock covered inventory, independent pre-audit,
+  one canary with cleanup and independent full-cohort post-audit.
+- Pre-audit observed 126 identities absent across 34 runs. Node-only
+  `srv-selection-fields` run `mxxdl6ul5cemb1rr` passed both staged readbacks
+  and cleanup in 31 recorded requests, with target and port unchanged.
+- Post-audit observed 129 identities absent across 35 runs, zero present
+  or unresolved. Target/version, approved TLS exception and exclusions unchanged.
+- Evidence:
+  `new/test-results/pass38-srv-selection-fields/attempt-1797863553235/`.
+  Independent offline verification passed: all 69 pre/post hash references
+  match, 34 old journals unchanged; invocation equals adjacent result.
+  Canary: 23 GET200, three POST201, two SRV PUT200, three DELETE200;
+  22 validation / nine cleanup requests. Post-audit timestamp
+  `2026-12-21T14:35:20.590Z`; `offline-saved-evidence-proof.json`.
+  New journal SHA-256
+  `6faaee8becb6183bb4139a780a61066d13d77b70a9bb1f979dcc15dcf358222b`.
+  No further live calls queued.
+  No production changes after the 1,353-pass / three-skip validation.
+- Pass37 timeout remains preserved. Stored-field acceptance/readback only,
+  not DNS selection/distribution, service availability or native parity.
+
 ### CP-09-SRV-FIELDS-01 — Offline verified; live audit blocked (Pass37)
 
 - Baseline `f7084294`. Matching WAPI 2.14 manual and saved schema metadata
