@@ -3346,6 +3346,33 @@ The 6,151 preview entries and 26 operational targets are not the active
 
 ## Safety and completion controls
 
+### CP-09-SRV-FIELDS-01 — Offline verified; live audit blocked (Pass37)
+
+- Baseline `f7084294`. Matching WAPI 2.14 manual and saved schema metadata
+  identify writable unsigned priority/weight fields; previous SRV evidence
+  covers port updates only. Metadata is not runtime PUT acceptance.
+- Exact Node-only `srv-selection-fields`: disabled owned zone, one A target,
+  one nested SRV owner. Separate priority 10→30 and weight 20→40 PUTs,
+  with readback after each and unchanged target/port; no native expansion.
+- Parent inspected full source/test diff and both-stage recovery additions.
+  Final focused tests passed 367/367; full suite passed 1,353 with three
+  skipped and zero failures. Provenance generation, validation, guide lint
+  and whitespace checks passed. Historical 153,100-byte test suffix unchanged.
+- Risk-scoped staged-update/nested-parent review found no production blocker,
+  conditional on parent-observed final validation and uninterrupted locked
+  inventory/pre-audit/canary/post-audit.
+- Locked inventory found 34 manifests / 126 entries, zero unresolved;
+  prospective 35 / 129 within bounds. The live pre-audit timed out on
+  its first GET, `BLOCKED/TIMEOUT`. No new journal, fixture, mutation,
+  retry, canary execution or post-audit. Pass36 successful observation
+  remains historical, not refreshed.
+- Offline evidence:
+  `new/test-results/pass37-final-checks/attempt-20261221T135508062412Z/`.
+  Failed pre-audit:
+  `new/test-results/pass37-srv-selection-fields/attempt-1797861884869/`.
+- See `OWNED_SRV_SELECTION_FIELDS_CANARY.md`. No DNS selection/distribution
+  or service-availability claim; exclusions and safety limits unchanged.
+
 ### CP-09-MX-EXCHANGER-01 — Bounded update and cleanup (Pass36)
 
 - Baseline `ecbab73d`. Prior MX evidence covers preference updates only.

@@ -3212,7 +3212,7 @@
     ]
   },
   "generator": {
-    "treeSha256": "1f2a333bdb0cf4768ad28f27d2abd4400c3dbeacdcd1aa35c069ac3a2947bd73",
+    "treeSha256": "111875134f352d8bd668db4cf8d2cfd833e324fdb4c2709093d58db28b0d5727",
     "files": [
       {
         "path": "active-copy-selector-review.test.mjs",
@@ -3806,13 +3806,13 @@
       },
       {
         "path": "live-validate-lab.mjs",
-        "sha256": "04e27e4e00021bac3eed991c624deae2ce9c503a6c4e91e54e1cc52f7359dc62",
-        "bytes": 53905
+        "sha256": "6a6f8239ce12871dd32371a6e4b5a901dc589041f681299ce132c2e432a9c747",
+        "bytes": 55269
       },
       {
         "path": "live-validate-lab.test.mjs",
-        "sha256": "d6b988443fd404d3af3fe06218ab547a7cae601b76f8d1699e4d51eaea48a7b6",
-        "bytes": 170134
+        "sha256": "fdbe66e3687bea43fcfddab9bcfc0d2536d1ede17d12531e614466330527ad7e",
+        "bytes": 180633
       },
       {
         "path": "live-validate-schema.mjs",

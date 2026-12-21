@@ -285,6 +285,197 @@ test("mx-exchanger verified changed ref and CLI exact case recovery gates", asyn
   }
 });
 
+test("srv-selection-fields exact stored readbacks and partial recovery", async () => {
+  const f = canaryFixture({ canaryCase: "srv" }), snapshots = [], reads = [];
+  let stage = 0;
+  const result = await runLab({ env, mode: "run", profile: "canary", canaryCase: "srv-selection-fields",
+    runId: "fixture123", persist: async m => snapshots.push(structuredClone(m)),
+    transport: async (route, method, data) => {
+      if (method === "PUT") stage++;
+      const response = await f.transport(route, method, data);
+      if (method === "GET" && route.includes("/record:srv/") && stage)
+        reads.push({ stage, body: JSON.parse(response.body) });
+      return response;
+    } });
+  assert.equal(result.status, "passed");
+  assert.equal(result.cleanup, "passed");
+  assert.equal(snapshots[0].entries.length, 0);
+  assert.ok(snapshots.every(m => m.canaryCase === "srv-selection-fields"));
+  assert.deepEqual(f.calls.filter(c => c.method === "PUT").map(c => c.data), [{ priority: 30 }, { weight: 40 }]);
+  assert.deepEqual(f.calls.filter(c => c.method === "POST").map(c => c.endpoint), ["zone_auth", "record:a", "record:srv"]);
+  assert.deepEqual(f.calls.filter(c => c.method === "DELETE").map(c => c.endpoint.split("/")[0]), ["record:srv", "record:a", "zone_auth"]);
+  for (const stage of [1, 2]) {
+    const read = reads.find(r => r.stage === stage).body;
+    assert.equal(read.priority, 30);
+    assert.equal(read.weight, stage === 1 ? 20 : 40);
+    assert.equal(read.port, 8443);
+    assert.equal(read.target, "alpha.wapi-qa-fixture123.invalid");
+    assert.equal(read.comment, snapshots[0].owner);
+  }
+  for (const length of [0, 1, 2, 3]) {
+    const manifest = { ...snapshots.at(-1), entries: snapshots.at(-1).entries.slice(0, length) };
+    validateManifest(manifest);
+    const g = canaryFixture({ canaryCase: "srv" });
+    await runLab({ env, mode: "recover", manifest, transport: g.transport });
+    assert.equal(g.calls.filter(c => ["POST", "PUT"].includes(c.method)).length, 0);
+  }
+});
+
+test("srv-selection-fields closed admission rejects extras and native selectors before HTTP", async () => {
+  const base = { ...context("fixture123"), profile: "canary", canaryCase: "srv-selection-fields", view: "default" };
+  const child = { type: "record:srv", name: "_wapi._tcp.service.wapi-qa-fixture123.invalid" };
+  for (const entries of [[child, child], [{ ...child, name: "other.wapi-qa-fixture123.invalid" }],
+    [{ type: "record:txt", name: "epsilon.wapi-qa-fixture123.invalid" }]]) {
+    await assert.rejects(runLab({ env, mode: "recover", manifest: { ...base, entries },
+      transport: () => assert.fail("HTTP") }), { code: "INVALID_MANIFEST" });
+  }
+  for (const transportKind of ["python", "go", "rust", "curl", "bash"]) {
+    await assert.rejects(runLab({ env, profile: "canary", canaryCase: "srv-selection-fields", transportKind }), { code: "INVALID_TRANSPORT" });
+    await assert.rejects(main(["--dry-run", "--profile=canary", "--canary-case=srv-selection-fields", `--transport=${transportKind}`], env),
+      { code: "INVALID_TRANSPORT" });
+  }
+  await assert.rejects(main(["--dry-run", "--canary-case=srv-selection-fields"], env), { code: "INVALID_CANARY_CASE" });
+  await assert.rejects(main(["--dry-run", "--profile=canary", "--canary-case=srv-selection-fields", "--canary-case=srv-selection-fields"], env),
+    { code: "INVALID_CANARY_CASE" });
+  await assert.rejects(runLab({ env, mode: "recover", canaryCase: "srv", manifest: base,
+    transport: () => assert.fail("HTTP") }), { code: "CANARY_CASE_MISMATCH" });
+});
+
+for (const stage of [1, 2])
+  for (const fault of ["reject", "lost", "malformed", "changed-ref", "persist", "missing-priority", "wrong-priority", "missing-weight", "wrong-weight"])
+    test(`srv-selection-fields stage ${stage} fail closed ${fault}`, async () => {
+      const f = canaryFixture({ canaryCase: "srv" });
+      let puts = 0, intents = 0, failed = false, manifest;
+      const result = await runLab({ env, mode: "run", profile: "canary", canaryCase: "srv-selection-fields",
+        runId: "fixture123", persist: async m => {
+          manifest = structuredClone(m);
+          if (fault === "persist" && !failed && m.entries.some(e => e.type === "record:srv" && e.ref && e.unresolved)) {
+            intents++;
+            if (intents === stage) { failed = true; throw new Error("persistence"); }
+          }
+        }, transport: async (route, method, data) => {
+          if (method === "PUT") {
+            puts++;
+            if (puts === stage && fault === "reject") return { statusCode: 400, body: "{}" };
+          }
+          const response = await f.transport(route, method, data);
+          if (puts === stage && method === "PUT") {
+            if (fault === "lost") throw Object.assign(new Error(), { code: "TIMEOUT" });
+            if (fault === "malformed") return { statusCode: 200, body: "{}" };
+            if (fault === "changed-ref") return { statusCode: 200, body: JSON.stringify("record:srv/unknown") };
+          }
+          if (puts === stage && method === "GET" && route.includes("/record:srv/") &&
+              /^(missing|wrong)-/.test(fault)) {
+            const body = JSON.parse(response.body), field = fault.split("-")[1];
+            if (fault.startsWith("missing")) delete body[field];
+            else body[field] = 999;
+            return { ...response, body: JSON.stringify(body) };
+          }
+          return response;
+        } });
+      assert.equal(result.status, "failed");
+      assert.equal(puts, fault === "persist" ? stage - 1 : stage);
+      if (["lost", "malformed", "changed-ref"].includes(fault)) {
+        const before = f.calls.length;
+        assert.equal(manifest.entries.find(e => e.type === "record:srv").unresolved, true);
+        const recovered = await runLab({ env, mode: "recover", manifest, transport: f.transport,
+          persist: async m => { manifest = structuredClone(m); } });
+        assert.equal(recovered.status, "failed");
+        assert.equal(recovered.disposition, "human-reconciliation-required");
+        assert.equal(manifest.entries.find(e => e.type === "record:srv").unresolved, true);
+        assert.equal(f.calls.slice(before).filter(c => ["POST", "PUT"].includes(c.method)).length, 0);
+        assert.equal(f.calls.filter(c => c.method === "DELETE" && c.endpoint.startsWith("zone_auth/")).length, 0);
+      }
+    });
+
+test("srv-selection-fields CLI admits dry-run and exact recovery dispatch", async () => {
+  const manifest = { ...context("fixture123"), profile: "canary", canaryCase: "srv-selection-fields", view: "default" };
+  const root = await artifactFS.mkdtemp(path.join(
+    "/private/var/folders/6y/ndp9mb5927d8nkh9blv96vfh0000gp/T/opencode", "srv-selection-fields-cli-"));
+  const log = console.log;
+  console.log = () => {};
+  try {
+    let dispatched = 0;
+    await main(["--dry-run", "--profile=canary", "--canary-case=srv-selection-fields"], env, {
+      outputRoot: root, runner: async options => {
+        dispatched++;
+        assert.equal(options.canaryCase, "srv-selection-fields");
+        return { status: "dry-run" };
+      }
+    });
+    for (const selected of ["srv-selection-fields", "srv"]) {
+      const action = main(["--recover", "fixture123", `--canary-case=${selected}`],
+        { ...env, WAPI_USERNAME: syntheticCredentialFixture, WAPI_PASSWORD: syntheticCredentialFixture }, {
+          outputRoot: root, readManifest: async () => JSON.stringify(manifest),
+          runner: async options => {
+            dispatched++;
+            assert.equal(selected, "srv-selection-fields");
+            assert.equal(options.manifest.canaryCase, "srv-selection-fields");
+            return { status: "passed" };
+          }
+        });
+      if (selected === "srv") await assert.rejects(action, { code: "CANARY_CASE_MISMATCH" });
+      else await action;
+    }
+    assert.equal(dispatched, 2);
+  } finally {
+    console.log = log;
+    await artifactFS.rm(root, { recursive: true, force: true });
+  }
+});
+
+for (const fault of ["delete", "unresolved", "cleanup-save"])
+  test(`srv-selection-fields nested child protects parent on ${fault}`, async () => {
+    const f = canaryFixture({ canaryCase: "srv" });
+    let manifest, cleanupChild = false, injected = false;
+    const result = await runLab({ env, mode: "run", profile: "canary", canaryCase: "srv-selection-fields",
+      runId: "fixture123", persist: async m => {
+        manifest = structuredClone(m);
+        if (fault === "cleanup-save" && cleanupChild && !injected) {
+          injected = true;
+          throw new Error("publication");
+        }
+      }, transport: async (route, method, data) => {
+        if (method === "DELETE" && route.includes("/record:srv/")) {
+          cleanupChild = true;
+          if (fault === "delete") return { statusCode: 400, body: "{}" };
+        }
+        const r = await f.transport(route, method, data);
+        if (fault === "unresolved" && method === "PUT")
+          throw Object.assign(new Error(), { code: "TIMEOUT" });
+        return r;
+      } });
+    assert.equal(result.status, "failed");
+    assert.equal(f.calls.filter(c => c.method === "DELETE" && c.endpoint.startsWith("zone_auth/")).length, 0);
+    if (fault === "unresolved") {
+      assert.equal(f.calls.filter(c => c.method === "PUT").length, 1);
+      assert.equal(manifest.entries.find(e => e.type === "record:srv").unresolved, true);
+      await runLab({ env, mode: "recover", manifest, transport: f.transport });
+      assert.equal(f.calls.filter(c => c.method === "PUT").length, 1);
+      assert.equal(f.calls.filter(c => c.method === "DELETE" && c.endpoint.startsWith("zone_auth/")).length, 0);
+    }
+  });
+
+for (const stage of [1, 2])
+  test(`srv-selection-fields stage ${stage} verified changed reference`, async () => {
+    const f = canaryFixture({ canaryCase: "srv" });
+    let puts = 0;
+    const result = await runLab({ env, mode: "run", profile: "canary", canaryCase: "srv-selection-fields",
+      runId: "fixture123", transport: async (route, method, data) => {
+        const r = await f.transport(route, method, data);
+        if (method === "PUT" && ++puts === stage) {
+          const old = JSON.parse(r.body), ref = "record:srv/verified";
+          f.objects.set(ref, { ...f.objects.get(old), _ref: ref });
+          f.objects.delete(old);
+          return { ...r, body: JSON.stringify(ref) };
+        }
+        return r;
+      } });
+    assert.equal(result.status, "passed");
+    assert.equal(result.cleanup, "passed");
+    assert.equal(puts, 2);
+  });
+
 test("canary profile is closed and dry-run exposes only six identities", async () => {
   const result = await runLab({ env, profile: "canary", transport: () => assert.fail() });
   assert.equal(result.profile, "canary");
