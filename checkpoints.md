@@ -42,7 +42,7 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 ## Current dashboard
 
 The older checkpoint metrics below retain their original scope. The latest
-saved full suite is Pass44: 1,430 passed, three skipped, zero failed.
+saved full suite is Pass45: 1,439 passed, three skipped, zero failed.
 The earlier Pass40 failed post-suite metadata check and reviewed refresh are recorded
 under CP-03-BASELINE-RECON-01; source tests were not rerun or weakened.
 The latest saved full-cohort audit is Pass38 at
@@ -131,7 +131,8 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-06-REPORT-RETENTION-01 | Preserve reports from two offline test producers | P0 | Committed | `165a4113`; final suite 1,413 passed/3 skipped, validate and sealed-membership check passed; historical reports unchanged, no production/recovery change | M |
 | CP-22-MODERN-READ-REVIEW-01 | Review 96 modern DNS read-tab source forms | P1 | Committed | `90be5dfe`; 12 focused tests, suite 1,418 passed/3 skipped, validate and sealed-membership passed; runtime/syntax/wire unknown, no example execution | M |
 | CP-22-LEGACY-DNS-DEFAULTS-01 | Review 22 legacy grid DNS default illustrations | P1 | Committed | `fda3292c`; 14 focused tests, suite 1,424 passed/3 skipped, validate and sealed check passed; no request/response or runtime validation claim | M |
-| CP-22-LEGACY-RECORD-FORMS-01 | Review 10 legacy DNS-record source forms | P1 | Validated | `fda3292c` baseline; 15 focused tests, suite 1,430 passed/3 skipped, validate/sealed check passed; unknown request/runtime stages, no examples executed | M |
+| CP-22-LEGACY-RECORD-FORMS-01 | Review 10 legacy DNS-record source forms | P1 | Committed | `e487f6a3`; 15 focused tests, suite 1,430 passed/3 skipped, validate/sealed check passed; unknown request/runtime stages, no examples executed | M |
+| CP-22-MODERN-READ-SYNTAX-01 | Parse selected modern read tabs without execution | P1 | Validated | `e487f6a3` baseline;64parser-accepted/32GoRust deferred, suite1,439 passed/3skipped, validate/sealed check passed; completeness/mock/runnable unestablished | M |
 | CP-07 | Validate missing representative CRUD | P1 | In progress | Owned A/AAAA/CNAME/MX/TXT and closed CAA/SRV cases verified; other fields/values/families, service behavior and six-language write parity open | L |
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
@@ -3382,6 +3383,55 @@ The 6,151 preview entries and 26 operational targets are not the active
   `git log -1 --format='%h %s' --grep='verify bounded networkview string-array reads'`.
 
 ## Safety and completion controls
+
+### CP-22-MODERN-READ-SYNTAX-01 — Non-executing syntax stage (Pass45)
+
+- Starting commit `e487f6a3`. Follow the master roadmap by adding direct
+  parser evidence for the committed 96-ID modern cohort, not another
+  source-form classification. Preserve all source/index/review-ledger and
+  population artifacts unchanged.
+- Approved bounded implementation: shell grammar for32cURL/Bash blocks,
+  Python AST for16 and PowerShell parser for16; never execute selected code.
+  Go/Rust32 remain deferred pending isolated validators. Parser acceptance
+  does not establish cURL CLI validity, type correctness, standalone
+  completeness, dependencies, safety, mock eligibility or runnability.
+- Trusted wrappers must accept bodies only via stdin, use bounded processes
+  with clean environments/no profiles, and avoid imports/evaluation of
+  selected code. No SDK/network/build/dependency/credential/live execution.
+- One implementation lane owns the new validator/test/artifact; parent owns
+  package/docs/provenance and final verification. Required controls include
+  non-execution sentinels, valid/invalid syntax, unavailable tools, operational
+  errors, fixed source/body membership and explicit tool-version drift.
+- Implementation and all nine focused tests passed. Real artifact generation/
+  check and the original source-ledger check passed:64accepted /32deferred,
+  zero rejected/unavailable, with16accepted per supported form. Tool versions
+  are Bash5.3.20, Python3.15.3 and PowerShell7.7.1. See the independent syntax
+  stage in [Modern read source review](MODERN_READ_EXAMPLE_REVIEW.md).
+- Initial focused run failed one test-only fixture: normalized output records
+  were passed where source-bound records were required. Parent inspected the
+  exact assertion and authorized only its fixture correction; failed attempt
+  `pass45-focused-attempt-20261222T045005Z` remains unchanged. Fresh attempt
+  `pass45-focused-attempt-20261222T132427Z` passed all controls and real checks.
+- Parent inspected validator/wrappers/tests/metadata artifact. Independent
+  review GO for the pinned-source parser-only boundary, not arbitrary-source
+  sandboxing or runnability. Integrated validation passed.
+- Final suite ran once: 1,442 tests, 1,439 passed, three skipped, zero failed.
+  Syntax check reparsed64blocks successfully. Provenance generation, full
+  validation and post-suite sealed-membership check passed without refresh.
+  Exact baseline test-command prefix plus one appended command was verified.
+- All 2,010 protected tracked paths match `e487f6a3`, including old reviewers/
+  ledgers, population artifacts, original source/index, production and locks.
+  Master file remains hash-unchanged/untracked; active private manifest,
+  archives, public evidence and both focused attempts are unchanged.
+  No final-run failures, source repairs or reruns were needed.
+  Final evidence directory/files are0700/0600:
+  `new/test-results/evidence-inventory/validation/pass45-final-attempt-20261222T133316Z/`.
+- Closing audit found six later parent-created supplemental check JSON files
+  from earlier checkpoints at0644 inside0700 directories. Parent tightened
+  only those files to0600; before/after SHA-256 values confirm unchanged
+  bodies. This corrects supplemental-log metadata, not a source/test failure
+  or retrospective claim that all earlier supplemental files began at0600.
+  Proof: `parent-permission-correction.json` in the final evidence directory.
 
 ### CP-22-LEGACY-RECORD-FORMS-01 — Legacy record forms (Pass44)
 

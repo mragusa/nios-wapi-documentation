@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### CP-22-MODERN-READ-SYNTAX-01 — Independent parser evidence
+
+- Added source-bound parser outcomes for all96modern read-tab IDs:
+  64accepted (cURL/Bash shell grammar, Python AST, PowerShell parser) and
+  32Go/Rust deferred pending isolated validators. No examples executed.
+- Preserved unknown completeness, mock eligibility, runtime and runnability;
+  source-form ledgers and population counts remain unchanged.
+- Nine focused tests, real artifact checks and non-execution controls passed.
+  Preserved the original test-fixture failure; only its fixture was corrected.
+  Final suite ran once:1,439passed/three skipped/zero failed; syntax recheck,
+  full validation and post-suite sealed check passed without refresh.
+
 ### CP-22-LEGACY-RECORD-FORMS-01 — Legacy DNS-record source forms
 
 - Added a closed ten-record/five-page metadata review: six insertion/object-

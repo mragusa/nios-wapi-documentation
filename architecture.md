@@ -65,6 +65,27 @@ target and version remain unknown when not stated. Runtime, compatibility and
 runnability are not established. This dimension must not be conflated with the
 earlier historical-version contextual review.
 
+The modern read-form, legacy grid DNS default and legacy record-form ledgers
+extend the same stable-ID source-review join to five named stages (142 IDs).
+They retain separate memberships and unknown runtime eligibility; this is not
+a census of every repository review. Original index and review-stage defaults
+remain immutable historical evidence.
+
+`new/sources/modern-read-syntax-validation.json` is an independent stage for
+the 96-ID modern read cohort. It rebinds the source-form ledger and page/body
+hashes before bounded parser processes receive source through stdin.
+Trusted wrappers use an isolated temporary cwd, replacement environments,
+fixed executable/argument lists and sanitized metadata-only results.
+Selected code is not executed or imported. Shell acceptance for cURL is
+grammar-only; Python/PowerShell AST acceptance does not prove completeness,
+type correctness, SDK behavior, runtime, safety or runnability.
+Go/Rust remain explicitly deferred pending isolated validators.
+
+Syntax check mode reruns supported parsers and rejects source, tool/version/
+availability or outcome drift; it never refreshes evidence automatically.
+The accepted boundary is pinned-source parsing, not an arbitrary-source
+sandbox or distributed security guarantee. Mock eligibility remains separate.
+
 `LIVE_LAB_FIELD_ATTEMPTS.json` joins three later Node field cases to five
 selected attempts, keeping first-GET timeouts separate from mutation failures
 and saved absence observations. Exact expectations and passed reviewed runner

@@ -41,6 +41,14 @@ ledgers. Neither count establishes runnability or absence of other reviews.
 The modern ledger retains unknown source-version, syntax, runtime and
 wire-effects stages; source-form candidates are not runnable programs.
 
+An independent later artifact,
+`new/sources/modern-read-syntax-validation.json`, records parser outcomes for
+the same96IDs without rewriting the source-form ledger:64accepted /
+32Go/Rust deferred. cURL acceptance is shell grammar only; Python/PowerShell
+acceptance is parser-only. Completeness, mock eligibility, safety, runtime,
+request parity and runnability remain unestablished. This syntax stage adds
+no new IDs to the five-ledger source-review union.
+
 The bridge reconciles 282 active objects, 5,879 group-qualified fields,
 254 structures with 1,649 declared but not enumerated members, 283 paths /
 462 method entries, 1,097 supported-object method contexts, and 183 functions

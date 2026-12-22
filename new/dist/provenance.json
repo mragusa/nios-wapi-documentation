@@ -3212,7 +3212,7 @@
     ]
   },
   "generator": {
-    "treeSha256": "4ee22c5a08b2d20f127fd7339b31a7bc6a5dc0f67dfdd910d41b18e020e4f413",
+    "treeSha256": "0b2973495649b33483a2dd2ff47a78fdf0c36c80a600c27a222016d532639dc1",
     "files": [
       {
         "path": "active-copy-selector-review.test.mjs",
@@ -4095,6 +4095,16 @@
         "bytes": 4269
       },
       {
+        "path": "validate-modern-read-syntax.mjs",
+        "sha256": "52a888d7db58202f2d295606a71a6db6135233550f37ccf9df7d38ff3187f4c4",
+        "bytes": 15435
+      },
+      {
+        "path": "validate-modern-read-syntax.test.mjs",
+        "sha256": "3e8c1d9532acf327b24dfc2a3cdf64341e96cc75775f885b3387616611e885f0",
+        "bytes": 9441
+      },
+      {
         "path": "write-browser-qa-record.mjs",
         "sha256": "6eb5f47ff4474436d05477ab9ea79ffde9657acda4099a43429c2abec56ea215",
         "bytes": 4841
@@ -4102,12 +4112,12 @@
     ]
   },
   "configuration": {
-    "treeSha256": "9201ab5692d09dd8eb45ba63014fdfc8e40394fd3ae6f2b7f0eb9aa02a327c18",
+    "treeSha256": "2099c7ac5ba0fe6e7b3c4d9d29b2da08d05609268d9615cbf2172b3dc6ddf0b6",
     "files": [
       {
         "path": "package.json",
-        "sha256": "c5638d023ce11f16a160b5a3386ccf6574d287183a277c930589385b5667ac1f",
-        "bytes": 14337
+        "sha256": "042ff045b71a7ffc3c255396cd4736504ca549a186a5a7fcfe77921759e5bd84",
+        "bytes": 14551
       },
       {
         "path": "eleventy.config.mjs",

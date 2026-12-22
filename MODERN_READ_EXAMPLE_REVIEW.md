@@ -79,3 +79,70 @@ Final evidence:
 The earlier `033816Z` attempt stopped before npm checks because its allowlist
 omitted two intentional parent documentation changes. Its exit 1 is preserved;
 only the documentation classification was corrected before the fresh attempt.
+
+## Independent syntax stage
+
+CP-22-MODERN-READ-SYNTAX-01 advances the same 96 IDs without changing this
+source-form ledger or the original examples. The independent artifact is
+`new/sources/modern-read-syntax-validation.json`. Implementation and focused
+verification and integrated validation passed.
+
+The bounded stage permits non-executing shell grammar parsing for the 16 cURL
+and 16 Bash blocks, Python AST parsing for 16 blocks, and PowerShell parsing
+for 16 blocks. cURL itself must not be invoked; shell grammar acceptance does
+not validate cURL option semantics. Selected code must not be executed,
+imported, evaluated or used to construct shell commands.
+
+The 16 Go and 16 Rust blocks receive explicit deferred dispositions pending
+suitable isolated parser harnesses. This is not a claim that those languages
+or their installed tools lack parsing support. No dependency resolution,
+SDK imports, builds, type checking or example execution is authorized.
+
+Every ID must receive its own accepted/rejected/unavailable/deferred parser
+outcome with source/body bindings and validator identity/version. Standalone
+completeness, mock eligibility, runtime, wire parity and runnability remain
+separate and unestablished. A syntax rejection is a recorded finding, not
+authorization to repair a source or replace placeholders.
+
+Acceptance requires synthetic valid/invalid controls, non-execution sentinels,
+unavailable/deferred/error controls, fixed membership and source-drift checks.
+No raw bodies or parser output containing example text may be persisted.
+Tool/environment drift must be explicit, not silently refreshed.
+
+### Observed parser results
+
+All 64 supported blocks were accepted: 16 cURL shell-grammar checks,
+16 Bash checks, 16 Python AST parses and 16 PowerShell parses.
+No block was rejected or tool-unavailable in this run. The 32 Go/Rust blocks
+remain deferred. Validators were Bash5.3.20, Python3.15.3 and PowerShell7.7.1;
+these results are tied to those versions, not universal language compatibility.
+
+All nine focused tests passed, including valid/invalid syntax controls,
+non-execution write sentinels, tool-unavailable/error controls and source
+bindings. Real syntax artifact generation/check and the source-form ledger
+check passed. A prior test-fixture error (normalized results supplied where
+bound source records were required) remains preserved as a failed run;
+only that fixture was corrected before the successful attempt.
+
+Commands: `npm run test:modern-read-syntax` and
+`npm run check:modern-read-syntax`. The latter rechecks source bindings,
+tool versions and actual parser outcomes; environment drift fails explicitly
+and is not authorization for automatic artifact refresh.
+
+Focused evidence:
+`new/test-results/evidence-inventory/validation/pass45-focused-attempt-20261222T132427Z/`.
+Original failed attempt:
+`new/test-results/evidence-inventory/validation/pass45-focused-attempt-20261222T045005Z/`.
+
+Final integrated suite ran once: 1,439 passed, three skipped, zero failed.
+The syntax artifact check reparsed the supported cohort successfully.
+Provenance generation, full validation and the post-suite sealed-evidence
+check passed without syntax/evidence refresh. All 2,010 protected tracked
+paths matched baseline `e487f6a3`, including the original source-form ledger
+and population artifacts. Both focused attempts remain immutable; the earlier
+failure is not reclassified as a pass. Parent inspected code, results and
+proofs; independent review accepted the pinned-source non-execution boundary.
+
+Final evidence:
+`new/test-results/evidence-inventory/validation/pass45-final-attempt-20261222T133316Z/`.
+These project test totals do not count selected programs as executed.

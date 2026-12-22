@@ -84,6 +84,13 @@ already supported by the existing sanitized registers. No arbitrary evidence
 bodies are parsed or published. This local inventory is not an approved
 portable export or a replacement for restricted retention policy.
 
+Supplemental verification logs require the same restricted file modes as
+private manifests. A later closing audit found six parent-created supplemental
+JSON logs at0644 inside0700 directories; only their modes were tightened
+to0600, with unchanged content hashes. Earlier lane permission proofs describe
+their observed files/time, not logs added afterward. The correction is recorded
+under Pass45 in `checkpoints.md`; it does not restore lost evidence bodies.
+
 The discovered path list is a sealed snapshot. Checking it rehashes its listed
 members; it does not claim that subsequently created files were inventoried.
 Missing/changed members fail verification. Symlinks are enumerated privately
