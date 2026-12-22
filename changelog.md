@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+### CP-06-REPORT-RETENTION-01 — Unique offline diagnostic outputs
+
+- Added a test-only exclusive mode-0600 writer and changed only the two
+  identified cURL/Rust report writer calls/imports; payloads, timing and
+  transport assertions remain unchanged.
+- Focused helper and producer tests passed; historical fixed-name file hashes
+  remained unchanged. Collision, exact payload and permission assertions added.
+- Review identified and resolved a unit-test temp-path portability blocker.
+  Final source: 1,413 passed, three skipped, zero failed; full validation and
+  post-suite sealed-membership verification passed without inventory refresh.
+  Other producers, unavailable old bodies
+  and power-loss/distributed retention guarantees remain outside this fix.
+  No appliance calls, production transport or dependency changes.
+
 ### CP-03-BASELINE-RECON-01 — Consolidated source/evidence accounting
 
 - Added version-scoped population accounting and a sanitized evidence-file

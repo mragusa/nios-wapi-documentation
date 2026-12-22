@@ -95,6 +95,15 @@ later files require a newly reviewed discovery snapshot. This introduces no
 appliance execution, recovery authority, distributed guarantee or authorized
 external retention destination.
 
+For the two diagnostic overwrite sources discovered in the baseline,
+`new/scripts/test-support/unique-diagnostic.mjs` is test-only persistence.
+It accepts an existing caller-owned directory and writes exact caller bytes
+to an exclusive unique name with mode0600. The transport tests retain their
+serialization, write timing and request assertions; the helper supplies no
+mutation retries, cleanup identity, archive rotation or recovery authority.
+Collision failures propagate. Other report producers and distributed/power-loss
+assumptions remain outside this bounded guarantee.
+
 `search-guidance.mjs` exposes the existing regex URL assembly as a pure helper.
 It accepts trusted source object context and encodes the field/operator key and
 pattern while preserving the fixed 2.13.7 template and `_max_results=20`.

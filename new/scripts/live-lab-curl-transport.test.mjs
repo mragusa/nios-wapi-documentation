@@ -8,6 +8,7 @@ import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { createCurlTransport } from "./live-lab-curl-transport.mjs";
 import { runLab } from "./live-validate-lab.mjs";
+import { writeUniqueDiagnostic } from "./test-support/unique-diagnostic.mjs";
 
 const root = "/wapi/v2.14/?_schema=1&_schema_version=2";
 const credential = `fixture-${process.pid}-${Math.random().toString(36).slice(2)}:"\\end`;
@@ -251,7 +252,7 @@ test("curl/Bash shared-client factory authority, readiness, actual TLS wire and 
       evidence.push({language,journalScenario:failureMode,calls});
     }
     await mkdir(evidenceDir,{recursive:true});
-    await writeFile(new URL("evidence.json",evidenceDir),JSON.stringify({executionPaths:"curl and Bash exec curl: same HTTP client",evidence,requests:requests.map(({method,url})=>({method,url}))},null,2));
+    await writeUniqueDiagnostic(evidenceDir,"evidence",JSON.stringify({executionPaths:"curl and Bash exec curl: same HTTP client",evidence,requests:requests.map(({method,url})=>({method,url}))},null,2));
   } finally {
     await Promise.all([...clients].map(client=>client.close()));
     for (const socket of sockets) socket.destroy();

@@ -3212,7 +3212,7 @@
     ]
   },
   "generator": {
-    "treeSha256": "726b19d2a90c0077ddf8137e81d2fc1816611d99b4f100baddc10b1a0a333a9d",
+    "treeSha256": "8998666b1e908b0e451359e01ba6288978e1ba8ef2970664b2b0c2f74d07b66f",
     "files": [
       {
         "path": "active-copy-selector-review.test.mjs",
@@ -3656,8 +3656,8 @@
       },
       {
         "path": "live-lab-curl-transport.test.mjs",
-        "sha256": "438b25f390e315795c4367c6415e6ed53620519f0b9d7f42c2cbf07c02b64d44",
-        "bytes": 15526
+        "sha256": "115a81336acf2b1d4a81fdb7d9c71660322504d228f30e9b458119977c79f0b9",
+        "bytes": 15602
       },
       {
         "path": "live-lab-curl.sh",
@@ -3751,8 +3751,8 @@
       },
       {
         "path": "live-lab-rust-transport.test.mjs",
-        "sha256": "1baa270c7c0fe554090b06722a6928bd16070e76bbb0d357fe09842be324199e",
-        "bytes": 29269
+        "sha256": "c1404628b041034f63ac7c32512bd826481adef3cd3a0d1d881709f4aaa35334",
+        "bytes": 29345
       },
       {
         "path": "live-read-parity/__pycache__/native-python.cpython-315.pyc",
@@ -4035,6 +4035,11 @@
         "bytes": 10450
       },
       {
+        "path": "test-support/unique-diagnostic.mjs",
+        "sha256": "37b05b1db1740af2638518855508a5950a16a56a887942337ba4a2aaf70acf14",
+        "bytes": 553
+      },
+      {
         "path": "topology-rule-baseline.mjs",
         "sha256": "8a7f2d28ce392258b2b3c4eb1560783f374ec076dc7e437e5ebfe180cc0f9ec2",
         "bytes": 1327
@@ -4050,6 +4055,11 @@
         "bytes": 16322
       },
       {
+        "path": "unique-diagnostic.test.mjs",
+        "sha256": "a0e59f4d2de0aed79c88c97e49920518ea071eb3a89b22363ad9a9c9957743aa",
+        "bytes": 2704
+      },
+      {
         "path": "validate-links.mjs",
         "sha256": "ed5f4b491985586a4028223a18fce071277469e2afac927fb83f8585d2a9ea76",
         "bytes": 4269
@@ -4062,12 +4072,12 @@
     ]
   },
   "configuration": {
-    "treeSha256": "fe10c61d90a22b005e005846535cda0f2e2c528a7a5e56a1732c0330781de4da",
+    "treeSha256": "7bacced3c031985e21fb339fd2092f8465a0d55ca60c0473a573d4bcf74363ef",
     "files": [
       {
         "path": "package.json",
-        "sha256": "a680609c214ec9a700c3b4839cc12b63601ed1a05dd4a81f641e3e13863f4cdc",
-        "bytes": 13498
+        "sha256": "802a1b7bdb4424cccff09245114fca96963801eb9a35a519aafc5f6e48d1163e",
+        "bytes": 13618
       },
       {
         "path": "eleventy.config.mjs",

@@ -8,6 +8,7 @@ import https from 'node:https';
 import { spawn, execFileSync } from 'node:child_process';
 import { runLab } from './live-validate-lab.mjs';
 import { withLabWriterLock } from './lab-writer-lock.mjs';
+import { writeUniqueDiagnostic } from './test-support/unique-diagnostic.mjs';
 
 const root = new URL('../test-results/live-lab-rust/', import.meta.url);
 const syntheticCredentialFixture = `noncredential-fixture-${process.pid}`;
@@ -197,7 +198,7 @@ test('actual Rust child strict protocol, TLS, private HTTP envelope, bounds, dea
       const start = Date.now();
       const result = await child(binary, base, { WAPI_ALLOW_INSECURE_TLS: '1' });
       const elapsedMs = Date.now() - start;
-      await writeFile(new URL('trickle-deadline.json', root), JSON.stringify({ elapsedMs, ...result }) + '\n');
+      await writeUniqueDiagnostic(root, 'trickle-deadline', JSON.stringify({ elapsedMs, ...result }) + '\n');
       assert.deepEqual(result, { code: 1, signal: null, stdout: '', stderr: '' });
       assert.ok(elapsedMs >= 14000 && elapsedMs < 17500);
     });

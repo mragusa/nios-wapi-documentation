@@ -42,8 +42,8 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 ## Current dashboard
 
 The older checkpoint metrics below retain their original scope. The latest
-saved full suite is Pass40: 1,412 passed, three skipped, zero failed.
-Its failed post-suite metadata check and reviewed snapshot refresh are recorded
+saved full suite is Pass41: 1,413 passed, three skipped, zero failed.
+The earlier Pass40 failed post-suite metadata check and reviewed refresh are recorded
 under CP-03-BASELINE-RECON-01; source tests were not rerun or weakened.
 The latest saved full-cohort audit is Pass38 at
 `2026-12-21T14:35:20.590Z`: 129 identities absent across35runs, zero
@@ -128,6 +128,7 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-06-ATOMIC-01 | Avoid interrupted in-place JSON replacement | P1 | Committed | Per-file only; locate commit by checkpoint ID | M |
 | CP-06-LOCK-01 | Reject overlapping cooperating CLI batches | P1 | Committed | Global local-output lock; locate commit by checkpoint ID | M |
 | CP-06-POLICY-01 | Establish manifest authority and snapshot limits | P1 | Committed | Documentation and synthetic tests only; locate commit by checkpoint ID | M |
+| CP-06-REPORT-RETENTION-01 | Preserve reports from two offline test producers | P0 | Validated | `d28146b1` baseline; final suite 1,413 passed/3 skipped, validate and sealed-membership check passed; historical reports unchanged, no production/recovery change | M |
 | CP-07 | Validate missing representative CRUD | P1 | In progress | Owned A/AAAA/CNAME/MX/TXT and closed CAA/SRV cases verified; other fields/values/families, service behavior and six-language write parity open | L |
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
@@ -3378,6 +3379,43 @@ The 6,151 preview entries and 26 operational targets are not the active
   `git log -1 --format='%h %s' --grep='verify bounded networkview string-array reads'`.
 
 ## Safety and completion controls
+
+### CP-06-REPORT-RETENTION-01 — Offline diagnostic preservation (Pass41)
+
+- Starting commit `d28146b1`. The completed baseline exposed two test-report
+  overwrite paths; prioritize this bounded integrity repair before another
+  full suite and the next example-review batch.
+- Design review GO: a tiny test-only `writeUniqueDiagnostic` helper writes
+  exclusive per-run mode-0600 files. Preserve serialization, timing, assertions
+  and directory creation in the cURL and Rust transport tests.
+- Historical `evidence.json` / `trickle-deadline.json` files and their existing
+  references remain untouched. No alias, retry, rotation or deletion.
+- Focused acceptance: historical bytes unchanged, distinct outputs retain
+  exact payloads, injected collision fails `EEXIST` without overwrite,
+  permissions are0600; producer integration must preserve transport assertions.
+- Implementation and validation completed. No production/native transport,
+  dependency, inventory-policy or snapshot changes. Only existing loopback
+  test execution is eligible; no appliance requests or ambient credentials.
+- Parent inspected the minimal producer diffs and unchanged historical hashes.
+  The implementation gate found one unit-test portability blocker: a hardcoded
+  workstation temp directory. The portable owned-temp fixture repair passed
+  targeted review; earlier validation logs remain separate.
+- Final portable-source `npm test`: 1,416 tests, 1,413 passed, three skipped,
+  zero failed. Helper and both producer focused tests passed. Provenance
+  generation, full validation and all four artifact checkers passed; the sealed
+  snapshot also passed after the suite without regeneration.
+- Historical report hashes/modes, active private manifest and both archives
+  remain unchanged. The user continuation file remains unchanged and untracked.
+  Each producer created one new unique report in the final run. No other
+  tracked source/schema/lock/runner/native/register/index changes were found.
+- Final evidence:
+  `new/test-results/evidence-inventory/validation/pass41-final-attempt-1797904921358/`.
+  Initial pre-portability-repair evidence remains separate under
+  `pass41-final-attempt-1797887685200/`; it is not substituted for final results.
+  Scoped implementation review GO after repair; parent inspected commands,
+  proofs and producer diffs.
+- This addresses the two observed producers only. Other producers and old
+  unavailable diagnostic bodies remain separate evidence-retention gaps.
 
 ### CP-03-BASELINE-RECON-01 — Consolidated continuation baseline (Pass40)
 

@@ -116,6 +116,14 @@ explicitly authorized. Preserve both manifests and discrepancy hashes, and mark
 earlier body versions unavailable if no permitted copy exists. Do not describe
 manifest archiving as complete evidence retention or erase the failed check.
 
+The two identified cURL/Rust offline test producers now use a tiny test-only
+exclusive per-run diagnostic writer. Historical fixed-name reports remain
+unchanged; new reports use unique names and mode0600, without retries, aliases,
+rotation or deletion. This does not establish that every test producer is
+append-only, preserve already overwritten bodies, or provide transactional
+durability. New files remain outside the sealed snapshot until explicitly
+included by a later reviewed discovery.
+
 Original, overwritten, unrecorded or interrupted physical attempts can remain
 unreconstructable even after all available files are accounted for. Those gaps
 must not be closed by counting filenames, retry labels or advisory event rows.
