@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+### CP-22-MODERN-READ-REVIEW-01 — Modern DNS read-tab source forms
+
+- Added a closed, source-pinned metadata review of 96 tabs on 16 DNS pages,
+  excluding `record:a`; no source/index/extractor changes or example execution.
+- Preserved unknown syntax, completeness, source version, runtime and wire
+  effects. Six source-form candidate labels do not establish runnable programs.
+- Added a third independent ledger to population accounting: 110 distinct
+  reviewed IDs across the three named ledgers, not every repository review.
+- All 12 focused tests passed; final suite ran once with 1,418 passed,
+  three skipped, zero failed. Four artifact checks, full validation and
+  post-suite sealed-membership verification passed without refresh.
+- Preserved the initial pre-suite documentation-allowlist audit failure;
+  the fresh attempt passed with protected source hashes unchanged.
+
 ### CP-06-REPORT-RETENTION-01 — Unique offline diagnostic outputs
 
 - Added a test-only exclusive mode-0600 writer and changed only the two

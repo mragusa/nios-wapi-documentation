@@ -25,6 +25,7 @@ function fixture() {
       examples: { records: [record], stats: { extractedBlocks: 1, blockPopulations: { markdown: 1 } }, scope: { excluded: [] } },
       ea: { stats: { selected: 1 }, inputs: { index: { sha256: "index" } }, records: [{ ...record }] },
       historical: { stats: { selectedBlocks: 0 }, baselineIndex: { sha256: "index" }, entries: [] },
+      modern: { stats: { selected: 0 }, records: [] },
       preview: { version: "2.14", commit: "a".repeat(40), categories: [{ category: "x", expectedObjects: ["thing"] }] },
       historicalSchema: { scope: { liveWapiVersion: "2.14", caseIds: [] },
         denominators: { blockedRootObjectNames: 16 } },
@@ -76,11 +77,42 @@ test("fileop.creategcpuser repeated input user_name preserves occurrences withou
 });
 test("review union supports zero and nonzero overlap without changing stage classifications", () => {
   const { data } = fixture();
-  const run = () => reviewUnion(data.examples.records, data.ea, data.historical, "index");
+  const run = () => reviewUnion(data.examples.records, data.ea, data.historical, data.modern, "index");
   assert.equal(run().intersection, 0);
   data.historical.entries.push({ ...data.examples.records[0] });
   assert.equal(run().intersection, 1);
   assert.equal(run().union.size, 1);
+  data.modern.records.push({ ...data.examples.records[0] });
+  assert.equal(run().modern.size, 1);
+  assert.deepEqual(run().intersections, { eaHistorical: 1, eaModern: 1, historicalModern: 1, allThree: 1 });
+});
+test("three disjoint named ledgers retain independent booleans, counts and unknown eligibility", () => {
+  const { data, sources } = fixture();
+  const base = data.examples.records[0];
+  const historical = { ...base, id: "historical", sourcePopulation: "legacy-html" };
+  const modern = { ...base, id: "modern" };
+  data.examples.records.push(historical, modern, { ...base, id: "not-listed" });
+  data.examples.stats = { extractedBlocks: 4, blockPopulations: { markdown: 3, "legacy-html": 1 } };
+  data.historical.entries = [historical];
+  data.historical.stats.selectedBlocks = 1;
+  data.modern.records = [modern];
+  data.modern.stats.selected = 1;
+  const pop = buildPopulations(data, sources).populations.find(p => p.dimension === "documentation-examples");
+  assert.equal(pop.sourceReviewCounts.ea, 1);
+  assert.equal(pop.sourceReviewCounts.historical, 1);
+  assert.equal(pop.sourceReviewCounts.modern, 1);
+  assert.equal(pop.sourceReviewCounts.hasAnySourceReview, 3);
+  assert.deepEqual(pop.sourceReviewCounts.intersections,
+    { eaHistorical: 0, eaModern: 0, historicalModern: 0, allThree: 0 });
+  assert.deepEqual(pop.sourceReviewCounts.unionByPopulation, { markdown: 2, "legacy-html": 1 });
+  assert.deepEqual(pop.sourceReviewCounts.notInListedReviewsByPopulation, { markdown: 1 });
+  const r = pop.records.find(r => r.originalId === "modern");
+  assert.equal(r.modernFormSourceReview, true);
+  assert.equal(r.eaFormSourceReview, false);
+  assert.equal(r.historicalContextSourceReview, false);
+  assert.equal(pop.globallyUnreviewedCount, null);
+  assert.equal(pop.eligibleForValidationLevels.runnable, null);
+  assert.equal(pop.reviewIsSemanticValidationOrRunnable, false);
 });
 test("duplicate IDs, missing IDs and hash drift fail closed", () => {
   for (const mutation of [
@@ -89,6 +121,10 @@ test("duplicate IDs, missing IDs and hash drift fail closed", () => {
     d => { d.ea.records[0].fileSha256 = "drift"; },
     d => { d.ea.inputs.index.sha256 = "drift"; },
     d => d.ea.records.push({ ...d.ea.records[0] }),
+    d => { d.modern.records = [{ ...d.examples.records[0], sourcePath: "drift" }]; d.modern.stats.selected = 1; },
+    d => { d.modern.records = [{ ...d.examples.records[0], bodySha256: "drift" }]; d.modern.stats.selected = 1; },
+    d => { d.modern.records = [{ ...d.examples.records[0], id: "missing" }]; d.modern.stats.selected = 1; },
+    d => { d.modern.records = [d.examples.records[0], d.examples.records[0]]; d.modern.stats.selected = 2; },
     d => d.objects.push({ ...d.objects[0] }),
     d => { d.search.objects[0].groups.fields.fields[0].id = "wrong"; },
   ]) {
@@ -110,6 +146,7 @@ test("declared totals, exact sets, version and upstream bindings fail closed", (
     d => { d.examples.stats.blockPopulations.markdown = 2; },
     d => { d.ea.stats.selected = 2; },
     d => { d.historical.stats.selectedBlocks = 2; },
+    d => { d.modern.stats.selected = 2; },
     d => { d.search.source.generatedObjects.sha256 = "stale"; },
     d => { delete d.search.stats; },
     d => { d.historicalSchema.scope.liveWapiVersion = "2.13.7"; },

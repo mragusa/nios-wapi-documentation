@@ -26,11 +26,15 @@ that missing population is explicit rather than invented.
 
 Example reviews are joined by stable ID and stage. The EA-form ledger selects
 seven legacy records; the historical-version context ledger selects six other
-legacy records and one modern record. Their intersection is zero and their
-two-ledger union is14. This is not a union of every repository review.
-The EA-form stage still has487legacy/16,438modern records outside its selection;
-481legacy/16,437modern records are absent from both named ledgers. Neither
-count establishes runnability or absence of other semantic/request reviews.
+legacy records and one modern record. The later
+[modern read-tab source-form ledger](MODERN_READ_EXAMPLE_REVIEW.md) selects
+96 other modern records. All three sets are pairwise disjoint; their union
+is 110 (97 modern and 13 legacy), not a union of every repository review.
+The EA-form stage still has 487 legacy / 16,438 modern records outside its
+selection; 481 legacy / 16,341 modern records are absent from the three named
+ledgers. Neither count establishes runnability or absence of other reviews.
+The modern ledger retains unknown source-version, syntax, runtime and
+wire-effects stages; source-form candidates are not runnable programs.
 
 The bridge reconciles 282 active objects, 5,879 group-qualified fields,
 254 structures with 1,649 declared but not enumerated members, 283 paths /

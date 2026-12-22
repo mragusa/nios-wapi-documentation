@@ -42,7 +42,7 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 ## Current dashboard
 
 The older checkpoint metrics below retain their original scope. The latest
-saved full suite is Pass41: 1,413 passed, three skipped, zero failed.
+saved full suite is Pass42: 1,418 passed, three skipped, zero failed.
 The earlier Pass40 failed post-suite metadata check and reviewed refresh are recorded
 under CP-03-BASELINE-RECON-01; source tests were not rerun or weakened.
 The latest saved full-cohort audit is Pass38 at
@@ -128,7 +128,8 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-06-ATOMIC-01 | Avoid interrupted in-place JSON replacement | P1 | Committed | Per-file only; locate commit by checkpoint ID | M |
 | CP-06-LOCK-01 | Reject overlapping cooperating CLI batches | P1 | Committed | Global local-output lock; locate commit by checkpoint ID | M |
 | CP-06-POLICY-01 | Establish manifest authority and snapshot limits | P1 | Committed | Documentation and synthetic tests only; locate commit by checkpoint ID | M |
-| CP-06-REPORT-RETENTION-01 | Preserve reports from two offline test producers | P0 | Validated | `d28146b1` baseline; final suite 1,413 passed/3 skipped, validate and sealed-membership check passed; historical reports unchanged, no production/recovery change | M |
+| CP-06-REPORT-RETENTION-01 | Preserve reports from two offline test producers | P0 | Committed | `165a4113`; final suite 1,413 passed/3 skipped, validate and sealed-membership check passed; historical reports unchanged, no production/recovery change | M |
+| CP-22-MODERN-READ-REVIEW-01 | Review 96 modern DNS read-tab source forms | P1 | Validated | `165a4113` baseline; 12 focused tests, suite 1,418 passed/3 skipped, validate and sealed-membership passed; runtime/syntax/wire unknown, no example execution | M |
 | CP-07 | Validate missing representative CRUD | P1 | In progress | Owned A/AAAA/CNAME/MX/TXT and closed CAA/SRV cases verified; other fields/values/families, service behavior and six-language write parity open | L |
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
@@ -3379,6 +3380,45 @@ The 6,151 preview entries and 26 operational targets are not the active
   `git log -1 --format='%h %s' --grep='verify bounded networkview string-array reads'`.
 
 ## Safety and completion controls
+
+### CP-22-MODERN-READ-REVIEW-01 — Modern DNS read-tab forms (Pass42)
+
+- Starting commit `165a4113`. Read-only source-context review selected 96 tabs
+  on 16 DNS record pages, excluding the prior `record:a` group. Every selected
+  ID stays in the batch; source/page/body/locator drift must fail closed.
+- Add a distinct modern source-form ledger and third named population join;
+  preserve the original index/extractor, pages, historical ledgers and
+  `record:a` recognizer. Parent owns documentation/package/provenance and final
+  verification; one implementation lane owns the ledger and population join.
+- Source inspection found 16 candidates per form across six forms, not syntax
+  or completeness evidence. Source version remains unknown; literal request
+  versions and SDK setup are not wire capture. Ancillary SDK effects remain
+  unassessed. No examples are executed, and no live or restricted gate changes.
+- Tests cover exact membership, frozen hashes and locators, duplicate/
+  missing/unselected IDs, tab labels/order and independent review stages.
+  Implementation and all 12 focused tests passed; both derived artifacts
+  generated/checked successfully. Integrated validation passed. See
+  [Modern read source review](MODERN_READ_EXAMPLE_REVIEW.md).
+- The first final-validation attempt stopped before any npm check or full
+  suite: its protected-file allowlist omitted two intentional parent-owned
+  docs (`LIVE_LAB_COVERAGE.md`, `changelog.md`). The audit's exit 1 and exact
+  mismatches remain under
+  `new/test-results/evidence-inventory/validation/pass42-final-attempt-20261222T033816Z/`.
+  Parent verified the paths and authorized a fresh attempt with the docs
+  correctly classified; protected source hash requirements remain unchanged.
+- Parent inspected the reviewer, fixed source pins, tests, aggregate join and
+  generated ledger. The three named sets are pairwise disjoint: union 110,
+  including 97 modern and 13 legacy records; scoped remainders are
+  16,341 modern / 481 legacy. Global unreviewed remains unknown.
+- Final suite ran once: 1,421 tests, 1,418 passed, three skipped, zero failed.
+  Four artifact checkers, provenance generation and full validation passed.
+  Post-suite sealed-membership check passed without refresh; active manifest,
+  two archives and public evidence summary remained unchanged.
+- All 1,998 protected tracked paths match baseline `165a4113`. The master
+  continuation file remains hash-unchanged and untracked. Parent inspected
+  commands, totals, immutable proofs, implementation and focused tests.
+  Final proof directory/files are0700/0600:
+  `new/test-results/evidence-inventory/validation/pass42-final-attempt-20261222T035031Z/`.
 
 ### CP-06-REPORT-RETENTION-01 — Offline diagnostic preservation (Pass41)
 
