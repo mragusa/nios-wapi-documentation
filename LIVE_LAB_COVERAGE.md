@@ -28,10 +28,13 @@ Example reviews are joined by stable ID and stage. The EA-form ledger selects
 seven legacy records; the historical-version context ledger selects six other
 legacy records and one modern record. The later
 [modern read-tab source-form ledger](MODERN_READ_EXAMPLE_REVIEW.md) selects
-96 other modern records. All three sets are pairwise disjoint; their union
-is 110 (97 modern and 13 legacy), not a union of every repository review.
+96 other modern records. The
+[legacy grid DNS default ledger](LEGACY_DNS_DEFAULT_EXAMPLE_REVIEW.md)
+adds 22 property-default illustrations, not request or response examples.
+All four sets are pairwise disjoint; their union is 132 (97 modern and
+35 legacy), not a union of every repository review.
 The EA-form stage still has 487 legacy / 16,438 modern records outside its
-selection; 481 legacy / 16,341 modern records are absent from the three named
+selection; 459 legacy / 16,341 modern records are absent from the four named
 ledgers. Neither count establishes runnability or absence of other reviews.
 The modern ledger retains unknown source-version, syntax, runtime and
 wire-effects stages; source-form candidates are not runnable programs.

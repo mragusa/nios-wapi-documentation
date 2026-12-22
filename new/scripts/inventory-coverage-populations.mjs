@@ -14,6 +14,7 @@ export const inputs = {
   ea: "new/sources/legacy-ea-example-review.json",
   historical: "new/sources/example-historical-version-review.json",
   modern: "new/sources/modern-read-example-review.json",
+  gridDnsDefaults: "new/sources/legacy-dns-default-review.json",
   preview: "new/sources/wapi-2.14.manifest.json",
   historicalSchema: "LIVE_LAB_CASE_MATRIX.json",
 };
@@ -41,13 +42,14 @@ function countMatches(actual, declared, label) {
   if (!Number.isInteger(declared) || declared < 0 || actual !== declared)
     throw new Error(`Declared count missing or drift: ${label}`);
 }
-export function reviewUnion(examples, ea, historical, modern, indexHash) {
+export function reviewUnion(examples, ea, historical, modern, gridDnsDefaults, indexHash) {
   unique([...examples].map(r => ({ ...r })));
   const index = new Map(examples.map(r => [r.id, r]));
   if (ea.inputs.index.sha256 !== indexHash || historical.baselineIndex.sha256 !== indexHash)
     throw new Error("Review index hash drift");
   const sets = [];
-  for (const entries of [ea.records, historical.entries, modern.records]) {
+  for (const entries of [ea.records, historical.entries, modern.records, gridDnsDefaults.records]) {
+    if (!Array.isArray(entries)) throw new Error("Missing named review records array");
     unique([...entries].map(r => ({ ...r })));
     sets.push(new Set(entries.map(r => {
       const original = index.get(r.id);
@@ -58,17 +60,21 @@ export function reviewUnion(examples, ea, historical, modern, indexHash) {
       return r.id;
     })));
   }
-  const [a, b, c] = sets;
-  return { ea: a, historical: b, modern: c,
+  const [a, b, c, d] = sets;
+  return { ea: a, historical: b, modern: c, gridDnsDefaults: d,
     intersection: [...a].filter(id => b.has(id)).length,
     intersections: { eaHistorical: [...a].filter(id => b.has(id)).length,
       eaModern: [...a].filter(id => c.has(id)).length,
       historicalModern: [...b].filter(id => c.has(id)).length,
-      allThree: [...a].filter(id => b.has(id) && c.has(id)).length },
-    union: new Set([...a, ...b, ...c]) };
+      allThree: [...a].filter(id => b.has(id) && c.has(id)).length,
+      eaGridDnsDefaults: [...a].filter(id => d.has(id)).length,
+      historicalGridDnsDefaults: [...b].filter(id => d.has(id)).length,
+      modernGridDnsDefaults: [...c].filter(id => d.has(id)).length,
+      allFour: [...a].filter(id => b.has(id) && c.has(id) && d.has(id)).length },
+    union: new Set([...a, ...b, ...c, ...d]) };
 }
 export function buildPopulations(data, sources) {
-  const { openapi: api, objects, structures, search, examples, ea, historical, modern, preview, historicalSchema } = data;
+  const { openapi: api, objects, structures, search, examples, ea, historical, modern, gridDnsDefaults, preview, historicalSchema } = data;
   const version = api.info.version;
   if (version !== "2.13.7" || search.version !== version || preview.version !== "2.14" ||
       historicalSchema.scope.liveWapiVersion !== "2.14")
@@ -94,7 +100,8 @@ export function buildPopulations(data, sources) {
   countMatches(ea.records.length, ea.stats?.selected, "EA selected");
   countMatches(historical.entries.length, historical.stats?.selectedBlocks, "historical selected");
   countMatches(modern.records.length, modern.stats?.selected, "modern selected");
-  const reviews = reviewUnion(examples.records, ea, historical, modern, sources.examples.sha256);
+  countMatches(gridDnsDefaults.records.length, gridDnsDefaults.stats?.selected, "grid DNS defaults selected");
+  const reviews = reviewUnion(examples.records, ea, historical, modern, gridDnsDefaults, sources.examples.sha256);
   const populations = [];
   populations.push(population(version, "objects", objects.map(o => ({
     id: identity(version, "object", o.objectName), name: o.objectName,
@@ -208,9 +215,11 @@ export function buildPopulations(data, sources) {
     explicitRequestVersions: r.explicitRequestVersions,
      eaFormSourceReview: reviews.ea.has(r.id), historicalContextSourceReview: reviews.historical.has(r.id),
      modernFormSourceReview: reviews.modern.has(r.id),
+     gridDnsDefaultsSourceReview: reviews.gridDnsDefaults.has(r.id),
      hasAnySourceReview: reviews.union.has(r.id),
-   })), { reviewUnionScope: "Only EA form, historical context and modern form ledgers consumed here; not all repository reviews",
+   })), { reviewUnionScope: "Only EA form, historical context, modern form and grid DNS defaults ledgers consumed here; not all repository reviews",
     sourceReviewCounts: { ea: reviews.ea.size, historical: reviews.historical.size, modern: reviews.modern.size,
+    gridDnsDefaults: reviews.gridDnsDefaults.size,
     intersections: reviews.intersections,
     intersection: reviews.intersection, hasAnySourceReview: reviews.union.size,
     unionByPopulation: examples.records.filter(r => reviews.union.has(r.id)).reduce((a, r) => {
@@ -230,6 +239,12 @@ export function buildPopulations(data, sources) {
     }, {}),
     modernFormStageRemaining: examples.records.filter(r => !reviews.modern.has(r.id)).reduce((a, r) => {
       a[r.sourcePopulation] = (a[r.sourcePopulation] ?? 0) + 1; return a;
+    }, {}),
+    gridDnsDefaultsByPopulation: examples.records.filter(r => reviews.gridDnsDefaults.has(r.id)).reduce((a, r) => {
+      a[r.sourcePopulation] = (a[r.sourcePopulation] ?? 0) + 1; return a;
+    }, {}),
+    gridDnsDefaultsStageRemaining: examples.records.filter(r => !reviews.gridDnsDefaults.has(r.id)).reduce((a, r) => {
+      a[r.sourcePopulation] = (a[r.sourcePopulation] ?? 0) + 1; return a;
     }, {}) }, globallyUnreviewedCount: null,
     reviewIsSemanticValidationOrRunnable: false, exclusions: examples.scope.excluded }));
   populations.push(population(preview.version, "preview-manifest-categories", preview.categories.map(c => ({
@@ -242,7 +257,7 @@ export function buildPopulations(data, sources) {
     blockedRootNames: null, blockedNamesReason: "Tracked matrix establishes count only, not exact names",
     selectedCaseIds: historicalSchema.scope.caseIds, selectedCasesAreCompletePopulation: false,
   }));
-  return { formatVersion: 1, checkpoint: "Pass42", sources, populations,
+  return { formatVersion: 1, checkpoint: "Pass43-CP-22-LEGACY-DNS-DEFAULTS-01", sources, populations,
     limitations: ["Source accounting only; no global coverage percentage or runtime denominator.",
       "Active, preview and historical schema populations are distinct; blocked items are not validated.",
       "No private inputs, live requests, credentials, or example bodies are consumed."] };

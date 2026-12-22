@@ -42,7 +42,7 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 ## Current dashboard
 
 The older checkpoint metrics below retain their original scope. The latest
-saved full suite is Pass42: 1,418 passed, three skipped, zero failed.
+saved full suite is Pass43: 1,424 passed, three skipped, zero failed.
 The earlier Pass40 failed post-suite metadata check and reviewed refresh are recorded
 under CP-03-BASELINE-RECON-01; source tests were not rerun or weakened.
 The latest saved full-cohort audit is Pass38 at
@@ -129,7 +129,8 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-06-LOCK-01 | Reject overlapping cooperating CLI batches | P1 | Committed | Global local-output lock; locate commit by checkpoint ID | M |
 | CP-06-POLICY-01 | Establish manifest authority and snapshot limits | P1 | Committed | Documentation and synthetic tests only; locate commit by checkpoint ID | M |
 | CP-06-REPORT-RETENTION-01 | Preserve reports from two offline test producers | P0 | Committed | `165a4113`; final suite 1,413 passed/3 skipped, validate and sealed-membership check passed; historical reports unchanged, no production/recovery change | M |
-| CP-22-MODERN-READ-REVIEW-01 | Review 96 modern DNS read-tab source forms | P1 | Validated | `165a4113` baseline; 12 focused tests, suite 1,418 passed/3 skipped, validate and sealed-membership passed; runtime/syntax/wire unknown, no example execution | M |
+| CP-22-MODERN-READ-REVIEW-01 | Review 96 modern DNS read-tab source forms | P1 | Committed | `90be5dfe`; 12 focused tests, suite 1,418 passed/3 skipped, validate and sealed-membership passed; runtime/syntax/wire unknown, no example execution | M |
+| CP-22-LEGACY-DNS-DEFAULTS-01 | Review 22 legacy grid DNS default illustrations | P1 | Validated | `90be5dfe` baseline; 14 focused tests, suite 1,424 passed/3 skipped, validate and sealed check passed; no request/response or runtime validation claim | M |
 | CP-07 | Validate missing representative CRUD | P1 | In progress | Owned A/AAAA/CNAME/MX/TXT and closed CAA/SRV cases verified; other fields/values/families, service behavior and six-language write parity open | L |
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
@@ -3380,6 +3381,37 @@ The 6,151 preview entries and 26 operational targets are not the active
   `git log -1 --format='%h %s' --grep='verify bounded networkview string-array reads'`.
 
 ## Safety and completion controls
+
+### CP-22-LEGACY-DNS-DEFAULTS-01 — Legacy DNS defaults (Pass43)
+
+- Starting commit `90be5dfe`. Selected all 22 indexed blocks on the preserved
+  `grid.dns.html` page, rather than padding the batch with unrelated pages.
+  Source-context review identifies property-default illustrations under
+  Fields/Create/default prose, not request or response examples.
+- Source banner establishes documentation version 2.13.7 only. Method,
+  operation target, literal request version and runtime stages remain unknown.
+  Equal body hashes retain separate indexed IDs. No examples are executed.
+- Initial read-only union count omitted the 96-record modern ledger; parent
+  rejected it before implementation. Corrected four-ledger count is 132:
+  97 modern and 35 legacy; scoped remainders 16,341 modern / 459 legacy.
+- One implementation lane owns the closed reviewer/test/ledger and population
+  join/test/artifact. Parent owns docs/package/provenance and final validation.
+  Focused acceptance includes retaining all 96 prior modern records, repeated
+  body identities, exact membership and source/context drift rejection.
+- Implementation and all 14 focused tests passed, including the real
+  four-ledger integration retaining all 96 modern records. Both artifacts
+  generated/checked successfully. Parent inspected the reviewer, static pins,
+  tests and aggregate join. Integrated validation passed; see
+  [Legacy DNS default review](LEGACY_DNS_DEFAULT_EXAMPLE_REVIEW.md).
+- Final suite ran once: 1,427 tests, 1,424 passed, three skipped, zero failed.
+  Five artifact checkers, provenance generation and full validation passed.
+  Post-suite sealed-membership check passed without refresh; private active
+  manifest, two archives and public evidence summary remained unchanged.
+- All 2,001 protected tracked paths match baseline `90be5dfe`; the master
+  continuation file remains hash-unchanged and untracked. Parent inspected
+  command statuses and immutable proofs. No repairs or reruns were needed.
+  Final proof directory/files are0700/0600:
+  `new/test-results/evidence-inventory/validation/pass43-final-attempt-20261222T041712Z/`.
 
 ### CP-22-MODERN-READ-REVIEW-01 — Modern DNS read-tab forms (Pass42)
 

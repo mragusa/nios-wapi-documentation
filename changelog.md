@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### CP-22-LEGACY-DNS-DEFAULTS-01 — Legacy grid DNS default illustrations
+
+- Added a closed metadata-only source/context review of 22 indexed property
+  defaults, preserving repeated-body records as distinct identities.
+- Kept source banner version separate from unknown request method/version,
+  runtime, schema validity and runnability. No examples or operations executed.
+- Added a fourth named ledger; real-join regression retains all 96 modern
+  reviews and verifies 132 distinct IDs. Global unreviewed remains unknown.
+- All 14 focused tests passed. Final suite ran once: 1,424 passed, three
+  skipped, zero failed. Five artifact checks, full validation and post-suite
+  sealed-membership verification passed without refresh or source repair.
+
 ### CP-22-MODERN-READ-REVIEW-01 — Modern DNS read-tab source forms
 
 - Added a closed, source-pinned metadata review of 96 tabs on 16 DNS pages,
