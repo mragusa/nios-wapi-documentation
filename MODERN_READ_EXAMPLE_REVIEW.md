@@ -211,3 +211,56 @@ Focused fixture repair:
 `new/test-results/evidence-inventory/validation/pass46-repair-focused-attempt-20261222T141543Z/`.
 Earlier failed run and diagnostic trials remain preserved; the original
 child exit code was not recorded and is not retrospectively inferred.
+
+## Shell request-construction contract
+
+CP-28-SHELL-READ-CONTRACT-01 targets the32cURL/Bash IDs in this cohort as an
+independent static stage. Planned artifact:
+`new/sources/shell-read-example-contracts.json`. Implementation and focused
+validation and integrated validation passed. No mock execution is authorized.
+
+Read-only review inspected all32exact source bodies and hash bindings.
+The two closed template families share three required connection-variable
+guards, fixed cURL option/header/auth-placeholder tokens and literal HTTPS
+paths/queries. Bash adds strict mode, command substitution and `printf`.
+No selected block authored insecure TLS, explicit method or body flags,
+extra external commands or file redirection in that review.
+
+These observations do not establish cURL CLI semantics, HTTP method/auth/
+TLS behavior, request serialization, schema validity or runnability.
+The contract must recognize only the entire frozen template forms, preserve
+environment placeholders, bind exact IDs/body hashes and compare each of
+the16pairs' command options and URL construction. It is not a general
+shell parser and must reject unknown forms rather than execute them.
+
+A preliminary read-only note alleged a `record-host` query difference.
+Parent inspection of lines2290–2320 confirmed both forms contain
+`ipv4addrs%2Cipv6addrs%2Cname%2Cview`; the allegation was retracted before
+implementation. No source defect or correction is claimed.
+
+The earlier `record:a` contract remains separately scoped and unchanged.
+No new IDs are added to the source-review union. Future mock eligibility
+requires its own reviewed execution/fixture boundary; this static stage
+does not approve selected-code execution or promote parser acceptance.
+
+All32contracts match their whole frozen template and object-context metadata.
+All16pairs have equal literal URLs, once-decoded ordered queries, required
+variables and authored option lists. Five focused tests and real artifact
+generation/check passed, including host-field regression, unsafe-template
+rejection, source/index/object drift and pair mismatches.
+
+Commands: `npm run test:shell-read-contracts` and
+`npm run check:shell-read-contracts`. Focused evidence:
+`new/test-results/evidence-inventory/validation/pass47-focused-attempt-20261222T143745Z/`.
+
+Final suite ran once:1,453passed/three skipped/zero failed. Static contract
+check, provenance generation, full validation and the post-suite sealed
+evidence check passed without refresh. All2,016protected tracked paths matched
+baseline `c7f9a3c5`, including the committed SIGKILL fixture, earlier parser/
+review stages, source/index and population artifacts. Private inventories/
+archives, public evidence and the untracked user master remained unchanged.
+
+Final evidence:
+`new/test-results/evidence-inventory/validation/pass47-final-attempt-20261222T145518Z/`.
+These checks test the contract implementation and metadata; they do not execute
+the selected shell programs or establish real cURL/HTTP behavior.

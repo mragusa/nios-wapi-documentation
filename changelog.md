@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### CP-28-SHELL-READ-CONTRACT-01 — Closed shell source construction
+
+- Added32static cURL/Bash contracts using whole frozen templates, exact
+  URL/query pins and source/index/object bindings. All16pairs match in
+  authored options and URL construction; this is not HTTP/wire parity.
+- Preserved unknown method observation, CLI/auth/TLS semantics, mock
+  eligibility and runnability. No selected code, parser or network executed.
+- Five focused tests passed; final suite ran once:1,453passed/three skipped/
+  zero failed. Static check, full validation and post-suite sealed check
+  passed without refresh; existing source-review/syntax populations unchanged.
+
 ### CP-22-MODERN-GO-SYNTAX-01 — Additive Go parser evidence
 
 - Added a separate32-ID stage:16Go parser-accepted,16Rust deferred pending

@@ -42,8 +42,8 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 ## Current dashboard
 
 The older checkpoint metrics below retain their original scope. The latest
-saved full suite is Pass46's fresh authorized run: 1,448 passed, three skipped,
-zero failed. Its earlier partial crash-test failure and narrow fixture repair
+saved full suite is Pass47: 1,453 passed, three skipped, zero failed.
+Pass46's earlier partial crash-test failure and narrow fixture repair
 remain recorded under CP-22-MODERN-GO-SYNTAX-01.
 The earlier Pass40 failed post-suite metadata check and reviewed refresh are recorded
 under CP-03-BASELINE-RECON-01; source tests were not rerun or weakened.
@@ -135,7 +135,8 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-22-LEGACY-DNS-DEFAULTS-01 | Review 22 legacy grid DNS default illustrations | P1 | Committed | `fda3292c`; 14 focused tests, suite 1,424 passed/3 skipped, validate and sealed check passed; no request/response or runtime validation claim | M |
 | CP-22-LEGACY-RECORD-FORMS-01 | Review 10 legacy DNS-record source forms | P1 | Committed | `e487f6a3`; 15 focused tests, suite 1,430 passed/3 skipped, validate/sealed check passed; unknown request/runtime stages, no examples executed | M |
 | CP-22-MODERN-READ-SYNTAX-01 | Parse selected modern read tabs without execution | P1 | Committed | `605a520c`;64parser-accepted/32GoRust deferred, suite1,439 passed/3skipped, validate/sealed check passed; completeness/mock/runnable unestablished | M |
-| CP-22-MODERN-GO-SYNTAX-01 | Add Go parser outcomes for deferred read tabs | P1 | Validated | Initial failure retained; narrow fixture repair15tests passed. Fresh suite1,448passed/3skipped, validate/sealed check passed; Go16accepted, joined80/16, production store unchanged | M |
+| CP-22-MODERN-GO-SYNTAX-01 | Add Go parser outcomes for deferred read tabs | P1 | Committed | `c7f9a3c5`; initial failure retained, fixture15tests passed; fresh suite1,448passed/3skipped, validate/sealed check passed; joined80/16, production store unchanged | M |
+| CP-28-SHELL-READ-CONTRACT-01 | Bind32shell source-construction contracts | P1 | Validated | `c7f9a3c5` baseline;32contracts/16source-equivalent pairs, suite1,453passed/3skipped, validate/sealed check passed; no CLI/wire/mock execution claim | M |
 | CP-07 | Validate missing representative CRUD | P1 | In progress | Owned A/AAAA/CNAME/MX/TXT and closed CAA/SRV cases verified; other fields/values/families, service behavior and six-language write parity open | L |
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
@@ -3386,6 +3387,42 @@ The 6,151 preview entries and 26 operational targets are not the active
   `git log -1 --format='%h %s' --grep='verify bounded networkview string-array reads'`.
 
 ## Safety and completion controls
+
+### CP-28-SHELL-READ-CONTRACT-01 — Static shell construction (Pass47)
+
+- Starting commit `c7f9a3c5`. Advance32cURL/Bash read examples with exact
+  source-construction contracts before considering a mock harness.
+  Source review covered all32body/page hashes, not a representative sample.
+- Only two entire frozen template forms may be recognized. Bind required
+  variable guards, fixed option/header/auth-placeholder tokens, HTTPS
+  path/query literals and sixteen pair relationships. Unknown shapes fail
+  closed. No selected code, cURL invocation or other examples are executed.
+- Preliminary `record-host` mismatch report was retracted; parent directly
+  verified matching URL fields at lines2290–2320. Regression must retain
+  both IPv4/IPv6 fields and one-pass query decoding, without alleging a defect.
+- This adds no source-review IDs and does not establish CLI semantics,
+  HTTP/wire/auth/TLS behavior, schema validity or runnability. Keep method
+  intent separate from unobserved wire method, and mock eligibility unknown.
+- One lane owns reviewer/test/artifact; parent owns docs/package/provenance/
+  final validation. Original `record:a` recognizer, sources/index, review
+  ledgers, populations and earlier syntax stages remain unchanged.
+  Implementation and all five focused tests passed. Real artifact generation/
+  check passed for32contracts/16equivalent source-construction pairs, including
+  host IPv4/IPv6 fields and one-pass ordered-query decoding. Parent inspected
+  complete logic, fixed pins, tests, artifact and command evidence.
+  Integrated validation passed; see
+  [Modern read review](MODERN_READ_EXAMPLE_REVIEW.md).
+- Final suite ran once:1,456tests /1,453passed /zero failed /three skipped.
+  Static contract check, provenance generation, full validation and post-suite
+  sealed-membership check passed without refresh. No failures, repairs or
+  reruns were needed.
+- All2,016protected tracked paths match `c7f9a3c5`, including the committed
+  SIGKILL fixture, old parser/source-review/population artifacts and original
+  source/index/production/locks. User master, active private inventory,
+  archives and public evidence remain unchanged. Parent inspected commands,
+  totals, immutable proofs and implementation.
+  Final evidence directory/files are0700/0600:
+  `new/test-results/evidence-inventory/validation/pass47-final-attempt-20261222T145518Z/`.
 
 ### CP-22-MODERN-GO-SYNTAX-01 — Additive Go parser evidence (Pass46)
 

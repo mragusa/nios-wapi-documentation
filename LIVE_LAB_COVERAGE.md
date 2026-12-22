@@ -56,6 +56,14 @@ hash-bound historical results, not rerun. The original64/32snapshot remains
 unchanged. Neither stage establishes compilation, completeness, mock
 eligibility, execution or runnability.
 
+`new/sources/shell-read-example-contracts.json` adds a pure static stage for
+32cURL/Bash IDs: all16pairs match in complete authored template options and
+URL/query construction. Source-documentation version remains unknown,
+literal request version2.13.7 is separate, and GET is authored intent only.
+No selected program/parser/mock/HTTP request is executed by this stage;
+wire method, authentication/TLS behavior, schema validity and runnability
+remain unestablished. The142-ID source-review union is unchanged.
+
 The bridge reconciles 282 active objects, 5,879 group-qualified fields,
 254 structures with 1,649 declared but not enumerated members, 283 paths /
 462 method entries, 1,097 supported-object method contexts, and 183 functions
