@@ -31,10 +31,12 @@ legacy records and one modern record. The later
 96 other modern records. The
 [legacy grid DNS default ledger](LEGACY_DNS_DEFAULT_EXAMPLE_REVIEW.md)
 adds 22 property-default illustrations, not request or response examples.
-All four sets are pairwise disjoint; their union is 132 (97 modern and
-35 legacy), not a union of every repository review.
+The [legacy record-form ledger](LEGACY_RECORD_EXAMPLE_REVIEW.md) adds six
+insertion fragments and four property-default illustrations. All five sets
+are pairwise disjoint; their union is 142 (97 modern and 45 legacy),
+not a union of every repository review.
 The EA-form stage still has 487 legacy / 16,438 modern records outside its
-selection; 459 legacy / 16,341 modern records are absent from the four named
+selection; 449 legacy / 16,341 modern records are absent from the five named
 ledgers. Neither count establishes runnability or absence of other reviews.
 The modern ledger retains unknown source-version, syntax, runtime and
 wire-effects stages; source-form candidates are not runnable programs.

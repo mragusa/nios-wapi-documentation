@@ -3212,7 +3212,7 @@
     ]
   },
   "generator": {
-    "treeSha256": "34679284168b13ce140f0bddbdd94a98e4bf3cc720b2076a6d0ab2d88dc58880",
+    "treeSha256": "4ee22c5a08b2d20f127fd7339b31a7bc6a5dc0f67dfdd910d41b18e020e4f413",
     "files": [
       {
         "path": "active-copy-selector-review.test.mjs",
@@ -3556,13 +3556,13 @@
       },
       {
         "path": "inventory-coverage-populations.mjs",
-        "sha256": "978420005c1ee91c09e5208ceb8fe087295f1dac8411f46500185c470998f362",
-        "bytes": 18925
+        "sha256": "277f8cc4ede28f0e75bc78b4cf00a084ae208c28dcdaf6ac684edc7910778ba8",
+        "bytes": 20046
       },
       {
         "path": "inventory-coverage-populations.test.mjs",
-        "sha256": "4aa16d165b68694cc62ddf201144acf2e7a354ffec90560d9ce18e2cf390bef0",
-        "bytes": 13996
+        "sha256": "14dc40f135ff9d90441f129f0eba5c1e84b696f8052c9ef1e14d80481d14c7b5",
+        "bytes": 18111
       },
       {
         "path": "inventory-documentation-examples.mjs",
@@ -3955,6 +3955,16 @@
         "bytes": 5991
       },
       {
+        "path": "review-legacy-record-examples.mjs",
+        "sha256": "e3ce0c089c5c557ec4f45fee0e46738472dc15b6b078652c19cfd36192b2d76a",
+        "bytes": 21538
+      },
+      {
+        "path": "review-legacy-record-examples.test.mjs",
+        "sha256": "35efd10123abfe1b7dc710b9d0bc06e4c6e8e40b14eb415532dc41967f319b27",
+        "bytes": 6832
+      },
+      {
         "path": "review-manual-enum-source.mjs",
         "sha256": "351cdbba8542c019f6fe342633260fb9be747bca48185c34eb7c36f0bb14377a",
         "bytes": 10848
@@ -4092,12 +4102,12 @@
     ]
   },
   "configuration": {
-    "treeSha256": "deb95004843d314a77dcda79bc18dbd60f47749d4a9e9eac2b46440cac2a7fa7",
+    "treeSha256": "9201ab5692d09dd8eb45ba63014fdfc8e40394fd3ae6f2b7f0eb9aa02a327c18",
     "files": [
       {
         "path": "package.json",
-        "sha256": "7ade7069af0ebf06a649db717f1d72a703d97be11eb63ca47965ed8480509d2f",
-        "bytes": 14089
+        "sha256": "c5638d023ce11f16a160b5a3386ccf6574d287183a277c930589385b5667ac1f",
+        "bytes": 14337
       },
       {
         "path": "eleventy.config.mjs",

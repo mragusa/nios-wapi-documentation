@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### CP-22-LEGACY-RECORD-FORMS-01 — Legacy DNS-record source forms
+
+- Added a closed ten-record/five-page metadata review: six insertion/object-
+  function fragments and four defaults. Preserved authored caveats without
+  claiming invalidity, runtime acceptance or complete requests.
+- Fifth named ledger retains all prior memberships; scoped union is 142,
+  not every repository review. Original sources/index/ledgers unchanged.
+- All 15 focused tests passed. Final suite ran once: 1,430 passed, three
+  skipped, zero failed. Six artifact checks, full validation and post-suite
+  sealed verification passed without refresh; no examples executed.
+
 ### CP-22-LEGACY-DNS-DEFAULTS-01 — Legacy grid DNS default illustrations
 
 - Added a closed metadata-only source/context review of 22 indexed property

@@ -42,7 +42,7 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 ## Current dashboard
 
 The older checkpoint metrics below retain their original scope. The latest
-saved full suite is Pass43: 1,424 passed, three skipped, zero failed.
+saved full suite is Pass44: 1,430 passed, three skipped, zero failed.
 The earlier Pass40 failed post-suite metadata check and reviewed refresh are recorded
 under CP-03-BASELINE-RECON-01; source tests were not rerun or weakened.
 The latest saved full-cohort audit is Pass38 at
@@ -130,7 +130,8 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-06-POLICY-01 | Establish manifest authority and snapshot limits | P1 | Committed | Documentation and synthetic tests only; locate commit by checkpoint ID | M |
 | CP-06-REPORT-RETENTION-01 | Preserve reports from two offline test producers | P0 | Committed | `165a4113`; final suite 1,413 passed/3 skipped, validate and sealed-membership check passed; historical reports unchanged, no production/recovery change | M |
 | CP-22-MODERN-READ-REVIEW-01 | Review 96 modern DNS read-tab source forms | P1 | Committed | `90be5dfe`; 12 focused tests, suite 1,418 passed/3 skipped, validate and sealed-membership passed; runtime/syntax/wire unknown, no example execution | M |
-| CP-22-LEGACY-DNS-DEFAULTS-01 | Review 22 legacy grid DNS default illustrations | P1 | Validated | `90be5dfe` baseline; 14 focused tests, suite 1,424 passed/3 skipped, validate and sealed check passed; no request/response or runtime validation claim | M |
+| CP-22-LEGACY-DNS-DEFAULTS-01 | Review 22 legacy grid DNS default illustrations | P1 | Committed | `fda3292c`; 14 focused tests, suite 1,424 passed/3 skipped, validate and sealed check passed; no request/response or runtime validation claim | M |
+| CP-22-LEGACY-RECORD-FORMS-01 | Review 10 legacy DNS-record source forms | P1 | Validated | `fda3292c` baseline; 15 focused tests, suite 1,430 passed/3 skipped, validate/sealed check passed; unknown request/runtime stages, no examples executed | M |
 | CP-07 | Validate missing representative CRUD | P1 | In progress | Owned A/AAAA/CNAME/MX/TXT and closed CAA/SRV cases verified; other fields/values/families, service behavior and six-language write parity open | L |
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
@@ -3381,6 +3382,40 @@ The 6,151 preview entries and 26 operational targets are not the active
   `git log -1 --format='%h %s' --grep='verify bounded networkview string-array reads'`.
 
 ## Safety and completion controls
+
+### CP-22-LEGACY-RECORD-FORMS-01 — Legacy record forms (Pass44)
+
+- Starting commit `fda3292c`. Read-only source-context review selected 10
+  unused indexed blocks across five legacy DNS-record pages: six insertion/
+  object-function fragments and four property-default illustrations.
+- Source banners establish documentation version 2.13.7 only. Fragment caveats
+  do not prove invalidity; Create/default prose does not establish HTTP POST.
+  Method, operation target, request version, runtime and runnability remain
+  unverified. Repeated bodies retain distinct IDs.
+- Add a fifth independent named ledger; proposed union 142 (97 modern /
+  45 legacy), retaining all 96 modern reviews and all existing stages.
+  No source/index/extractor/old-ledger changes or example execution.
+- One implementation lane owns reviewer/test/ledger and population join/test/
+  artifact. Parent owns docs/package/provenance and final validation.
+  Implementation and all 15 focused tests passed, including the real
+  five-ledger join retaining the prior 132 reviewed IDs. Both derived artifacts
+  generated/checked successfully. Parent inspected reviewer/pins/tests and
+  aggregate join. Integrated validation passed; see
+  [Legacy record source review](LEGACY_RECORD_EXAMPLE_REVIEW.md).
+- Final suite ran once: 1,433 tests, 1,430 passed, three skipped, zero failed.
+  Six artifact checkers, provenance generation, full validation and the
+  post-suite sealed-membership check passed without refresh.
+- All 2,004 protected tracked paths match `fda3292c`. Old reviewers/ledgers,
+  sources/index, production runners/transports and locks remain unchanged.
+  Master continuation file remains hash-unchanged/untracked; private active
+  manifest, two archives and public evidence summary are unchanged.
+  No failures, source repairs or reruns were needed.
+  Final evidence directory/files are0700/0600:
+  `new/test-results/evidence-inventory/validation/pass44-final-attempt-20261222T043611Z/`.
+- Next-stage planning follows the master roadmap: assess safe non-executing
+  syntax validators for the committed 96 modern tabs, keeping syntax,
+  standalone completeness and mock eligibility independent. Do not expand
+  this completed source-form cohort or repeat already validated SDK fixtures.
 
 ### CP-22-LEGACY-DNS-DEFAULTS-01 — Legacy DNS defaults (Pass43)
 

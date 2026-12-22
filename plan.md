@@ -99,8 +99,14 @@ The baseline exposed two local test producers that overwrite diagnostic files.
 Prioritize a bounded offline report-preservation checkpoint before another full
 suite, retaining the original paths/evidence and unchanged request assertions.
 This follows the evidence-integrity priority rather than masking snapshot drift.
-The next classified-example candidate remains96read tabs across16DNS pages,
-excluding the already reviewed `record:a` group.
+The 96 read tabs across 16 DNS pages were source-form reviewed in
+`90be5dfe`, excluding the separately reviewed `record:a` group. After the
+current legacy-record checkpoint, advance that committed cohort toward
+stable-ID-linked syntax and standalone-completeness evidence rather than
+repeating classification. First confirm available non-executing validators;
+unsupported languages remain unknown. Mock eligibility, request parity and
+runtime remain separate stages. Do not execute extracted programs or SDK
+imports, fetch dependencies, or expand live scope to obtain syntax results.
 
 Parallel research may proceed while schema approval is pending. Writers must
 have non-overlapping file scopes; an integration owner serializes shared

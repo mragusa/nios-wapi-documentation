@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { buildPopulations, generate, identity, reviewUnion } from "./inventory-coverage-populations.mjs";
 import { generate as generateDnsDefaults } from "./review-legacy-dns-defaults.mjs";
+import { generate as generateRecordForms } from "./review-legacy-record-examples.mjs";
 
 function fixture() {
   const record = { id: "old-id", sourcePath: "a", fileSha256: "file", bodySha256: "body",
@@ -29,6 +30,7 @@ function fixture() {
       historical: { stats: { selectedBlocks: 0 }, baselineIndex: { sha256: "index" }, entries: [] },
       modern: { stats: { selected: 0 }, records: [] },
       gridDnsDefaults: { stats: { selected: 0 }, records: [] },
+      recordForms: { stats: { selected: 0 }, records: [] },
       preview: { version: "2.14", commit: "a".repeat(40), categories: [{ category: "x", expectedObjects: ["thing"] }] },
       historicalSchema: { scope: { liveWapiVersion: "2.14", caseIds: [] },
         denominators: { blockedRootObjectNames: 16 } },
@@ -80,7 +82,7 @@ test("fileop.creategcpuser repeated input user_name preserves occurrences withou
 });
 test("review union supports zero and nonzero overlap without changing stage classifications", () => {
   const { data } = fixture();
-  const run = () => reviewUnion(data.examples.records, data.ea, data.historical, data.modern, data.gridDnsDefaults, "index");
+  const run = () => reviewUnion(data.examples.records, data.ea, data.historical, data.modern, data.gridDnsDefaults, data.recordForms, "index");
   assert.equal(run().intersection, 0);
   data.historical.entries.push({ ...data.examples.records[0] });
   assert.equal(run().intersection, 1);
@@ -88,15 +90,21 @@ test("review union supports zero and nonzero overlap without changing stage clas
   data.modern.records.push({ ...data.examples.records[0] });
   assert.equal(run().modern.size, 1);
   assert.deepEqual(run().intersections, { eaHistorical: 1, eaModern: 1, historicalModern: 1, allThree: 1,
-    eaGridDnsDefaults: 0, historicalGridDnsDefaults: 0, modernGridDnsDefaults: 0, allFour: 0 });
+    eaGridDnsDefaults: 0, historicalGridDnsDefaults: 0, modernGridDnsDefaults: 0, allFour: 0,
+    eaRecordForms: 0, historicalRecordForms: 0, modernRecordForms: 0, gridDnsDefaultsRecordForms: 0, allFive: 0 });
   data.gridDnsDefaults.records.push({ ...data.examples.records[0] });
   assert.equal(run().gridDnsDefaults.size, 1);
   assert.equal(run().intersections.allFour, 1);
   assert.equal(run().intersections.eaGridDnsDefaults, 1);
   assert.equal(run().intersections.historicalGridDnsDefaults, 1);
   assert.equal(run().intersections.modernGridDnsDefaults, 1);
+  data.recordForms.records.push({ ...data.examples.records[0] });
+  assert.equal(run().recordForms.size, 1);
+  assert.equal(run().union.size, 1);
+  for (const key of ["eaRecordForms", "historicalRecordForms", "modernRecordForms", "gridDnsDefaultsRecordForms", "allFive"])
+    assert.equal(run().intersections[key], 1);
 });
-test("four disjoint named ledgers retain independent booleans, counts and unknown eligibility", () => {
+test("five disjoint named ledgers retain independent booleans, counts and unknown eligibility", () => {
   const { data, sources } = fixture();
   const base = data.examples.records[0];
   const historical = { ...base, id: "historical", sourcePopulation: "legacy-html" };
@@ -114,7 +122,8 @@ test("four disjoint named ledgers retain independent booleans, counts and unknow
   assert.equal(pop.sourceReviewCounts.hasAnySourceReview, 3);
   assert.deepEqual(pop.sourceReviewCounts.intersections,
     { eaHistorical: 0, eaModern: 0, historicalModern: 0, allThree: 0,
-      eaGridDnsDefaults: 0, historicalGridDnsDefaults: 0, modernGridDnsDefaults: 0, allFour: 0 });
+      eaGridDnsDefaults: 0, historicalGridDnsDefaults: 0, modernGridDnsDefaults: 0, allFour: 0,
+      eaRecordForms: 0, historicalRecordForms: 0, modernRecordForms: 0, gridDnsDefaultsRecordForms: 0, allFive: 0 });
   assert.deepEqual(pop.sourceReviewCounts.unionByPopulation, { markdown: 2, "legacy-html": 1 });
   assert.deepEqual(pop.sourceReviewCounts.notInListedReviewsByPopulation, { markdown: 1 });
   const r = pop.records.find(r => r.originalId === "modern");
@@ -140,12 +149,30 @@ test("four disjoint named ledgers retain independent booleans, counts and unknow
   assert.equal(d.eaFormSourceReview, false);
   assert.equal(d.historicalContextSourceReview, false);
   assert.equal(four.eligibleForValidationLevels.runnable, null);
+  const record = { ...base, id: "record-form", sourcePopulation: "legacy-html" };
+  data.examples.records.push(record);
+  data.examples.stats.extractedBlocks++;
+  data.examples.stats.blockPopulations["legacy-html"]++;
+  data.recordForms.records = [record];
+  data.recordForms.stats.selected = 1;
+  const five = buildPopulations(data, sources).populations.find(p => p.dimension === "documentation-examples");
+  assert.equal(five.sourceReviewCounts.hasAnySourceReview, 5);
+  for (const name of ["ea", "historical", "modern", "gridDnsDefaults", "recordForms"])
+    assert.equal(five.sourceReviewCounts[name], 1);
+  assert.ok(Object.values(five.sourceReviewCounts.intersections).every(n => n === 0));
+  const e = five.records.find(r => r.originalId === "record-form");
+  assert.equal(e.recordFormsSourceReview, true);
+  for (const flag of ["eaFormSourceReview", "historicalContextSourceReview", "modernFormSourceReview", "gridDnsDefaultsSourceReview"])
+    assert.equal(e[flag], false);
+  assert.equal(five.globallyUnreviewedCount, null);
+  assert.equal(five.eligibleForValidationLevels.runnable, null);
 });
 test("real four-ledger integration retains all 96 modern reviews and the exact 132 union", async () => {
   const defaults = await generateDnsDefaults();
   const result = await generate(relative => relative === "new/sources/legacy-dns-default-review.json"
     ? Buffer.from(JSON.stringify(defaults))
-    : fs.readFile(new URL("../../" + relative, import.meta.url)));
+    : relative === "new/sources/legacy-record-example-review.json" ? Buffer.from(JSON.stringify({ stats: { selected: 0 }, records: [] }))
+      : fs.readFile(new URL("../../" + relative, import.meta.url)));
   const pop = result.populations.find(p => p.dimension === "documentation-examples");
   const c = pop.sourceReviewCounts;
   assert.equal(c.ea, 7);
@@ -160,6 +187,25 @@ test("real four-ledger integration retains all 96 modern reviews and the exact 1
   assert.equal(pop.records.filter(r => r.gridDnsDefaultsSourceReview).length, 22);
   assert.equal(pop.globallyUnreviewedCount, null);
   assert.equal(pop.reviewIsSemanticValidationOrRunnable, false);
+});
+test("real five-ledger integration retains 7/7/96/22 plus ten record forms and exact 142 union", async () => {
+  const recordForms = await generateRecordForms();
+  const result = await generate(relative => relative === "new/sources/legacy-record-example-review.json"
+    ? Buffer.from(JSON.stringify(recordForms)) : fs.readFile(new URL("../../" + relative, import.meta.url)));
+  const pop = result.populations.find(p => p.dimension === "documentation-examples");
+  const c = pop.sourceReviewCounts;
+  for (const [name, count] of Object.entries({ ea: 7, historical: 7, modern: 96, gridDnsDefaults: 22, recordForms: 10 }))
+    assert.equal(c[name], count);
+  assert.equal(c.hasAnySourceReview, 142);
+  assert.deepEqual(c.unionByPopulation, { markdown: 97, "legacy-html": 45 });
+  assert.deepEqual(c.notInListedReviewsByPopulation, { markdown: 16341, "legacy-html": 449 });
+  assert.ok(Object.values(c.intersections).every(n => n === 0));
+  assert.equal(pop.records.filter(r => r.modernFormSourceReview).length, 96);
+  assert.equal(pop.records.filter(r => r.gridDnsDefaultsSourceReview).length, 22);
+  assert.equal(pop.records.filter(r => r.recordFormsSourceReview).length, 10);
+  assert.deepEqual(recordForms.stats.forms, { "insertion-object-function-fragment": 6, "property-default-illustration": 4 });
+  assert.equal(pop.globallyUnreviewedCount, null);
+  assert.equal(pop.eligibleForValidationLevels.runnable, null);
 });
 test("duplicate IDs, missing IDs and hash drift fail closed", () => {
   for (const mutation of [
@@ -176,6 +222,13 @@ test("duplicate IDs, missing IDs and hash drift fail closed", () => {
     d => { delete d.modern.records; },
     d => { delete d.gridDnsDefaults; },
     d => { delete d.gridDnsDefaults.records; },
+    d => { delete d.recordForms; },
+    d => { delete d.recordForms.records; },
+    d => { d.recordForms.records = [{ ...d.examples.records[0], fileSha256: "drift" }]; d.recordForms.stats.selected = 1; },
+    d => { d.recordForms.records = [{ ...d.examples.records[0], bodySha256: "drift" }]; d.recordForms.stats.selected = 1; },
+    d => { d.recordForms.records = [{ ...d.examples.records[0], sourcePath: "drift" }]; d.recordForms.stats.selected = 1; },
+    d => { d.recordForms.records = [{ ...d.examples.records[0], id: "missing" }]; d.recordForms.stats.selected = 1; },
+    d => { d.recordForms.records = [d.examples.records[0], d.examples.records[0]]; d.recordForms.stats.selected = 2; },
     d => { d.gridDnsDefaults.records = [{ ...d.examples.records[0], fileSha256: "drift" }]; d.gridDnsDefaults.stats.selected = 1; },
     d => { d.gridDnsDefaults.records = [{ ...d.examples.records[0], bodySha256: "drift" }]; d.gridDnsDefaults.stats.selected = 1; },
     d => { d.gridDnsDefaults.records = [{ ...d.examples.records[0], sourcePath: "drift" }]; d.gridDnsDefaults.stats.selected = 1; },
@@ -204,6 +257,7 @@ test("declared totals, exact sets, version and upstream bindings fail closed", (
     d => { d.historical.stats.selectedBlocks = 2; },
     d => { d.modern.stats.selected = 2; },
     d => { d.gridDnsDefaults.stats.selected = 2; },
+    d => { d.recordForms.stats.selected = 2; },
     d => { d.search.source.generatedObjects.sha256 = "stale"; },
     d => { delete d.search.stats; },
     d => { d.historicalSchema.scope.liveWapiVersion = "2.13.7"; },
