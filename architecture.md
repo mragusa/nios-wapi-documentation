@@ -86,6 +86,17 @@ availability or outcome drift; it never refreshes evidence automatically.
 The accepted boundary is pinned-source parsing, not an arbitrary-source
 sandbox or distributed security guarantee. Mock eligibility remains separate.
 
+The later shell CLI mock stage is distinct from those non-executing parsers.
+It validates all32source/template/URL pins before any subprocess, then sends
+the exact retained source strings through trusted Bash with a private PATH
+containing only a generated trusted curl shim. Synthetic credentials, fixed
+scenario/config paths and bounded owned process groups are mandatory.
+This is whole-program allowlisting, not a generic PATH sandbox or real HTTP
+requestor. Fixture mocks do not establish API/TLS/authentication behavior.
+`ownedGroupCleanup` denotes child/stdio closure and group signaling (or
+`ESRCH`), not independently observed reaping of arbitrary descendants.
+Prior source/parser/contract artifacts remain unchanged.
+
 `LIVE_LAB_FIELD_ATTEMPTS.json` joins three later Node field cases to five
 selected attempts, keeping first-GET timeouts separate from mutation failures
 and saved absence observations. Exact expectations and passed reviewed runner

@@ -64,6 +64,16 @@ No selected program/parser/mock/HTTP request is executed by this stage;
 wire method, authentication/TLS behavior, schema validity and runnability
 remain unestablished. The142-ID source-review union is unchanged.
 
+`new/sources/shell-read-cli-mock-validation.json` adds source-executed,
+whole-template-allowlisted CLI-shim observations for32shell IDs. All192fixed
+scenarios passed per complete invocation, with96exact-argument shim calls
+and96zero-call guard cases. This uses a trusted fake curl and synthetic
+variables only, not actual curl/HTTP/TLS/SDK/appliance behavior. Eligibility
+is established only for this fixture, not live execution or general
+runnability. `ownedGroupCleanup` means child/stdio closure plus group
+signaling or `ESRCH`, not independently observed reaping of all descendants.
+The source-review union and earlier stage snapshots remain unchanged.
+
 The bridge reconciles 282 active objects, 5,879 group-qualified fields,
 254 structures with 1,649 declared but not enumerated members, 283 paths /
 462 method entries, 1,097 supported-object method contexts, and 183 functions

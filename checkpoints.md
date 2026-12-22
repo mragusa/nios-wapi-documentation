@@ -42,7 +42,9 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 ## Current dashboard
 
 The older checkpoint metrics below retain their original scope. The latest
-saved full suite is Pass47: 1,453 passed, three skipped, zero failed.
+saved full suite is Pass48: 1,460 passed, three skipped, zero failed, before
+a semantics-neutral metadata-key quotation fix. Final focused192-case
+revalidation/full validation/sealed check passed; full suite was not rerun.
 Pass46's earlier partial crash-test failure and narrow fixture repair
 remain recorded under CP-22-MODERN-GO-SYNTAX-01.
 The earlier Pass40 failed post-suite metadata check and reviewed refresh are recorded
@@ -136,7 +138,8 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-22-LEGACY-RECORD-FORMS-01 | Review 10 legacy DNS-record source forms | P1 | Committed | `e487f6a3`; 15 focused tests, suite 1,430 passed/3 skipped, validate/sealed check passed; unknown request/runtime stages, no examples executed | M |
 | CP-22-MODERN-READ-SYNTAX-01 | Parse selected modern read tabs without execution | P1 | Committed | `605a520c`;64parser-accepted/32GoRust deferred, suite1,439 passed/3skipped, validate/sealed check passed; completeness/mock/runnable unestablished | M |
 | CP-22-MODERN-GO-SYNTAX-01 | Add Go parser outcomes for deferred read tabs | P1 | Committed | `c7f9a3c5`; initial failure retained, fixture15tests passed; fresh suite1,448passed/3skipped, validate/sealed check passed; joined80/16, production store unchanged | M |
-| CP-28-SHELL-READ-CONTRACT-01 | Bind32shell source-construction contracts | P1 | Validated | `c7f9a3c5` baseline;32contracts/16source-equivalent pairs, suite1,453passed/3skipped, validate/sealed check passed; no CLI/wire/mock execution claim | M |
+| CP-28-SHELL-READ-CONTRACT-01 | Bind32shell source-construction contracts | P1 | Committed | `29621407`;32contracts/16source-equivalent pairs, suite1,453passed/3skipped, validate/sealed check passed; no CLI/wire/mock execution claim | M |
+| CP-28-SHELL-CLI-MOCK-01 | Exercise32pinned shell forms with a synthetic CLI shim | P1 | Validated |192fixture cases, suite1,460passed/3skipped before neutral key quotation; final focused/192cases/validate/sealed passed, no suite rerun. Scanner unchanged; old failure retained | M |
 | CP-07 | Validate missing representative CRUD | P1 | In progress | Owned A/AAAA/CNAME/MX/TXT and closed CAA/SRV cases verified; other fields/values/families, service behavior and six-language write parity open | L |
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
@@ -3387,6 +3390,63 @@ The 6,151 preview entries and 26 operational targets are not the active
   `git log -1 --format='%h %s' --grep='verify bounded networkview string-array reads'`.
 
 ## Safety and completion controls
+
+### CP-28-SHELL-CLI-MOCK-01 — Closed source CLI fixtures (Pass48)
+
+- Starting commit `29621407`. Independent design review conditionally GO;
+  parent accepts the conditions and explicitly authorizes execution only
+  of the32exact whole-template-allowlisted shell strings with a trusted
+  local curl shim, synthetic variables and no real curl/network/SDK.
+- Validate every source/body/template/URL/ID before any subprocess, including
+  probes; run those retained strings only. Absolute Bash/Node, replacement
+  environment, private cwd, PATH containing only the shim, fixed scenario/
+  recording paths and owned-group lifecycle bounds are mandatory.
+- This is not an arbitrary-code sandbox or OS network-denial guarantee.
+  Unknown source shapes must reach zero subprocesses. No live/appliance
+  authority or other source execution follows from this checkpoint.
+- Six scenarios per ID: success, three missing variables, simulated22 and7.
+  Verify argument boundaries/call counts, output/exit propagation, newline
+  handling and synthetic-variable injection sentinels. Modelled error codes
+  are not observed cURL/HTTP semantics.
+- One lane owns mock/test/artifact; parent owns docs/package/provenance and
+  final verification. All prior source/parser/contract evidence and population
+  membership remain unchanged. Implementation and all seven focused tests
+  passed, including zero-spawn negatives and12real fixture cases. Real
+  artifact generation/check each passed192/192scenarios,96exact-argv calls
+  and96zero-call guards. Parent inspected complete code/tests/artifact/proofs;
+  independent implementation review passed; integrated validation is active. See
+  [Modern read review](MODERN_READ_EXAMPLE_REVIEW.md).
+- Independent implementation review GO for the exact closed cohort. Cleanup
+  flag meaning is limited to child/stdio closure plus successful owned-group
+  signaling or `ESRCH`; no general descendant-reaping guarantee. Parent will
+  run integrated validation with source frozen and that limitation retained.
+- Initial final attempt passed the192-case mock check and complete suite:
+  1,463tests /1,460passed /zero failed /three skipped. Provenance generation
+  passed, but full validation stopped at the existing secret scanner. The
+  matched text was the variable-name mapping `missingPASSWORD: "WAPI_PASSWORD"`,
+  not a credential. Post-suite evidence check and after-proofs did not run.
+  Failure remains preserved:
+  `new/test-results/evidence-inventory/validation/pass48-final-attempt-20261222T210828Z/`.
+- Parent inspected the scanner and exact source match, then changed only
+  object-key quotation in the three missing-variable mappings. Values and
+  execution behavior are unchanged; no scanner rule/exclusion was modified.
+  Authorized revalidation: scanner, seven focused tests, reviewed regeneration/
+  check of this new mock artifact to bind the final script hash, provenance,
+  full validation and the outstanding sealed-evidence/after-proofs.
+  Reuse the successful suite for unchanged code with focused final-code
+  evidence; do not claim a full suite was rerun after the metadata-only edit.
+- Final revalidation passed: unchanged scanner, seven focused tests,
+  authorized new-artifact regeneration/check (each192/192), provenance,
+  full validation and the outstanding sealed-membership check. Deep artifact
+  comparison changed only `inputs.script.sha256`, not any mock outcome.
+  Previous full suite1460passes/three skips is reused; no post-edit full-suite
+  claim. Parent inspected exact correction, commands, outcomes and proofs.
+- All2,019protected tracked paths match `29621407`. Prior failed/focused
+  histories, private active/archives, public inventory and untracked master
+  are unchanged. Old/new mock artifact hashes and previous provenance are
+  retained privately. No owned workspace remnants remain.
+  Final evidence directory/files are0700/0600:
+  `new/test-results/evidence-inventory/validation/pass48-metadata-revalidation-attempt-20261222T211645Z/`.
 
 ### CP-28-SHELL-READ-CONTRACT-01 — Static shell construction (Pass47)
 

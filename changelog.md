@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+### CP-28-SHELL-CLI-MOCK-01 — Pinned shell CLI-shim fixtures
+
+- Added source-executed fixtures for32whole-template-allowlisted shell
+  examples: six synthetic cases each,192/192passed per focused complete run.
+- Only the trusted fake curl shim is dispatched; no real curl/network/SDK/
+  appliance behavior tested. Prior non-executing stages remain unchanged.
+- Seven focused tests and real artifact checks passed; implementation review
+  GO for the exact allowlist. Integrated validation is running. Cleanup metadata
+  is child/stdio closure plus group signaling, not a general reaping guarantee.
+  No wire or live-runnability claim.
+- Full suite passed1,460tests/three skips before scanner validation flagged
+  variable-name metadata. Quoted only the object keys; scanner unchanged.
+  Final focused/192-case checks, full validation and sealed-evidence check
+  passed. Reused the prior suite without claiming a post-edit full rerun;
+  preserved failed validation and old/new artifact hashes.
+
 ### CP-28-SHELL-READ-CONTRACT-01 — Closed shell source construction
 
 - Added32static cURL/Bash contracts using whole frozen templates, exact

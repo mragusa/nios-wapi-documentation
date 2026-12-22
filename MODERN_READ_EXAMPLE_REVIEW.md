@@ -264,3 +264,81 @@ Final evidence:
 `new/test-results/evidence-inventory/validation/pass47-final-attempt-20261222T145518Z/`.
 These checks test the contract implementation and metadata; they do not execute
 the selected shell programs or establish real cURL/HTTP behavior.
+
+## Closed-cohort shell CLI-shim mock
+
+CP-28-SHELL-CLI-MOCK-01 is authorized only for the32whole-template-allowlisted
+shell blocks after the static contract checkpoint. Planned artifact:
+`new/sources/shell-read-cli-mock-validation.json`. Implementation and focused
+verification and independent implementation review passed. Integrated
+validation passed after the metadata-only correction described below.
+
+This stage may execute the exact retained, hash-bound shell strings with an
+absolute trusted Bash, private temporary cwd, replacement environment and a
+PATH containing only an owned trusted curl shim. It must validate every
+source/template/URL/ID before any subprocess, including version probes.
+The shim records arguments and returns fixed synthetic output/status cases;
+it invokes no real curl, HTTP, DNS, TLS or SDK. Only synthetic credentials
+and a fixed fixture host are supplied.
+
+The security boundary is the reviewed entire-program allowlist plus trusted
+runtime/shim code—not a PATH shim or arbitrary-code sandbox. Any unknown
+source shape must be rejected before spawning. Owned process groups, output,
+time and recording paths must be bounded; all children and temporary captures
+must be accounted for before cleanup. No broader execution is authorized.
+
+Six scenarios per ID are planned: success, each of three missing required
+variables, simulated exit22 and simulated exit7. Capture exact argument
+boundaries/call counts, shell exit/output propagation, trailing-newline
+differences and non-execution of injection text in synthetic variables.
+The error codes are fixture inputs, not evidence of actual cURL/HTTP behavior.
+
+Results must be labelled **source-executed CLI-shim fixture observations**.
+They do not establish cURL CLI semantics, wire authentication/TLS/method,
+API compatibility, schema validity, unrestricted safety or live runnability.
+Prior non-executing source/parser stages remain unchanged historical evidence.
+
+Focused results: all32IDs passed all six scenarios,192/192 per complete run.
+Each run observed96exact-argument shim calls and96zero-call guard cases.
+Synthetic interpolation sentinels remained absent; output/exit comparisons
+captured direct stdout versus command-substitution newline/error differences.
+No real curl, HTTP, TLS, DNS, SDK or appliance request was made.
+
+Seven focused tests passed, including zero-spawn preflight negatives,
+closed config/fresh-record controls, injected lifecycle failures and12real
+preflight-gated pair cases. Real artifact generation/check each passed;
+temporary workspaces were removed. Tools were Bash5.3.20 and Nodev26.15.1.
+Commands: `npm run test:shell-cli-mock` and `npm run check:shell-cli-mock`.
+Focused evidence:
+`new/test-results/evidence-inventory/validation/pass48-focused-attempt-20261222T165911Z/`.
+
+Independent implementation review found no blocker within the approved
+32-template scope. The result field `ownedGroupCleanup: true` records child/
+stdio closure plus successful owned-group signaling or `ESRCH`; it is not
+independent proof that every possible descendant was reaped. The trusted
+shim starts no descendants and these fixed templates wait for the shim.
+No arbitrary-source or general descendant-reaping guarantee is claimed.
+
+The complete suite passed1,460tests with three skips, but integrated validation
+then stopped on a secret-scanner match in a variable-name mapping, not a
+credential. The scanner remains unchanged. Parent corrected only object-key
+quotation and authorized focused final-code revalidation plus artifact hash
+renewal and remaining checks. That failed attempt remains separate; it is not
+reclassified as a validation pass.
+
+Final revalidation passed: unchanged secret scanner, seven focused tests,
+192/192scenarios per complete artifact run, provenance generation, full
+validation and the outstanding sealed-evidence check. The completed suite's
+1,460passes/three skips are reused from before the key-quotation-only edit;
+the final mock code was directly revalidated, not followed by another full
+suite. Only the artifact's script-hash binding changed; outcomes stayed equal.
+
+All2,019protected tracked paths match baseline `29621407`. Old failed and
+focused evidence, private inventories/archives, public evidence and untracked
+user master remain unchanged. Old/new mock artifacts were preserved with
+their hashes. No private workspace remnants remained.
+
+Final evidence:
+`new/test-results/evidence-inventory/validation/pass48-metadata-revalidation-attempt-20261222T211645Z/`.
+The earlier full-suite/failed-validation attempt remains under
+`pass48-final-attempt-20261222T210828Z/` in the same private validation namespace.
