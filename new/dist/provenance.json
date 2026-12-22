@@ -3212,7 +3212,7 @@
     ]
   },
   "generator": {
-    "treeSha256": "0b2973495649b33483a2dd2ff47a78fdf0c36c80a600c27a222016d532639dc1",
+    "treeSha256": "37688183d627250009070cb618d5c7eb918a2d43d51bbb05fdefe0e69a4be6eb",
     "files": [
       {
         "path": "active-copy-selector-review.test.mjs",
@@ -3601,8 +3601,8 @@
       },
       {
         "path": "lab-artifact-store.test.mjs",
-        "sha256": "8f40e04de09eb3eeb5c2eb5e1843115a6345a6836773332996e94a2d57d3e234",
-        "bytes": 7497
+        "sha256": "b96964b3245deac4f2a7ae774824e2b23ac081830cd0557d823983910900bd1a",
+        "bytes": 7846
       },
       {
         "path": "lab-writer-lock.mjs",
@@ -4095,6 +4095,16 @@
         "bytes": 4269
       },
       {
+        "path": "validate-modern-go-syntax.mjs",
+        "sha256": "adbfee260d3897383682f5cd7bb14f4b18cb4311f17b5714241491805f6548e4",
+        "bytes": 13639
+      },
+      {
+        "path": "validate-modern-go-syntax.test.mjs",
+        "sha256": "972672d5048e53ff0d756bfa102f1fd9c88868f914df35358b4cd91afd9d154f",
+        "bytes": 11171
+      },
+      {
         "path": "validate-modern-read-syntax.mjs",
         "sha256": "52a888d7db58202f2d295606a71a6db6135233550f37ccf9df7d38ff3187f4c4",
         "bytes": 15435
@@ -4112,12 +4122,12 @@
     ]
   },
   "configuration": {
-    "treeSha256": "2099c7ac5ba0fe6e7b3c4d9d29b2da08d05609268d9615cbf2172b3dc6ddf0b6",
+    "treeSha256": "8726f25af75891031f5ecfb4a17f08d30ca09c11214b95e9e745f057c23647fd",
     "files": [
       {
         "path": "package.json",
-        "sha256": "042ff045b71a7ffc3c255396cd4736504ca549a186a5a7fcfe77921759e5bd84",
-        "bytes": 14551
+        "sha256": "18cc6fbf7253ded9d2f71878ca6c0dbff7129c40a76048a2b74578a2e006eaf3",
+        "bytes": 14755
       },
       {
         "path": "eleventy.config.mjs",

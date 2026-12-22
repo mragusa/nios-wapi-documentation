@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+### CP-22-MODERN-GO-SYNTAX-01 — Additive Go parser evidence
+
+- Added a separate32-ID stage:16Go parser-accepted,16Rust deferred pending
+  config/child-module isolation. Joined parser outcomes are80accepted /
+  16deferred, explicitly retaining prior64historical results without rerun.
+- Bound formatter binary/build version and immutable prior artifact; no
+  source/example execution, import resolution, compilation or Rust invocation.
+- Nine focused tests and real artifact checks passed; runnability and mock
+  eligibility remain unestablished.
+- Initial full-suite failure in an existing SIGKILL fixture is retained.
+  Local owned-child trials reproduced an IPC-liveness race; the parent added
+  a referenced child listener and delayed-kill regression assertions without
+  changing production storage or weakening the original checks. Repaired
+  store tests15/15passed; fresh suite1,448passed/three skipped/zero failed.
+  Go check, full validation and post-suite sealed check passed without refresh.
+
 ### CP-22-MODERN-READ-SYNTAX-01 — Independent parser evidence
 
 - Added source-bound parser outcomes for all96modern read-tab IDs:

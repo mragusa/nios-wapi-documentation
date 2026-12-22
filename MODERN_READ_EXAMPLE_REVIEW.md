@@ -146,3 +146,68 @@ proofs; independent review accepted the pinned-source non-execution boundary.
 Final evidence:
 `new/test-results/evidence-inventory/validation/pass45-final-attempt-20261222T133316Z/`.
 These project test totals do not count selected programs as executed.
+
+## Additive Go parser stage
+
+CP-22-MODERN-GO-SYNTAX-01 targets the 32 Go/Rust IDs previously deferred.
+The artifact is `new/sources/modern-go-syntax-validation.json`;
+implementation, focused validation and integrated validation passed.
+The committed Pass45 artifact
+remains unchanged historical evidence for its64accepted/32deferred result.
+
+The bounded Go route supplies the 16 selected bodies through stdin to
+`gofmt` without flags or file arguments. Formatted stdout is discarded.
+No module resolution, compiler, SDK imports, selected-code execution or
+dependency installation is authorized. Parser acceptance does not prove type
+correctness, standalone completeness or runnability. Validator identity must
+include the formatter binary hash and its embedded Go build version, not
+merely the version of a separately installed Go command.
+
+Rust16 remain deferred: trusted configuration and child-module isolation
+have not been established for the considered formatter route. This stage
+must not invoke Cargo or a compiler as a substitute.
+
+Each new result binds its exact ID, body and prior-stage metadata. Any combined
+96-ID summary must replace only the matching deferred Go dispositions,
+retain the prior64parser results with provenance, and avoid double counting.
+Completeness, mock eligibility, security, runtime and runnability remain
+separate. Tool or binary-hash drift must fail explicitly without auto-refresh.
+
+All16Go blocks were parser-accepted; Rust16 remain deferred. The joined
+96-ID parser summary is80accepted/16deferred, explicitly reusing the prior64
+outcomes rather than rerunning them. Nine focused tests passed, including
+valid/invalid input, unresolved imports, non-execution sentinels, prior/source
+bindings, unavailable tools and binary/version drift. Real artifact
+generation/check passed.
+
+Formatter identity: embedded build version `go1.27.5`, binary SHA-256
+`e01b231ddf30e5c47d44b5e8f0e67b42815d6f51ff31a869319fcf0fdba427e4`.
+The prior artifact remains bound to SHA-256
+`d08959627f0aaf8b0207976c1564c789f078b0dccafe7457bd2c356ba8bcb725`.
+Commands: `npm run test:modern-go-syntax` and
+`npm run check:modern-go-syntax`. Focused evidence:
+`new/test-results/evidence-inventory/validation/pass46-focused-attempt-20261222T134635Z/`.
+
+Integrated validation stopped in an existing artifact-store child-process
+SIGKILL test, not the Go parser check. The failed full-chain attempt remains
+recorded in `checkpoints.md`; Go parser acceptance is not a claim that this
+checkpoint passed project regression. The reviewed local diagnosis reproduced
+an IPC-reference/unsettled-await race; a narrow test-fixture repair and one
+fresh final validation run were then authorized. Production storage code and
+the parser implementation remain unchanged. Original failure and diagnostic
+evidence stay separate from the new attempt.
+
+The repaired store-test file passed all15tests. Fresh final validation then
+passed:1,448project tests passed, three skipped, zero failed. The Go artifact
+check, provenance generation, full validation and post-suite sealed-evidence
+check passed without syntax/evidence refresh. All2,012protected tracked paths
+matched baseline `605a520c`, excluding only the explicitly reviewed test-fixture
+repair and other authorized checkpoint files. Production storage and the
+prior syntax snapshot remain unchanged.
+
+Final evidence:
+`new/test-results/evidence-inventory/validation/pass46-final-attempt-20261222T141729Z/`.
+Focused fixture repair:
+`new/test-results/evidence-inventory/validation/pass46-repair-focused-attempt-20261222T141543Z/`.
+Earlier failed run and diagnostic trials remain preserved; the original
+child exit code was not recorded and is not retrospectively inferred.

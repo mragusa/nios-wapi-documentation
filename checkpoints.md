@@ -42,7 +42,9 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 ## Current dashboard
 
 The older checkpoint metrics below retain their original scope. The latest
-saved full suite is Pass45: 1,439 passed, three skipped, zero failed.
+saved full suite is Pass46's fresh authorized run: 1,448 passed, three skipped,
+zero failed. Its earlier partial crash-test failure and narrow fixture repair
+remain recorded under CP-22-MODERN-GO-SYNTAX-01.
 The earlier Pass40 failed post-suite metadata check and reviewed refresh are recorded
 under CP-03-BASELINE-RECON-01; source tests were not rerun or weakened.
 The latest saved full-cohort audit is Pass38 at
@@ -132,7 +134,8 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-22-MODERN-READ-REVIEW-01 | Review 96 modern DNS read-tab source forms | P1 | Committed | `90be5dfe`; 12 focused tests, suite 1,418 passed/3 skipped, validate and sealed-membership passed; runtime/syntax/wire unknown, no example execution | M |
 | CP-22-LEGACY-DNS-DEFAULTS-01 | Review 22 legacy grid DNS default illustrations | P1 | Committed | `fda3292c`; 14 focused tests, suite 1,424 passed/3 skipped, validate and sealed check passed; no request/response or runtime validation claim | M |
 | CP-22-LEGACY-RECORD-FORMS-01 | Review 10 legacy DNS-record source forms | P1 | Committed | `e487f6a3`; 15 focused tests, suite 1,430 passed/3 skipped, validate/sealed check passed; unknown request/runtime stages, no examples executed | M |
-| CP-22-MODERN-READ-SYNTAX-01 | Parse selected modern read tabs without execution | P1 | Validated | `e487f6a3` baseline;64parser-accepted/32GoRust deferred, suite1,439 passed/3skipped, validate/sealed check passed; completeness/mock/runnable unestablished | M |
+| CP-22-MODERN-READ-SYNTAX-01 | Parse selected modern read tabs without execution | P1 | Committed | `605a520c`;64parser-accepted/32GoRust deferred, suite1,439 passed/3skipped, validate/sealed check passed; completeness/mock/runnable unestablished | M |
+| CP-22-MODERN-GO-SYNTAX-01 | Add Go parser outcomes for deferred read tabs | P1 | Validated | Initial failure retained; narrow fixture repair15tests passed. Fresh suite1,448passed/3skipped, validate/sealed check passed; Go16accepted, joined80/16, production store unchanged | M |
 | CP-07 | Validate missing representative CRUD | P1 | In progress | Owned A/AAAA/CNAME/MX/TXT and closed CAA/SRV cases verified; other fields/values/families, service behavior and six-language write parity open | L |
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
@@ -3383,6 +3386,70 @@ The 6,151 preview entries and 26 operational targets are not the active
   `git log -1 --format='%h %s' --grep='verify bounded networkview string-array reads'`.
 
 ## Safety and completion controls
+
+### CP-22-MODERN-GO-SYNTAX-01 — Additive Go parser evidence (Pass46)
+
+- Starting commit `605a520c`. Add a separate outcome stage for the32Go/Rust
+  IDs deferred in Pass45; preserve that committed96-ID snapshot unchanged.
+- Public documentation supports `gofmt` stdin parsing with no flags/file args.
+  Discard formatted output; do not execute selected code, resolve imports,
+  compile, build modules or install dependencies. Bind parser binary hash
+  and embedded Go build version, keeping tool metadata separate from
+  example API/SDK compatibility.
+- Rust16 remain deferred because formatter config discovery and child-module
+  isolation are unresolved. No Cargo/compiler substitution is authorized.
+- One lane owns validator/test/artifact; parent owns docs/package/provenance
+  and final validation. Acceptance includes exact prior/source bindings,
+  parser valid/invalid/non-execution controls, unavailable/operational errors,
+  version/binary drift and non-duplicating96-ID combination.
+- Implementation and all nine focused tests passed, including unresolved
+  imports and non-execution sentinels. Real artifact generation/check passed:
+  Go16accepted /Rust16deferred; joined cohort80accepted/16deferred while
+  preserving prior64as historical results. Parent inspected validator,
+  tests, source/prior bindings, artifact and command evidence.
+  Integrated validation is active; see the additive Go parser stage in
+  [Modern read review](MODERN_READ_EXAMPLE_REVIEW.md).
+- First final suite stopped with exit1 in the existing artifact-store
+  SIGKILL test (`lab-artifact-store.test.mjs:148`): expected signal `SIGKILL`,
+  observed null. Partial suite totals613tests/609passed/one failed/three skipped;
+  the full chain did not complete. Go syntax check and protected/package/
+  metadata proofs passed. No provenance, full validation, post-suite sealed
+  check or after-proofs ran.
+- Failed attempt is preserved:
+  `new/test-results/evidence-inventory/validation/pass46-final-attempt-20261222T140221Z/`.
+  Parent inspected failure and source; bounded owned-child diagnosis only
+  is authorized, with no test/source repair or full-suite retry.
+- Current official Node documentation confirms that a forked child's IPC
+  channel starts unreferenced until a message/disconnect listener is registered,
+  and unresolved top-level await may exit13. This supports a barrier-liveness
+  hypothesis, not yet a demonstrated root cause for the observed failure.
+- Subsequent eight-owned-child diagnosis supports that mechanism locally:
+  original unheld child exited13/signalnull at10/20/30ms delays; referenced
+  message-listener controls ended inSIGKILL at all four tested delays.
+  All children closed; owned temporary fixtures were removed; old complete
+  files/orphans and subsequent local publication invariants passed in all
+  eight cases. This does not establish a universal failure rate or recover
+  the unrecorded exit code from the original suite.
+  Diagnostic evidence:
+  `new/test-results/evidence-inventory/validation/pass46-child-barrier-diagnostic-20261222T140858Z/`.
+- Parent applied only a test-fixture liveness repair: register a child IPC
+  message listener before the barrier; wait30ms before the intended kill,
+  assert the child remains alive and that kill returns true. Original SIGKILL,
+  complete-file, orphan and subsequent-publication assertions remain.
+  Production artifact storage is unchanged; this is not recovery hardening
+  or a stronger durability claim. Focused store tests and one fresh final
+  suite are explicitly authorized; any new failure requires review.
+- Focused repaired store file passed15/15. Fresh final suite completed once:
+  1,451tests /1,448passed /zero failed /three skipped. Go artifact check,
+  provenance generation, full validation and post-suite sealed-membership
+  check passed without refresh. Original partial failure remains exit1.
+- All2,012protected tracked paths match `605a520c`; only the exact parent
+  test-fixture diff is an additional intentional source exception. Production
+  store, prior96syntax artifact, Go implementation, user master, inventories/
+  archives and old failed/diagnostic/repair-focused evidence remain unchanged.
+  Parent inspected command statuses, immutable proofs and source/test diffs.
+  Final evidence directory/files are0700/0600:
+  `new/test-results/evidence-inventory/validation/pass46-final-attempt-20261222T141729Z/`.
 
 ### CP-22-MODERN-READ-SYNTAX-01 — Non-executing syntax stage (Pass45)
 

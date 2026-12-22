@@ -49,6 +49,13 @@ acceptance is parser-only. Completeness, mock eligibility, safety, runtime,
 request parity and runnability remain unestablished. This syntax stage adds
 no new IDs to the five-ledger source-review union.
 
+The additive `new/sources/modern-go-syntax-validation.json` then records
+16Go parser acceptances and16Rust deferrals. Its exact-ID join with the prior
+stage yields80accepted/16deferred across the same96IDs; prior64outcomes are
+hash-bound historical results, not rerun. The original64/32snapshot remains
+unchanged. Neither stage establishes compilation, completeness, mock
+eligibility, execution or runnability.
+
 The bridge reconciles 282 active objects, 5,879 group-qualified fields,
 254 structures with 1,649 declared but not enumerated members, 283 paths /
 462 method entries, 1,097 supported-object method contexts, and 183 functions

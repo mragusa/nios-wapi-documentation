@@ -132,6 +132,8 @@ test("owned child SIGKILL before rename leaves old complete file and ignored orp
   const moduleURL = new URL("./lab-artifact-store.mjs", import.meta.url).href;
   const code = `import * as fs from 'node:fs/promises';
     import { createArtifactStore } from ${JSON.stringify(moduleURL)};
+    // Keep the IPC barrier referenced until the parent deliberately kills us.
+    process.on('message', () => {});
     await createArtifactStore(process.argv[1], async()=>{}, {
       ...fs, rename: async()=>{ process.send('before-rename'); await new Promise(()=>{}); }
     })({ next: true }, { next: true });`;
@@ -144,7 +146,11 @@ test("owned child SIGKILL before rename leaves old complete file and ignored orp
   });
   assert.equal(message, "before-rename");
   const exited = new Promise(resolve => child.once("exit", (code, signal) => resolve({ code, signal })));
-  child.kill("SIGKILL");
+  // An unresolved Promise alone must not let the child exit before the kill.
+  await new Promise(resolve => setTimeout(resolve, 30));
+  assert.equal(child.exitCode, null);
+  assert.equal(child.signalCode, null);
+  assert.equal(child.kill("SIGKILL"), true);
   assert.equal((await exited).signal, "SIGKILL");
   assert.equal(await read(dir), bytes(old));
   const orphan = (await fs.readdir(dir)).find(name => name.endsWith(".tmp"));
