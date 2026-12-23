@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### CP-22-MODERN-READ-SYNTAX-02 — Separate batch2 parser evidence
+
+- Reused the existing bounded parser harness and generic collector with exact
+  batch2 source bindings checked before any probe; old cohort artifacts intact.
+- Observed64parser acceptances/32Go-Rust deferrals, zero rejected/unavailable;
+  cURL acceptance is shell grammar only. No Go/Rust probes in the new stage.
+- Seven focused tests and explicit artifact write/check passed without
+  failures. One final suite:1,483passed/three skipped/zero failed or cancelled;
+  provenance/full validation/post-suite sealed check passed without refresh
+  or retry. Protected inputs and prior failures unchanged. Completeness,
+  runtime and runnability remain unestablished.
+
 ### CP-22-MODERN-READ-REVIEW-02 — Second bounded source-form batch
 
 - Added96candidate-only records on16closed modern read-tab pages, disjoint

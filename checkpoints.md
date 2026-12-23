@@ -41,6 +41,24 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 
 ## Current dashboard
 
+CP-22-MODERN-READ-SYNTAX-02 (Pass51) is validated:
+64parser acceptances and32Go/Rust deferrals for the new96-ID cohort.
+Seven focused tests and explicit artifact write/check passed without failures.
+The adapter reuses the existing safe parser harness and generic collector;
+all source bindings precede probes. Old cohort snapshots remain unchanged;
+no runnability claim. Focused evidence:
+`new/test-results/evidence-inventory/validation/pass51-focused-attempt-20261223T135158Z/`.
+One final suite completed with exit0:1,486tests /1,483passed /three skipped /
+zero failed or cancelled. Provenance generation, full validation, one
+post-suite sealed-evidence check and whitespace checks all exited0.
+After-proofs verify1,960protected tracked/master paths,185immutable evidence
+paths and four frozen inputs unchanged; previous failures remain preserved.
+No retries, evidence refresh or live appliance calls. Parent inspected source,
+tests, exact commands, raw totals and after-proofs. Final evidence:
+`new/test-results/evidence-inventory/validation/pass51-final-attempt-20261223T135449Z/`.
+Next: reconcile remaining P0 attempt/evidence gaps against master section26;
+read-only discovery is active, with no physical-attempt completeness inferred.
+
 CP-22-MODERN-READ-REVIEW-02 (Pass50) is validated:
 96additional candidate-only forms on16pinned pages, disjoint from the prior
 142-ID union. Seven focused tests and artifact write/check passed; no selected
@@ -70,8 +88,8 @@ appliance calls occurred. Parent inspected commands, raw totals and proofs:
 `new/test-results/evidence-inventory/validation/pass50-revalidation-attempt-20261223T134152Z/`.
 
 The older checkpoint metrics below retain their original scope. The latest
-saved full suite is Pass50: 1,476 passed, three skipped, zero failed/cancelled.
-Its first host-timeout attempt and separate proof-reporting failure remain
+saved full suite is Pass51: 1,483 passed, three skipped, zero failed/cancelled.
+Pass50's first host-timeout attempt and separate proof-reporting failure remain
 preserved; the explicitly authorized fresh attempt passed.
 Pass46's earlier partial crash-test failure and narrow fixture repair
 remain recorded under CP-22-MODERN-GO-SYNTAX-01.

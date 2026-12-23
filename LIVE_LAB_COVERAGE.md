@@ -62,7 +62,22 @@ The interrupted integrated attempt and separate proof-reporting error remain
 preserved; neither is replaced by the successful attempt. Final evidence:
 `new/test-results/evidence-inventory/validation/pass50-revalidation-attempt-20261223T134152Z/`.
 
-An independent later artifact,
+Pass51 adds `new/sources/modern-read-syntax-validation-batch2.json` for the
+new96IDs only:64parser acceptances and32deferrals (16Go /16Rust), zero
+rejections or unavailable outcomes in the focused run. It reuses the bounded
+parser harness after exact batch2 source/locator binding; no Go/Rust tool is
+probed by this new stage. cURL acceptance is shell grammar only.
+Seven focused tests and explicit artifact write/check passed; integrated
+validation also passed:1,483tests passed/three skipped/zero failed or cancelled,
+with provenance, full validation and one post-suite sealed check successful.
+The four frozen inputs,1,960protected tracked/master paths and185immutable
+evidence paths remained unchanged. Final evidence:
+`new/test-results/evidence-inventory/validation/pass51-final-attempt-20261223T135449Z/`.
+Completeness, imports, SDK behavior, mock eligibility,
+runtime, safety, approval and runnability remain unestablished. The original
+cohort's snapshots and the238-ID six-ledger source-review union are unchanged.
+
+For the original source-review cohort, the earlier independent artifact,
 `new/sources/modern-read-syntax-validation.json`, records parser outcomes for
 the same96IDs without rewriting the source-form ledger:64accepted /
 32Go/Rust deferred. cURL acceptance is shell grammar only; Python/PowerShell
