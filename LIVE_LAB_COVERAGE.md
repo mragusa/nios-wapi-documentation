@@ -42,6 +42,26 @@ ledgers. Neither count establishes runnability or absence of other reviews.
 The modern ledger retains unknown source-version, syntax, runtime and
 wire-effects stages; source-form candidates are not runnable programs.
 
+Pass50 adds `new/sources/modern-read-example-review-batch2.json`: another
+96modern read-tab records on16closed, hash-pinned pages. Selection uses
+lexical source-path order and excludes pages with any previously reviewed
+read-tab ID. All96are source-form candidates,16per language; none has syntax,
+completeness, execution, wire behavior or runnability established by this
+stage. Seven focused tests and the artifact write/check passed; integrated
+validation passed in a separate authorized attempt after a host timeout.
+The fresh suite reported1,476passes/three skips/zero failures or cancellations;
+provenance, full validation and the post-suite sealed check passed without
+refresh. The initial discovery lookup of the historical
+ledger's record array failed because that ledger uses `entries`; the
+correction and original failure are retained in the focused evidence.
+The five-ledger142-ID snapshot and population bridge remain unchanged;
+an independent six-ledger exact-ID join finds238distinct reviewed records
+(193modern /45legacy). Outside those six named ledgers remain16,245modern /
+449legacy records; these are not globally unreviewed or runnable counts.
+The interrupted integrated attempt and separate proof-reporting error remain
+preserved; neither is replaced by the successful attempt. Final evidence:
+`new/test-results/evidence-inventory/validation/pass50-revalidation-attempt-20261223T134152Z/`.
+
 An independent later artifact,
 `new/sources/modern-read-syntax-validation.json`, records parser outcomes for
 the same96IDs without rewriting the source-form ledger:64accepted /

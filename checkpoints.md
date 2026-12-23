@@ -41,10 +41,38 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 
 ## Current dashboard
 
+CP-22-MODERN-READ-REVIEW-02 (Pass50) is validated:
+96additional candidate-only forms on16pinned pages, disjoint from the prior
+142-ID union. Seven focused tests and artifact write/check passed; no selected
+example execution or syntax/runnability claim. Source/test/artifact inputs
+are frozen for the final suite. Focused evidence:
+`new/test-results/evidence-inventory/validation/pass50-focused-attempt-20261223T133346Z/`.
+The discovery-time historical-ledger array lookup failure is preserved there;
+it preceded focused validation and was not a failed test run.
+The first integrated attempt at
+`new/test-results/evidence-inventory/validation/pass50-final-attempt-20261223T133628Z/`
+passed the artifact check but was interrupted by the host's120-second limit
+(SIGTERM, shell exit143) during the single suite invocation. The suite exit
+was not captured; its last stage reported15passes/one cancellation, not a
+complete suite result. No provenance/validate/post-suite sealed check ran.
+A later interruption-proof reporter also failed with
+`ReferenceError: mismatches is not defined`; no after-proof success is claimed
+for that attempt. Both failures are preserved. Parent inspected the timeout
+and interrupted reporter excerpts and authorized one separate fresh attempt
+with adequate host lifetime, frozen code and no failure-erasing refresh.
+The separate authorized attempt completed with exit0 for `npm test`,
+provenance generation, full validation and one post-suite sealed check.
+Raw reporter totals:1,479tests /1,476passed /three skipped /zero failed or
+cancelled. After-proofs confirm1,956protected tracked files,132immutable
+paths, four frozen inputs and every pinned first-attempt file unchanged.
+The user master remains exact and untracked; no evidence refresh or live
+appliance calls occurred. Parent inspected commands, raw totals and proofs:
+`new/test-results/evidence-inventory/validation/pass50-revalidation-attempt-20261223T134152Z/`.
+
 The older checkpoint metrics below retain their original scope. The latest
-saved full suite is Pass49: 1,469 passed, three skipped, zero failed.
-After a host/plugin interruption, remaining checks passed with verified
-unchanged inputs; the successful suite was not rerun.
+saved full suite is Pass50: 1,476 passed, three skipped, zero failed/cancelled.
+Its first host-timeout attempt and separate proof-reporting failure remain
+preserved; the explicitly authorized fresh attempt passed.
 Pass46's earlier partial crash-test failure and narrow fixture repair
 remain recorded under CP-22-MODERN-GO-SYNTAX-01.
 The earlier Pass40 failed post-suite metadata check and reviewed refresh are recorded

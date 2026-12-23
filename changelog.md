@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+### CP-22-MODERN-READ-REVIEW-02 — Second bounded source-form batch
+
+- Added96candidate-only records on16closed modern read-tab pages, disjoint
+  from the five-ledger142-ID union; retained exact source/record pins.
+- Seven focused tests and artifact write/check passed. Syntax, completeness,
+  safety, wire effects and runnability remain unestablished. No selected
+  examples executed by this classification stage.
+- Preserved the initial discovery lookup failure caused by the historical
+  ledger's `entries` shape; no focused validation failures were reported.
+- The first integrated attempt hit the host's120-second timeout during
+  the suite; no complete result or later validation was captured. Preserved
+  SIGTERM/exit143 and a separate interruption-proof reporting error.
+  A separately authorized frozen-code attempt with a longer host lifetime
+  passed:1,476tests passed/three skipped/zero failures or cancellations;
+  provenance, full validation and post-suite sealed check passed without
+  evidence refresh. Earlier failures remain preserved.
+
 ### CP-03-STRUCT-MEMBERS-01 — Exact preserved-source member accounting
 
 - Enumerated1,649anchored definitions/qualified authored names across254
