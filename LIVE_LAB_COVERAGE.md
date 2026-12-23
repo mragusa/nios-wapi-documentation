@@ -77,6 +77,32 @@ Completeness, imports, SDK behavior, mock eligibility,
 runtime, safety, approval and runnability remain unestablished. The original
 cohort's snapshots and the238-ID six-ledger source-review union are unchanged.
 
+Pass52 adds `new/sources/go-sdk-batch2-request-capture.json`, binding one
+batch2 Go ID (`3cae24c8f6ce7063dae12549744c5366fc16aa5d865a0f97553e7aed41823153`)
+to reviewed authored construction inputs. Two explicit offline fixture
+executions (artifact write/check) each observed one initialization, zero
+constructor requestor sends, one `GetObject` send and one matching synthetic
+decoded element. The capture matched authored `ad_auth_service`, return
+field `name` and `_max_results=25`; the documentation slug is separately
+`ad-auth-service`. This is not a correction or proof of endpoint validity.
+The fixture uses an in-memory requestor with no HTTP client/transport;
+`HTTPRequestsSent: 0` describes that code path, not packet monitoring.
+No source program or deferred `Logout` was executed. Authentication, TLS,
+server acceptance, vendor semantics, other response cases and source
+runnability remain unestablished. Six injected unit tests, new-file gofmt
+and real artifact write/check passed. The first integrated suite failed in
+an existing compiler-process fixture before `compiler.pid` appeared; a
+test-only cloned deadline adjustment from1.5s to10s retained production's
+120s deadline and all lifecycle assertions. The focused transport file
+then passed8/8. Historical root cause remains unproved, and both that suite
+failure and a late proof/hash-check failure remain preserved.
+A separately authorized frozen-code suite passed1,489tests/three skips/zero
+failed or cancelled; provenance, full validation and the post-suite sealed
+check passed without refresh. Final evidence:
+`new/test-results/evidence-inventory/validation/pass52-revalidation-attempt-20261223T150635Z/`.
+Original capture artifacts are unchanged; the shared test fixture gains
+one additive Go test file, not an unchanged compilation closure.
+
 For the original source-review cohort, the earlier independent artifact,
 `new/sources/modern-read-syntax-validation.json`, records parser outcomes for
 the same96IDs without rewriting the source-form ledger:64accepted /

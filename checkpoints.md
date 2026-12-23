@@ -41,6 +41,48 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 
 ## Current dashboard
 
+CP-28-GO-SDK-CONSTRUCTION-02 (Pass52) is validated:
+one exact source-bound batch2 Go case, six injected unit tests and new-file
+gofmt passed. Two actual offline fixture executions (explicit artifact
+write/check) each captured initialization1/constructor sends0/method sends1/
+one synthetic decoded name. No source execution, HTTP transport or `Logout`;
+endpoint validity, vendor semantics and live behavior remain unknown.
+Original `record:a` artifacts remain unchanged, while one new Go test joins
+the shared fixture compilation closure. Focused evidence:
+`new/test-results/evidence-inventory/validation/pass52-focused-attempt-20261223T140736Z/`.
+The first integrated suite exited1 in the existing compiler-process cleanup
+fixture (`live-lab-go-transport.test.mjs:291`): its506-test subgroup reported
+505passes/one failure, with `ENOENT` reading `compiler.pid` after roughly1.5s.
+This was not a host timeout. No complete suite success is claimed, and
+provenance generation/full validation/post-suite sealed checks did not run.
+Failure evidence is preserved:
+`new/test-results/evidence-inventory/validation/pass52-final-attempt-20261223T141325Z/`.
+Parent inspected the excerpt and fixture. Read-only diagnosis found the
+missing first-statement PID consistent with the cloned fixture's deadline,
+but scheduling delay versus early startup failure remains unproven. Parent
+authorized and applied a one-line test-only budget adjustment:1.5s to10s in
+the cloned source, leaving production's120s deadline and all process-group,
+PID, cleanup and writer-lock assertions unchanged. One focused transport-file
+run passed:8tests /eight passes /zero failed or cancelled, including the named
+process-group test. Parent inspected commands and reporter output:
+`new/test-results/evidence-inventory/validation/pass52-deadline-check-attempt-20261223T150216Z/`.
+A late protection proof for the old attempt also failed because it still
+expected the pre-adjustment test hash; that failure is preserved separately,
+not claimed as a successful after-proof or another test failure.
+Parent authorized one distinct frozen-code final revalidation after focused
+success. This is not a proven production defect or a demonstrated historical
+root-cause fix; neither eventual success nor the deadline adjustment erases
+the first suite failure.
+The distinct authorized final attempt completed with exit0:1,492tests /
+1,489passed /three skipped /zero failed or cancelled. Provenance generation,
+full validation, one post-suite sealed check and whitespace checks passed.
+After-proofs verify1,964protected paths,251immutable evidence paths and six
+frozen inputs unchanged, with original `record:a` snapshots intact and
+the additive Go compilation closure disclosed. No retries within that
+attempt, new capture check, live call or seal refresh. Parent inspected
+implementation/tests/commands/raw totals/after-proofs. Final evidence:
+`new/test-results/evidence-inventory/validation/pass52-revalidation-attempt-20261223T150635Z/`.
+
 CP-22-MODERN-READ-SYNTAX-02 (Pass51) is validated:
 64parser acceptances and32Go/Rust deferrals for the new96-ID cohort.
 Seven focused tests and explicit artifact write/check passed without failures.
@@ -56,8 +98,12 @@ paths and four frozen inputs unchanged; previous failures remain preserved.
 No retries, evidence refresh or live appliance calls. Parent inspected source,
 tests, exact commands, raw totals and after-proofs. Final evidence:
 `new/test-results/evidence-inventory/validation/pass51-final-attempt-20261223T135449Z/`.
-Next: reconcile remaining P0 attempt/evidence gaps against master section26;
-read-only discovery is active, with no physical-attempt completeness inferred.
+The follow-up P0 review found no new attempt-identity bindings in the public
+sealed summary. Further ingestion needs candidate path-to-attempt provenance;
+file counts do not establish physical attempts. This limited public-summary
+review does not prove that every private candidate is unreconstructable.
+No seal refresh or private payload inspection was performed. Independent
+offline SDK construction assessment proceeds while that gap remains open.
 
 CP-22-MODERN-READ-REVIEW-02 (Pass50) is validated:
 96additional candidate-only forms on16pinned pages, disjoint from the prior
@@ -88,7 +134,7 @@ appliance calls occurred. Parent inspected commands, raw totals and proofs:
 `new/test-results/evidence-inventory/validation/pass50-revalidation-attempt-20261223T134152Z/`.
 
 The older checkpoint metrics below retain their original scope. The latest
-saved full suite is Pass51: 1,483 passed, three skipped, zero failed/cancelled.
+saved full suite is Pass52: 1,489 passed, three skipped, zero failed/cancelled.
 Pass50's first host-timeout attempt and separate proof-reporting failure remain
 preserved; the explicitly authorized fresh attempt passed.
 Pass46's earlier partial crash-test failure and narrow fixture repair

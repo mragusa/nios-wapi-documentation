@@ -109,12 +109,19 @@ runtime remain separate stages. Do not execute extracted programs or SDK
 imports, fetch dependencies, or expand live scope to obtain syntax results.
 
 The bounded source/parser/static-contract/CLI-shim checkpoints now provide
-separate evidence rather than a blanket runnability claim. Next prioritize
-CP-03-STRUCT-MEMBERS-01: derive exact preserved2.13.7member identities for
-254structures, reconcile all1,649declared definitions, and extend the existing
-population bridge. Keep source/member accounting separate from unverified
-OpenAPI correspondence and runtime eligibility; do not modify active schemas
-or the preserved source to force matching counts.
+separate evidence rather than a blanket runnability claim.
+CP-03-STRUCT-MEMBERS-01 completed that source-accounting step in `1483af08`:
+254structures/1,649exact definitions, with the population bridge extended.
+Member/OpenAPI correspondence remains unknown; the generator supplies no
+explicit member-level bindings. Do not modify schemas or preserved sources
+to force matching counts. Later source-review/parser batches remain independent
+of live eligibility. Further P0 attempt ingestion requires explicit
+path-to-attempt provenance, not inference from the sealed file snapshot.
+The next independent checkpoint is CP-28-GO-SDK-CONSTRUCTION-02: one
+source-bound batch2 Go input compared with pinned SDK construction through an
+in-memory requestor. Keep authored endpoint construction, transport behavior,
+server acceptance and source-program runnability separate. Broader SDK/client
+parity and the P0 history gap remain open after that bounded case.
 
 Parallel research may proceed while schema approval is pending. Writers must
 have non-overlapping file scopes; an integration owner serializes shared

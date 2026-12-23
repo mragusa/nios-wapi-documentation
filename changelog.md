@@ -2,6 +2,29 @@
 
 ## Unreleased
 
+### CP-28-GO-SDK-CONSTRUCTION-02 — One source-bound SDK case
+
+- Added an in-memory `GetObject` fixture for the source-pinned batch2
+  `ad-auth-service` Go example, reusing pinned SDK and capture helpers.
+- Two explicit artifact write/check executions each observed initialization1,
+  constructor sends0, method sends1 and one matching synthetic decoded name.
+  Authored underscore object type is distinct from the documentation slug;
+  endpoint validity and live/transport behavior remain unestablished.
+- Six injected tests and new-file gofmt passed without failures. Old capture
+  artifacts and source files unchanged; shared fixture gains one test file.
+  Integrated suite failed in an existing compiler-process cleanup fixture
+  (`compiler.pid` absent after its1.5s deadline); failure retained, root cause
+  unresolved. Later validation steps did not run.
+- Adjusted only that test's cloned deadline to10s, retaining production's120s
+  deadline and all lifecycle assertions. Focused transport file passed8/8;
+  a separate frozen-code final revalidation is authorized. Preserved a late
+  protection-check failure against the intentionally superseded test hash.
+  This does not establish the historical startup-failure cause.
+- The distinct authorized final attempt passed1,489tests/three skips/zero
+  failed or cancelled; provenance, full validation, one post-suite sealed
+  check and whitespace checks passed. No retries within that attempt or
+  evidence refresh; original failures remain preserved.
+
 ### CP-22-MODERN-READ-SYNTAX-02 — Separate batch2 parser evidence
 
 - Reused the existing bounded parser harness and generic collector with exact

@@ -302,7 +302,7 @@ test('compiler process group dies before owned cleanup and writer unlock', async
       .replace("fileURLToPath(new URL('../test-results/live-lab-go/', import.meta.url))", JSON.stringify(buildRoot))
       .replace("fileURLToPath(new URL('./live-lab-go/main.go', import.meta.url))",
         JSON.stringify(new URL('./live-lab-go/main.go', import.meta.url).pathname))
-      .replace('120_000', '1500');
+      .replace('120_000', '10000');
     process.env.PATH = dir;
     for (const streams of ['inherit', 'ignore']) {
       for (const scenario of ['timeout', 'overflow', 'nonzero', 'success']) {

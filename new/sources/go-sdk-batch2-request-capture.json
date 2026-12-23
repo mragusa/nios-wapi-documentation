@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "checkpoint": "CP-28-GO-SDK-CONSTRUCTION-02",
+  "scope": "One authored batch2 construction case; actual SDK GetObject and in-memory requestor; not source execution",
+  "sdk": {
+    "module": "github.com/infobloxopen/infoblox-go-client/v2",
+    "version": "v2.12.0",
+    "sum": "h1:t45Mig7EI/+Syve3nv/cMQB+u6HWLOro0k+Lw7d+kLQ=",
+    "moduleVerifyExit": 0
+  },
+  "source": {
+    "id": "3cae24c8f6ce7063dae12549744c5366fc16aa5d865a0f97553e7aed41823153",
+    "sourcePath": "new/src/content/reference/objects/ad-auth-service.md",
+    "fileSha256": "846465f016148bee55be1bb3c4660623fc446cccc0dc1fa08b423743a42a9c9f",
+    "bodySha256": "c6636055d56d4915db88da190a1d5a5e19a139e0c52523a3d8ca0981e335d4cc",
+    "locators": {
+      "bodyStartByte": 16676,
+      "bodyEndByte": 18847,
+      "bodyStartLine": 571,
+      "bodyEndLine": 638,
+      "containerStartLine": 570,
+      "containerEndLine": 639
+    },
+    "headingPath": [
+      "Examples",
+      "Read or search example"
+    ],
+    "sourceVersion": {
+      "value": null,
+      "status": "unknown",
+      "evidence": "mixed-manual-markdown-not-version-bound"
+    },
+    "explicitRequestVersions": [],
+    "sdkVersionConfiguration": {
+      "authoredDefault": "2.13.7",
+      "environmentOverride": "WAPI_VERSION",
+      "effectiveWireVersion": "unknown"
+    },
+    "sourceFormReview": {
+      "sourcePath": "new/sources/modern-read-example-review-batch2.json",
+      "sha256": "851ad7fc7a1fd1ac8716b168b16fa5bc2fa70ee9617516df9d5b50650bdd9d18"
+    }
+  },
+  "authoredIntent": {
+    "objectType": "ad_auth_service",
+    "documentationSlug": "ad-auth-service",
+    "method": "GET",
+    "path": "/wapi/v2.13.7/ad_auth_service",
+    "query": [
+      [
+        "_max_results",
+        "25"
+      ],
+      [
+        "_return_fields",
+        "name"
+      ]
+    ]
+  },
+  "harness": [
+    {
+      "sourcePath": "new/scripts/fixtures/go-sdk-request-capture/get_object_batch2_test.go",
+      "sha256": "f5eb41be369283e60eafd8bf3c54aae07178e141a07a3539327a20409b3db435"
+    },
+    {
+      "sourcePath": "new/scripts/fixtures/go-sdk-request-capture/get_object_test.go",
+      "sha256": "895b74036340cbfaaa8ecc54e4ecaa866323b7b01929cec8a268dcb75d52330f"
+    },
+    {
+      "sourcePath": "new/scripts/fixtures/go-sdk-request-capture/main.go",
+      "sha256": "1ab2d46a6790c171af0575b3375f131a6a03e6f92d7c42b18a3700abac967147"
+    },
+    {
+      "sourcePath": "new/scripts/fixtures/go-sdk-request-capture/go.mod",
+      "sha256": "48933897d921c2f1be2e7cb3a4e740de17b6a6c6bb6eb75f1f27155fce761b11"
+    },
+    {
+      "sourcePath": "new/scripts/fixtures/go-sdk-request-capture/go.sum",
+      "sha256": "1c8ea6bc52bd8ac833e9a27f8f0f41cebaa95c4fb0e2ae2027925d64a096ae63"
+    },
+    {
+      "sourcePath": "new/scripts/go-sdk-batch2-request-capture.mjs",
+      "sha256": "1e29f7ea48539fe554e7f37debfcf308bec00286b267aaa1109092da6de40c13"
+    },
+    {
+      "sourcePath": "new/scripts/go-sdk-batch2-request-capture.test.mjs",
+      "sha256": "4478af788830c94d0ab1769166f14df5cadb5bc94be9a16208ffb95980e74673"
+    },
+    {
+      "sourcePath": "new/scripts/go-sdk-request-capture.mjs",
+      "sha256": "9925207c3a038263f74ff1cb6ea845c73a3281e1a24435580f372349e8424dcb"
+    },
+    {
+      "sourcePath": "new/scripts/read-example-contract.mjs",
+      "sha256": "02ca7a248d03b54d0adda8758eae989b41465bf5277f6f919dbc1af3b1d17cbb"
+    },
+    {
+      "sourcePath": "new/scripts/review-modern-read-examples-batch2.mjs",
+      "sha256": "e9fe3a186d287cd8c45189ed592e56fe474e31d015bb6305b1e6d4d462139ed4"
+    },
+    {
+      "sourcePath": "new/scripts/inventory-active-search.mjs",
+      "sha256": "55a7ef00fde705b227c81fbf3603e3f0d5cd23bb4ad6bbaedaedb9a0e4d91a94"
+    },
+    {
+      "sourcePath": "new/scripts/inventory-documentation-examples.mjs",
+      "sha256": "fa3471c58809837ba8626f355df019285105c2247a3087c8e4aa50b69dcd4960"
+    }
+  ],
+  "capture": {
+    "bodyBytes": 0,
+    "bodyPresent": true,
+    "contentLength": 0,
+    "headerNames": [
+      "Content-Type"
+    ],
+    "method": "GET",
+    "path": "/wapi/v2.13.7/ad_auth_service",
+    "query": {
+      "_max_results": [
+        "25"
+      ],
+      "_return_fields": [
+        "name"
+      ]
+    },
+    "rawQuery": "_max_results=25&_return_fields=name",
+    "scheme": "https",
+    "userinfoPresent": false
+  },
+  "methodEvidence": {
+    "requestorInitCalls": 1,
+    "constructorRequestorCalls": 0,
+    "requestorSendCalls": 1,
+    "decodedFixtureElements": 1,
+    "decodedFixtureMatches": true,
+    "HTTPRequestsSent": 0,
+    "mode": "GetObject/in-memory-requestor/batch2"
+  },
+  "independentStages": {
+    "endpointValidity": "unknown",
+    "vendorSemantics": "unknown",
+    "authentication": "unknown",
+    "TLS": "unknown",
+    "transport": "not-exercised",
+    "serverAcceptance": "unknown",
+    "sourceRunnable": "not-established"
+  },
+  "limitations": [
+    "ad_auth_service is the literal authored objectType, distinct from documentation slug ad-auth-service; no semantic correction or endpoint validity established.",
+    "HTTPRequestsSent=0 describes the no-transport code path, not OS packet monitoring.",
+    "One fixed synthetic name decoded; not live response parity or general error-case coverage.",
+    "Authored SDK default 2.13.7 is fixture configuration, not literal request source-version evidence; effective source wire version remains unknown.",
+    "No Logout, HTTP client/transport, credentials, source-program execution, body/header values or raw diagnostics retained."
+  ]
+}
