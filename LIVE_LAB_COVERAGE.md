@@ -111,6 +111,34 @@ These are not1,023missing members or established documentation defects.
 All member names remain present. OpenAPI/API/schema/runtime correspondence
 is unknown, and no schema or preserved-source edits were made.
 
+### Source-to-contract mapping limitation
+
+Read-only follow-up to CP-03-STRUCT-MEMBERS-01 found no explicit
+structure-member bindings in the active 2.13.7 contract generator:
+
+- `new/scripts/generate-openapi.mjs:134-160` uses generic object schemas
+  with `additionalProperties: true` for its struct/object type branch;
+  arrays likewise receive generic object items. Earlier type/prose branches
+  can take precedence, so this is not a claim that every structure-valued
+  field reaches that branch.
+- Object response/create/update properties come from parsed object fields
+  (`:264-294`); component assembly adds object and function schemas
+  (`:457-460`), not the separately enumerated structure-member inventory.
+- `new/scripts/generate-content.mjs:4422-4438` builds documentation `usedBy`
+  links from object fields' `structureRefs`. These identify documentation
+  relationships, not member-level OpenAPI property bindings.
+
+Accordingly, all1,649source members retain **unknown correspondence**:
+neither missing contract properties nor proven mappings are established.
+Matching property names, version alignment and permissive generic objects
+are insufficient to establish exact identity, type or request/response
+semantics. A future mapping checkpoint must supply an explicit binding
+basis and record absent or ambiguous bindings without name normalization.
+This limitation review changed no schemas, ran no generators or live calls,
+and does not complete the broader source-to-contract reconciliation.
+
+### Inventory validation evidence
+
 Nineteen focused inventory/population tests and both artifact generation/
 check pairs passed. Focused evidence:
 `new/test-results/evidence-inventory/validation/pass49-focused-attempt-20261222T213616Z/`.
