@@ -103,6 +103,30 @@ check passed without refresh. Final evidence:
 Original capture artifacts are unchanged; the shared test fixture gains
 one additive Go test file, not an unchanged compilation closure.
 
+#### Source identity follow-up for the captured Go case
+
+Read-only source review confirms that `ad_auth_service` is the exact object
+identifier, not a guessed normalization of `ad-auth-service`:
+
+- Modern page frontmatter (`ad-auth-service.md:3-8`) and
+  `new/src/data/objects.json:3-8` explicitly bind `objectName: ad_auth_service`
+  to `objects/ad_auth_service.html`; the hyphenated string is the site slug.
+- Preserved `objects/ad_auth_service.html:54-67` names that same object and
+  reference prefix. Lines78-83 identify `name` as a basic field requestable
+  through `_return_fields`; its definition is at lines181-190.
+- The modern page's collection endpoint is GET (`:27`). Pass52 separately
+  captures the SDK-constructed GET for this exact candidate through an
+  in-memory requestor. Neither observation is HTTP transmission or server
+  acceptance. `_max_results=25` is authored-example intent, not an
+  object-specific requirement established by this review.
+
+Preserved source SHA-256:
+`5355a56b97585f7f76ec69996b8688f20bdac96e42721695e7dbfcd6f44a05bd`.
+Modern page SHA-256:
+`846465f016148bee55be1bb3c4660623fc446cccc0dc1fa08b423743a42a9c9f`.
+This documentation-only finding changes no machine-readable stage outcome,
+example count, schema, source, runtime eligibility or live-coverage claim.
+
 For the original source-review cohort, the earlier independent artifact,
 `new/sources/modern-read-syntax-validation.json`, records parser outcomes for
 the same96IDs without rewriting the source-form ledger:64accepted /
