@@ -3212,7 +3212,7 @@
     ]
   },
   "generator": {
-    "treeSha256": "9ee67ed2baa302861c3feb16afc3c5b7740589abf510a621627539df6c2b45a3",
+    "treeSha256": "175ec9d9b9d9cddd10e0ae0bcfdb7a480aece3793af1c6273fd9e2f48beb5101",
     "files": [
       {
         "path": "active-copy-selector-review.test.mjs",
@@ -3980,6 +3980,16 @@
         "bytes": 6072
       },
       {
+        "path": "review-batch2-go-source-semantics.mjs",
+        "sha256": "19144a5dc6e0fa878ce6eaf9c63cf2a3068acfd0f9f2822cd23174e6d133864d",
+        "bytes": 73093
+      },
+      {
+        "path": "review-batch2-go-source-semantics.test.mjs",
+        "sha256": "60340bfb6b35bf31c08b1a8153abb43c04254599baaa80f058ef446f3b62bbbe",
+        "bytes": 7559
+      },
+      {
         "path": "review-legacy-dns-defaults.mjs",
         "sha256": "5401113e95c953048af80e268a51200ba666896043d443e6308f1048f9de9c01",
         "bytes": 29525
@@ -4187,12 +4197,12 @@
     ]
   },
   "configuration": {
-    "treeSha256": "38cb17f0ba98f8e4fc7bfe283e1682371fb4e7bb690317685f76fe8f5cf878c3",
+    "treeSha256": "f36abb8dbcf11e741ff5402342261d55607e98581cee86e4e7d91ee47528fac3",
     "files": [
       {
         "path": "package.json",
-        "sha256": "c1a6b1151dfa7fd606e4ec55c8cd7a58eb2e6954341f440bdc86ac466244038c",
-        "bytes": 16155
+        "sha256": "0c2d7fb4f1a1e9868e07615e358303b3924443fcbcd8b0d8adce20f334fbc233",
+        "bytes": 16405
       },
       {
         "path": "eleventy.config.mjs",

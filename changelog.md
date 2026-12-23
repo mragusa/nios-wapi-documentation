@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+### CP-22-GO-SOURCE-SEMANTICS-01 — Bounded source-presence overlay
+
+- Joined16existing batch2 Go IDs to exact canonical object metadata,
+  44preserved field-definition anchors and16modern collection-GET routes.
+- Retained unknown readability/types, authorization, runtime and runnability;
+  preserved-method proof remains unassessed. No new reviewed IDs or syntax
+  promotion; Pass52 construction evidence is linked to its one candidate only.
+- Five focused tests and explicit artifact write/check passed without
+  failures. One final suite:1,494passed/three skipped/zero failed or cancelled;
+  provenance/full validation/one post-suite sealed check passed without
+  refresh or retry within that attempt. No parser, SDK or network execution
+  by the overlay.
+
 ### CP-28-GO-SDK-CONSTRUCTION-02 — One source-bound SDK case
 
 - Added an in-memory `GetObject` fixture for the source-pinned batch2

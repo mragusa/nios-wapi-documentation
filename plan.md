@@ -117,11 +117,14 @@ explicit member-level bindings. Do not modify schemas or preserved sources
 to force matching counts. Later source-review/parser batches remain independent
 of live eligibility. Further P0 attempt ingestion requires explicit
 path-to-attempt provenance, not inference from the sealed file snapshot.
-The next independent checkpoint is CP-28-GO-SDK-CONSTRUCTION-02: one
-source-bound batch2 Go input compared with pinned SDK construction through an
-in-memory requestor. Keep authored endpoint construction, transport behavior,
-server acceptance and source-program runnability separate. Broader SDK/client
-parity and the P0 history gap remain open after that bounded case.
+CP-28-GO-SDK-CONSTRUCTION-02 completed one source-bound batch2 Go input
+comparison through an in-memory requestor in `4da98f4f`. Keep authored
+construction, transport behavior, server acceptance and source-program
+runnability separate. Its exact source-identity finding is in `601c5308`.
+Next is CP-22-GO-SOURCE-SEMANTICS-01: a16-ID source-presence overlay, not full
+semantic/runtime review, with44preserved field anchors and16modern GET routes.
+Preserved-method support, readability, types and authorization remain
+unassessed or unknown. Broader SDK/client parity and the P0 history gap stay open.
 
 Parallel research may proceed while schema approval is pending. Writers must
 have non-overlapping file scopes; an integration owner serializes shared
