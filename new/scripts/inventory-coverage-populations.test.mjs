@@ -4,12 +4,46 @@ import fs from "node:fs/promises";
 import { buildPopulations, generate, identity, reviewUnion } from "./inventory-coverage-populations.mjs";
 import { generate as generateDnsDefaults } from "./review-legacy-dns-defaults.mjs";
 import { generate as generateRecordForms } from "./review-legacy-record-examples.mjs";
+import { generate as generateMembers, memberIdentity, sourcePath as memberSourcePath,
+  sourceSha256 as memberSourceSha256, metadataPath as memberMetadataPath } from "./inventory-structure-members.mjs";
+
+function memberFixture() {
+  const sourceVersion = { value: "2.13.7", status: "verified-banner", evidence: "literal-documentation-banner" };
+  const members = Array.from({ length: 4 }, (_, i) => ({
+    id: memberIdentity("2.13.7", "nested", `nested.member${i}`), version: "2.13.7", structureName: "nested",
+    structuralParentAnchor: "struct-nested", fieldSectionAnchor: `member-${i}`, definitionAnchor: `nested.member${i}`,
+    memberSourceName: `member${i}`, sourceNameOccurrence: 1,
+    sourceQualifiedName: identity("2.13.7", "nested", `member${i}`),
+    sourcePath: memberSourcePath, fileSha256: memberSourceSha256, sourceVersion,
+    definitionSha256: "a".repeat(64),
+    locators: { definitionStartByte: i * 100 + 10, definitionEndByte: i * 100 + 30,
+      definitionStartLine: i * 10 + 2, definitionEndLine: i * 10 + 4,
+      dtStartByte: i * 100 + 15, dtEndByte: i * 100 + 25, dtStartLine: i * 10 + 2, dtEndLine: i * 10 + 3,
+      fieldSectionStartByte: i * 100, fieldSectionEndByte: i * 100 + 40 },
+    gaps: [], correspondence: { api: "unknown", schema: "unknown", live: "unknown", runnable: "not-established" },
+  }));
+  return { version: "2.13.7", completeSourceEnumeration: true,
+    inputs: { source: { sourcePath: memberSourcePath, sha256: memberSourceSha256, byteLength: 1000, sourceVersion },
+      metadata: { sourcePath: memberMetadataPath, sha256: "structures" } },
+    stats: { structures: 1, nestedMemberSections: 4, declaredOccurrenceCount: 4, uniqueSourceMemberCount: 4,
+      uniqueQualifiedNameCount: 4, duplicateSourceNameGroups: 0, sourceNameGapCount: 0 },
+    structures: [{ id: identity("2.13.7", "structure", "nested"), structureName: "nested", structureAnchor: "struct-nested",
+      sourceSectionAnchor: "nested", declaredFieldCount: 4, declaredOccurrenceCount: 4,
+      uniqueSourceMemberCount: 4, uniqueQualifiedNameCount: 4, duplicateSourceNames: [], gaps: [], members }] };
+}
+let realMembers;
+async function readWithMembers(relative) {
+  if (relative === "new/sources/wapi-2.13.7.structure-members.json")
+    return Buffer.from(JSON.stringify(await (realMembers ??= generateMembers())));
+  return fs.readFile(new URL("../../" + relative, import.meta.url));
+}
 
 function fixture() {
   const record = { id: "old-id", sourcePath: "a", fileSha256: "file", bodySha256: "body",
     sourceVersion: { value: null }, sourcePopulation: "markdown", explicitRequestVersions: ["1.0"] };
   return {
-    sources: { examples: { sha256: "index" }, objects: { sha256: "objects" } },
+    sources: { examples: { sha256: "index" }, objects: { sha256: "objects" },
+      structures: { sha256: "structures" }, structureMembers: { sha256: "members" } },
     data: {
       openapi: { info: { version: "2.13.7" }, paths: {
         "/thing": { post: { operationId: "dispatch", "x-wapi-functions": [
@@ -20,7 +54,8 @@ function fixture() {
         "/": { get: {} },
       }, "x-wapi-source": { functionCount: 1, objectCount: 1 } },
       objects: [{ objectName: "thing", canCreate: false }],
-      structures: { total: 1, structures: [{ name: "nested", fieldCount: 4 }] },
+      structures: { total: 1, structures: [{ name: "nested", anchor: "struct-nested", fieldCount: 4 }] },
+      structureMembers: memberFixture(),
       search: { version: "2.13.7", stats: { generatedObjects: 1, eligibleFields: 1, fieldsByGroup: { fields: 1 } },
         source: { generatedObjects: { sha256: "objects" } }, objects: [{ name: "thing", groups: {
         fields: { fields: [{ id: "2.13.7:thing:fields:a", name: "a" }] },
@@ -37,7 +72,7 @@ function fixture() {
     },
   };
 }
-test("deterministic source-scoped contexts, POST functions, missing struct members and unknown eligibility", () => {
+test("deterministic source-scoped contexts, POST functions, enumerated source members and unknown eligibility", () => {
   const { data, sources } = fixture();
   const result = buildPopulations(data, sources);
   assert.deepEqual(result, buildPopulations(data, sources));
@@ -47,7 +82,14 @@ test("deterministic source-scoped contexts, POST functions, missing struct membe
   assert.equal(get("query-dispatched-functions").count, 1);
   assert.equal(get("function-field-entries").records[0].direction, "input");
   assert.equal(get("query-dispatched-functions").records[0].outputSchemaPointer, null);
-  assert.equal(get("structures").records[0].memberIds, null);
+  assert.deepEqual(get("structures").records[0].memberIds, memberFixture().structures[0].members.map(m => m.id));
+  assert.equal(get("structures").records[0].membersEnumerated, true);
+  assert.equal(get("structures").records[0].methodCapabilities, null);
+  assert.equal(get("structures").exactMemberPopulation, 4);
+  assert.equal(get("structure-member-entries").count, 4);
+  assert.equal(get("structure-member-entries").eligibleForValidationLevels.sourceAccounting.count, 4);
+  assert.equal(get("structure-member-entries").eligibleForValidationLevels.runnable, null);
+  assert.equal(get("structure-member-entries").apiSchemaCorrespondence, "unknown");
   assert.equal(get("documented-object-field-entries").parseGapCount, 1);
   for (const p of result.populations) assert.equal(p.eligibleForValidationLevels.liveWrite, null);
   assert.equal(get("historical-schema-summary").count, null);
@@ -172,7 +214,7 @@ test("real four-ledger integration retains all 96 modern reviews and the exact 1
   const result = await generate(relative => relative === "new/sources/legacy-dns-default-review.json"
     ? Buffer.from(JSON.stringify(defaults))
     : relative === "new/sources/legacy-record-example-review.json" ? Buffer.from(JSON.stringify({ stats: { selected: 0 }, records: [] }))
-      : fs.readFile(new URL("../../" + relative, import.meta.url)));
+      : readWithMembers(relative));
   const pop = result.populations.find(p => p.dimension === "documentation-examples");
   const c = pop.sourceReviewCounts;
   assert.equal(c.ea, 7);
@@ -191,7 +233,7 @@ test("real four-ledger integration retains all 96 modern reviews and the exact 1
 test("real five-ledger integration retains 7/7/96/22 plus ten record forms and exact 142 union", async () => {
   const recordForms = await generateRecordForms();
   const result = await generate(relative => relative === "new/sources/legacy-record-example-review.json"
-    ? Buffer.from(JSON.stringify(recordForms)) : fs.readFile(new URL("../../" + relative, import.meta.url)));
+    ? Buffer.from(JSON.stringify(recordForms)) : readWithMembers(relative));
   const pop = result.populations.find(p => p.dimension === "documentation-examples");
   const c = pop.sourceReviewCounts;
   for (const [name, count] of Object.entries({ ea: 7, historical: 7, modern: 96, gridDnsDefaults: 22, recordForms: 10 }))
@@ -283,4 +325,71 @@ test("missing declared member lists remain unknown and review union is scoped", 
   assert.deepEqual(examples.sourceReviewCounts.unionByPopulation, { markdown: 1 });
   assert.deepEqual(examples.sourceReviewCounts.notInListedReviewsByPopulation, {});
   assert.equal(examples.globallyUnreviewedCount, null);
+});
+test("structure-member required source/hash/version/parent/member/count/unknown-stage bindings fail closed", () => {
+  for (const mutate of [
+    f => { delete f.data.structureMembers; },
+    f => { delete f.sources.structureMembers; },
+    f => { delete f.sources.structures; },
+    f => { f.data.structureMembers.completeSourceEnumeration = false; },
+    f => { f.data.structureMembers.version = "2.14"; },
+    f => { f.data.structureMembers.inputs.source.sha256 = "f".repeat(64); },
+    f => { f.data.structureMembers.inputs.source.sourceVersion.value = "2.14"; },
+    f => { f.data.structureMembers.inputs.metadata.sha256 = "drift"; },
+    f => { f.data.structureMembers.structures[0].structureAnchor = "wrong"; },
+    f => { f.data.structureMembers.structures[0].structureName = "wrong"; },
+    f => { f.data.structureMembers.structures[0].members.pop(); },
+    f => { f.data.structureMembers.structures[0].members[1] = f.data.structureMembers.structures[0].members[0]; },
+    f => { f.data.structureMembers.structures[0].members[0].definitionSha256 = "wrong"; },
+    f => { f.data.structureMembers.structures[0].members[0].locators.dtStartByte = -1; },
+    f => { f.data.structureMembers.structures[0].members[0].correspondence.schema = "verified"; },
+    f => { f.data.structureMembers.stats.uniqueQualifiedNameCount = 3; },
+    f => { f.data.structureMembers.stats.declaredOccurrenceCount = 3; },
+  ]) {
+    const f = fixture(); mutate(f);
+    assert.throws(() => buildPopulations(f.data, f.sources));
+  }
+});
+test("source-name gaps and repeated names retain member identities without affecting other populations or runtime eligibility", () => {
+  const { data, sources } = fixture();
+  const before = buildPopulations(data, sources);
+  const s = data.structureMembers.structures[0], m = s.members[0];
+  m.memberSourceName = null; m.sourceQualifiedName = null; m.sourceNameOccurrence = null;
+  m.gaps = ["ambiguous-or-missing-authored-descname"];
+  s.uniqueQualifiedNameCount = 3; s.gaps = [{ memberId: m.id, kind: m.gaps[0] }];
+  data.structureMembers.stats.uniqueQualifiedNameCount = 3;
+  data.structureMembers.stats.sourceNameGapCount = 1;
+  const after = buildPopulations(data, sources);
+  for (const p of before.populations.filter(p => p.dimension !== "structure-member-entries"))
+    assert.deepEqual(after.populations.find(a => a.dimension === p.dimension), p);
+  const pop = after.populations.find(p => p.dimension === "structure-member-entries");
+  assert.equal(pop.count, 4);
+  assert.equal(pop.uniqueQualifiedNameCount, 3);
+  assert.equal(pop.sourceNameGapCount, 1);
+  assert.equal(pop.eligibleForValidationLevels.mock, null);
+  assert.equal(pop.eligibleForValidationLevels.liveRead, null);
+  assert.equal(pop.eligibleForValidationLevels.runnable, null);
+});
+test("real structure bridge enumerates 254 stable structure IDs and 1649 members without changing other source populations", async () => {
+  const result = await generate(readWithMembers);
+  const existing = JSON.parse(await fs.readFile(new URL("../sources/wapi-coverage-populations.json", import.meta.url)));
+  const structures = result.populations.find(p => p.dimension === "structures");
+  const members = result.populations.find(p => p.dimension === "structure-member-entries");
+  const oldStructures = existing.populations.find(p => p.dimension === "structures");
+  assert.equal(structures.count, 254);
+  assert.equal(structures.declaredFieldCount, 1649);
+  assert.equal(structures.exactMemberPopulation, 1649);
+  assert.deepEqual(structures.records.map(r => r.id), oldStructures.records.map(r => r.id));
+  assert.equal(structures.records.flatMap(r => r.memberIds).length, 1649);
+  assert.ok(structures.records.every(r => r.membersEnumerated && r.methodCapabilities === null));
+  assert.equal(members.count, 1649);
+  assert.equal(new Set(members.records.map(r => r.id)).size, 1649);
+  assert.equal(members.eligibleForValidationLevels.sourceAccounting.count, 1649);
+  for (const key of ["runnable", "mock", "liveRead", "liveWrite", "operational"])
+    assert.equal(members.eligibleForValidationLevels[key], null);
+  assert.ok(members.records.every(r => r.correspondence.api === "unknown" && r.correspondence.schema === "unknown"));
+  for (const p of existing.populations.filter(p => !["structures", "structure-member-entries"].includes(p.dimension)))
+    assert.deepEqual(result.populations.find(a => a.dimension === p.dimension), p);
+  assert.equal(result.populations.find(p => p.dimension === "documentation-examples").sourceReviewCounts.hasAnySourceReview, 142);
+  assert.equal(result.populations.find(p => p.dimension === "documented-object-field-entries").count, 5879);
 });

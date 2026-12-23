@@ -42,9 +42,9 @@ is in [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
 ## Current dashboard
 
 The older checkpoint metrics below retain their original scope. The latest
-saved full suite is Pass48: 1,460 passed, three skipped, zero failed, before
-a semantics-neutral metadata-key quotation fix. Final focused192-case
-revalidation/full validation/sealed check passed; full suite was not rerun.
+saved full suite is Pass49: 1,469 passed, three skipped, zero failed.
+After a host/plugin interruption, remaining checks passed with verified
+unchanged inputs; the successful suite was not rerun.
 Pass46's earlier partial crash-test failure and narrow fixture repair
 remain recorded under CP-22-MODERN-GO-SYNTAX-01.
 The earlier Pass40 failed post-suite metadata check and reviewed refresh are recorded
@@ -139,7 +139,8 @@ Checkpoint-specific details inherit the controls and completion procedure below.
 | CP-22-MODERN-READ-SYNTAX-01 | Parse selected modern read tabs without execution | P1 | Committed | `605a520c`;64parser-accepted/32GoRust deferred, suite1,439 passed/3skipped, validate/sealed check passed; completeness/mock/runnable unestablished | M |
 | CP-22-MODERN-GO-SYNTAX-01 | Add Go parser outcomes for deferred read tabs | P1 | Committed | `c7f9a3c5`; initial failure retained, fixture15tests passed; fresh suite1,448passed/3skipped, validate/sealed check passed; joined80/16, production store unchanged | M |
 | CP-28-SHELL-READ-CONTRACT-01 | Bind32shell source-construction contracts | P1 | Committed | `29621407`;32contracts/16source-equivalent pairs, suite1,453passed/3skipped, validate/sealed check passed; no CLI/wire/mock execution claim | M |
-| CP-28-SHELL-CLI-MOCK-01 | Exercise32pinned shell forms with a synthetic CLI shim | P1 | Validated |192fixture cases, suite1,460passed/3skipped before neutral key quotation; final focused/192cases/validate/sealed passed, no suite rerun. Scanner unchanged; old failure retained | M |
+| CP-28-SHELL-CLI-MOCK-01 | Exercise32pinned shell forms with a synthetic CLI shim | P1 | Committed | `7f1f2618`;192fixture cases, suite1,460passed/3skipped before neutral key quotation; final focused/validate/sealed passed, no suite rerun; old failure retained | M |
+| CP-03-STRUCT-MEMBERS-01 | Inventory exact preserved-source structure members | P0 | Validated | `7f1f2618` baseline;254parents/1,649source members; suite1,469passed/3skipped, continuation validation/sealed proofs passed without test rerun; OpenAPI/runtime unknown | M |
 | CP-07 | Validate missing representative CRUD | P1 | In progress | Owned A/AAAA/CNAME/MX/TXT and closed CAA/SRV cases verified; other fields/values/families, service behavior and six-language write parity open | L |
 | CP-08 | Apply approved two-selector corrections | P0 | Committed | Exact approval received; commit identified by CP-08 in Git history | M |
 | CP-09 | Review operational semantics by family | P1 | Ready | Matching-version sources; bounded object/field inventory | C |
@@ -3390,6 +3391,61 @@ The 6,151 preview entries and 26 operational targets are not the active
   `git log -1 --format='%h %s' --grep='verify bounded networkview string-array reads'`.
 
 ## Safety and completion controls
+
+### CP-03-STRUCT-MEMBERS-01 — Exact structure-member population (Pass49)
+
+- Starting commit `7f1f2618`. Return to the master roadmap'sP0source
+  population gap: current structure metadata supplies counts but no member
+  identities. Read-only source reconciliation found254structures and1,649
+  anchored definitions with matching per-structure counts and no duplicate
+  definition IDs or empty structures.
+- Preserved source:
+  `current/10.113.21.71/wapidoc/additional/structs.html`,
+  SHA-256 `e782c87f5043159c5c9f118a3c599c24d94258af936859d9a887642537f5d04d`,
+  1,645,585bytes; literal source banner2.13.7. This is not OpenAPI or live
+  API member correspondence.
+- Add a source-bound member inventory and separate population dimension;
+  preserve existing254structure IDs. Retain exact member anchors/names/
+  occurrences and source locators; reconcile every structure's declared
+  count. Nested references must not be flattened into parent members.
+- Structured section/definition parsing and fixtures must reject missing/
+  duplicate IDs, malformed nesting, version/hash/metadata/count drift.
+  Unique source-anchor and qualified-name counts remain separate where needed.
+  Runtime, API/schema correspondence and validation eligibility stay unknown.
+- One lane owns inventory/test/artifact plus population join/test/artifact;
+  parent owns docs/package/provenance and final verification. No edits to
+  preserved source, generated content/data/OpenAPI or source generator.
+  Implementation and all19focused inventory/population tests passed; both
+  artifact generation/check pairs passed. Actual source population:
+  254parents/1,649anchored members/1,649unique qualified authored names;
+  zero duplicate DT IDs, duplicate-name groups or null names.
+- Retain1,023DT-prefix spelling observations across162structures, all kind
+  `DT-prefix-differs-from-structure-name` (for example colon-bearing parent
+  name versus dot-bearing DT namespace). Structural containment identifies
+  each source parent; these are not missing members or proven source defects.
+  No normalization/API mapping is inferred.
+- Parent inspected full scanner/inventory logic, tests, aggregate joins,
+  generated stats and gap accounting. Other populations, fields5,879 and
+  example union142 remain unchanged. Integrated validation passed.
+- The specialist was interrupted after both artifact checkers and the full
+  suite completed with exit0. Parent inspected the saved commands and
+  reporter totals:1,472tests /1,469passed /zero failed /three skipped.
+  Saved attempt:
+  `new/test-results/evidence-inventory/validation/pass49-final-attempt-20261222T215109Z/`.
+- Resume only provenance generation, full validation, the outstanding sealed
+  evidence check and after-proofs in a separate private continuation attempt.
+  Do not duplicate the successful suite or reclassify interruption as a test
+  failure. Source/test changes remain frozen; user master remains untracked.
+- Continuation completed remaining provenance/full validation/sealed-evidence
+  checks with exit0. All six source/test/artifact inputs match captured
+  pre-suite hashes. Reused1,469passes/three skips; no tests or artifact
+  checkers were rerun. The interrupted attempt's15files remain unchanged.
+- All2,019protected tracked paths match `7f1f2618`, including canonical source/
+  metadata/OpenAPI, source generator, old review/parser/mock stages and
+  production code. User master, private active/archives and public evidence
+  remain unchanged. Parent inspected commands, counts, reuse and final proofs.
+  Final evidence directory/files are0700/0600:
+  `new/test-results/evidence-inventory/validation/pass49-resume-attempt-20261223T064258Z/`.
 
 ### CP-28-SHELL-CLI-MOCK-01 — Closed source CLI fixtures (Pass48)
 

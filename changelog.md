@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+### CP-03-STRUCT-MEMBERS-01 — Exact preserved-source member accounting
+
+- Enumerated1,649anchored definitions/qualified authored names across254
+  structures; reconciled each declared count and retained all structure IDs.
+  Added a separate source-accounting member population, not runtime coverage.
+- Recorded1,023DT-prefix spelling differences without guessing colon/dot
+  normalization or API/schema correspondence. No missing member names,
+  duplicate definition IDs or source/schema corrections.
+- Nineteen focused tests and both artifact checkers passed; full suite1,469
+  passed/three skipped/zero failed. After host/plugin interruption, verified
+  unchanged inputs and completed provenance/validate/sealed checks without
+  rerunning the successful suite. Other population counts remain unchanged.
+
 ### CP-28-SHELL-CLI-MOCK-01 — Pinned shell CLI-shim fixtures
 
 - Added source-executed fixtures for32whole-template-allowlisted shell

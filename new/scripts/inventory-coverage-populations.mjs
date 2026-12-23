@@ -3,12 +3,15 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { safeRead } from "./inventory-ea-search-evidence.mjs";
 import { hash } from "./inventory-active-search.mjs";
+import { memberIdentity, sourcePath as structureSourcePath, sourceSha256 as structureSourceSha256,
+  metadataPath as structureMetadataPath } from "./inventory-structure-members.mjs";
 
 export const artifactPath = "new/sources/wapi-coverage-populations.json";
 export const inputs = {
   openapi: "new/src/openapi.json",
   objects: "new/src/data/objects.json",
   structures: "new/src/data/structures.json",
+  structureMembers: "new/sources/wapi-2.13.7.structure-members.json",
   search: "new/sources/wapi-2.13.7.search-inventory.json",
   examples: "new/sources/documentation-example-inventory.json",
   ea: "new/sources/legacy-ea-example-review.json",
@@ -79,8 +82,88 @@ export function reviewUnion(examples, ea, historical, modern, gridDnsDefaults, r
       allFive: [...a].filter(id => b.has(id) && c.has(id) && d.has(id) && e.has(id)).length },
     union: new Set([...a, ...b, ...c, ...d, ...e]) };
 }
+export function validateStructureMembers(inventory, metadata, metadataHash, version) {
+  if (!inventory || inventory.version !== version || inventory.completeSourceEnumeration !== true ||
+      inventory.inputs?.source?.sourcePath !== structureSourcePath ||
+      inventory.inputs.source.sha256 !== structureSourceSha256 ||
+      JSON.stringify(inventory.inputs.source.sourceVersion) !== JSON.stringify({
+        value: version, status: "verified-banner", evidence: "literal-documentation-banner" }) ||
+      inventory.inputs?.metadata?.sourcePath !== structureMetadataPath ||
+      !metadataHash || inventory.inputs.metadata.sha256 !== metadataHash ||
+      !Array.isArray(inventory.structures))
+    throw new Error("Structure-member source/version/metadata hash binding missing or drift");
+  countMatches(inventory.structures.length, metadata.total, "enumerated structures");
+  if (new Set(metadata.structures.map(s => s.name)).size !== metadata.total ||
+      new Set(metadata.structures.map(s => s.anchor)).size !== metadata.total)
+    throw new Error("Duplicate declared structure names/anchors");
+  const byName = new Map(inventory.structures.map(s => [s.structureName, s]));
+  if (byName.size !== metadata.total) throw new Error("Duplicate structure-member parent identities");
+  const members = [], ids = new Set(), anchors = new Set();
+  let uniqueNames = 0, gapCount = 0, duplicateGroups = 0;
+  for (const declared of metadata.structures) {
+    const s = byName.get(declared.name);
+    if (!s || s.id !== identity(version, "structure", declared.name) || s.structureAnchor !== declared.anchor ||
+        !s.sourceSectionAnchor || !Array.isArray(s.members) || s.members.length === 0)
+      throw new Error("Structure-member parent name/anchor set drift");
+    countMatches(s.members.length, declared.fieldCount, "per-structure source members");
+    countMatches(s.members.length, s.declaredFieldCount, "member declared field count");
+    countMatches(s.members.length, s.declaredOccurrenceCount, "member occurrences");
+    countMatches(s.members.length, s.uniqueSourceMemberCount, "unique anchored source members");
+    const names = new Map();
+    for (const m of s.members) {
+      const l = m.locators;
+      if (!m.definitionAnchor || m.id !== memberIdentity(version, declared.name, m.definitionAnchor) ||
+          ids.has(m.id) || anchors.has(m.definitionAnchor) || m.version !== version || m.structureName !== declared.name ||
+          m.structuralParentAnchor !== declared.anchor || !m.fieldSectionAnchor ||
+          m.sourcePath !== structureSourcePath || m.fileSha256 !== structureSourceSha256 ||
+          JSON.stringify(m.sourceVersion) !== JSON.stringify(inventory.inputs.source.sourceVersion) ||
+          !/^[a-f0-9]{64}$/.test(m.definitionSha256 ?? "") ||
+          !l || Object.values(l).some(n => !Number.isInteger(n) || n < 0) ||
+          !(l.fieldSectionStartByte <= l.definitionStartByte && l.definitionStartByte <= l.dtStartByte &&
+            l.dtStartByte < l.dtEndByte && l.dtEndByte <= l.definitionEndByte &&
+            l.definitionEndByte <= l.fieldSectionEndByte && l.fieldSectionEndByte <= inventory.inputs.source.byteLength &&
+            l.definitionStartLine > 0 && l.definitionStartLine <= l.dtStartLine &&
+            l.dtStartLine <= l.dtEndLine && l.dtEndLine <= l.definitionEndLine) ||
+          !Array.isArray(m.gaps) ||
+          JSON.stringify(m.correspondence) !== JSON.stringify({ api: "unknown", schema: "unknown", live: "unknown", runnable: "not-established" }))
+        throw new Error("Structure-member identity/source/locator/unknown-stage drift");
+      ids.add(m.id); anchors.add(m.definitionAnchor);
+      if (m.memberSourceName !== null) {
+        if (typeof m.memberSourceName !== "string" || !m.memberSourceName ||
+            m.sourceQualifiedName !== identity(version, declared.name, m.memberSourceName))
+          throw new Error("Source-qualified member name drift");
+        if (!names.has(m.memberSourceName)) names.set(m.memberSourceName, []);
+        names.get(m.memberSourceName).push(m.id);
+        if (m.sourceNameOccurrence !== names.get(m.memberSourceName).length) throw new Error("Source name occurrence drift");
+      } else if (m.sourceQualifiedName !== null || m.sourceNameOccurrence !== null)
+        throw new Error("Unknown source name was promoted");
+      const expectedGaps = [];
+      if (m.memberSourceName === null) expectedGaps.push("ambiguous-or-missing-authored-descname");
+      if (!m.definitionAnchor.startsWith(declared.name + ".")) expectedGaps.push("DT-prefix-differs-from-structure-name");
+      else if (m.memberSourceName && m.definitionAnchor.slice(declared.name.length + 1) !== m.memberSourceName)
+        expectedGaps.push("authored-descname-differs-from-DT-suffix");
+      if (JSON.stringify(m.gaps) !== JSON.stringify(expectedGaps)) throw new Error("Source member label/anchor gap drift");
+      members.push(m);
+    }
+    const duplicates = [...names].filter(([, entries]) => entries.length > 1)
+      .map(([name, memberIds]) => ({ name, declaredOccurrenceCount: memberIds.length, memberIds }));
+    const gaps = s.members.flatMap(m => m.gaps.map(kind => ({ memberId: m.id, kind })));
+    if (JSON.stringify(duplicates) !== JSON.stringify(s.duplicateSourceNames) || JSON.stringify(gaps) !== JSON.stringify(s.gaps))
+      throw new Error("Structure-member duplicate/gap accounting drift");
+    countMatches(names.size, s.uniqueQualifiedNameCount, "unique source-qualified member names");
+    uniqueNames += names.size; gapCount += gaps.length; duplicateGroups += duplicates.length;
+  }
+  countMatches(inventory.structures.length, inventory.stats?.structures, "member inventory structures");
+  countMatches(members.length, inventory.stats?.nestedMemberSections, "nested member sections");
+  countMatches(members.length, inventory.stats?.declaredOccurrenceCount, "total member occurrences");
+  countMatches(ids.size, inventory.stats?.uniqueSourceMemberCount, "total source member identities");
+  countMatches(uniqueNames, inventory.stats?.uniqueQualifiedNameCount, "total source-qualified names");
+  countMatches(gapCount, inventory.stats?.sourceNameGapCount, "source-name gaps");
+  countMatches(duplicateGroups, inventory.stats?.duplicateSourceNameGroups, "duplicate source-name groups");
+  return { byName, members, uniqueNames, gapCount, duplicateGroups };
+}
 export function buildPopulations(data, sources) {
-  const { openapi: api, objects, structures, search, examples, ea, historical, modern, gridDnsDefaults, recordForms, preview, historicalSchema } = data;
+  const { openapi: api, objects, structures, structureMembers, search, examples, ea, historical, modern, gridDnsDefaults, recordForms, preview, historicalSchema } = data;
   const version = api.info.version;
   if (version !== "2.13.7" || search.version !== version || preview.version !== "2.14" ||
       historicalSchema.scope.liveWapiVersion !== "2.14")
@@ -96,6 +179,8 @@ export function buildPopulations(data, sources) {
   countMatches(structures.structures.length, structures.total, "structures");
   for (const s of structures.structures)
     if (!Number.isInteger(s.fieldCount) || s.fieldCount < 0) throw new Error("Invalid structure fieldCount");
+  if (!sources.structureMembers?.sha256) throw new Error("Missing structure-member inventory input hash");
+  const enumerated = validateStructureMembers(structureMembers, structures, sources.structures?.sha256, version);
   countMatches(examples.records.length, examples.stats?.extractedBlocks, "example blocks");
   const exampleGroups = examples.records.reduce((counts, r) => {
     counts[r.sourcePopulation] = (counts[r.sourcePopulation] ?? 0) + 1; return counts;
@@ -136,11 +221,19 @@ export function buildPopulations(data, sources) {
   }));
   populations.push(population(version, "structures", structures.structures.map(s => ({
     id: identity(version, "structure", s.name), name: s.name, declaredFieldCount: s.fieldCount,
-    memberIds: null, membersEnumerated: false, reason: "Metadata has aggregate counts, not exact member lists",
+    memberIds: enumerated.byName.get(s.name).members.map(m => m.id), membersEnumerated: true,
+    reason: "Exact anchored source definitions only; API/schema correspondence remains unknown",
     methodCapabilities: null,
   })), { declaredTotal: structures.total,
     declaredFieldCount: structures.structures.reduce((n, s) => n + s.fieldCount, 0),
-    exactMemberPopulation: null }));
+    exactMemberPopulation: enumerated.members.length, sourceAccountingOnly: true }));
+  populations.push(population(version, "structure-member-entries", enumerated.members.map(m => ({ ...m })), {
+    declaredOccurrenceCount: enumerated.members.length, uniqueSourceMemberCount: enumerated.members.length,
+    uniqueQualifiedNameCount: enumerated.uniqueNames, duplicateSourceNameGroups: enumerated.duplicateGroups,
+    sourceNameGapCount: enumerated.gapCount, completeSourceEnumeration: true, sourceAccountingOnly: true,
+    source: structureMembers.inputs.source, metadataBinding: structureMembers.inputs.metadata,
+    apiSchemaCorrespondence: "unknown", nestedReferencesFlattened: false,
+  }));
   const operations = [], functions = [], functionFields = [], supported = [], duplicateOccurrences = [];
   let declaredFunctionFieldOccurrences = 0;
   const missingMemberLists = [];
@@ -272,7 +365,7 @@ export function buildPopulations(data, sources) {
     blockedRootNames: null, blockedNamesReason: "Tracked matrix establishes count only, not exact names",
     selectedCaseIds: historicalSchema.scope.caseIds, selectedCasesAreCompletePopulation: false,
   }));
-  return { formatVersion: 1, checkpoint: "Pass44-CP-22-LEGACY-RECORD-FORMS-01", sources, populations,
+  return { formatVersion: 1, checkpoint: "Pass49-CP-03-STRUCT-MEMBERS-01", sources, populations,
     limitations: ["Source accounting only; no global coverage percentage or runtime denominator.",
       "Active, preview and historical schema populations are distinct; blocked items are not validated.",
       "No private inputs, live requests, credentials, or example bodies are consumed."] };

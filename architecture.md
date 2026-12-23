@@ -118,6 +118,19 @@ function dispatch and function-field occurrences are counted independently.
 Repeated declared function members are reported as occurrence gaps with a
 separate unique-member count, not repaired in the active schema.
 
+The source-only structure-member inventory extends that bridge without
+changing generated structure metadata or active schemas. A bounded structural
+HTML scanner balances sections, definition lists, headings and spans; it
+binds each anchored member to its containing structure, byte/line positions
+and definition hash. Structure IDs remain unchanged; member IDs retain
+version, parent name and exact definition anchor.
+Declared occurrences, unique anchored identities and unique qualified
+authored names remain separate counts. DT-prefix spelling differences are
+retained as explicit mapping observations, not silently normalized into API
+names or treated as missing definitions. Nested structure links/`usedBy`
+relationships are not flattened into members. OpenAPI/schema correspondence
+and mock/live/runnable eligibility remain unestablished.
+
 `LIVE_LAB_EVIDENCE_INVENTORY.json` summarizes a sealed metadata-only inventory.
 Its detailed manifest stays under the existing ignored local evidence root with
 restricted permissions. Build caches and generated clients are included as file

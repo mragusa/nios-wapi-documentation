@@ -21,8 +21,9 @@ in its declared source scope. Runnable, mock, authorized/executable live-read,
 live-write and operational denominators remain unknown where no complete
 case/fixture/safety review exists. Do not add path/method entries to per-object
 supported contexts, or treat generated POST/function dispatch as CRUD permission.
-Structure metadata supplies declared field totals but not an exact member list;
-that missing population is explicit rather than invented.
+Structure metadata alone supplies declared totals, not member lists. The
+additive inventory below enumerates exact preserved-source definitions;
+OpenAPI/API correspondence and runtime eligibility remain separate unknowns.
 
 Example reviews are joined by stable ID and stage. The EA-form ledger selects
 seven legacy records; the historical-version context ledger selects six other
@@ -75,13 +76,57 @@ signaling or `ESRCH`, not independently observed reaping of all descendants.
 The source-review union and earlier stage snapshots remain unchanged.
 
 The bridge reconciles 282 active objects, 5,879 group-qualified fields,
-254 structures with 1,649 declared but not enumerated members, 283 paths /
+254 structures with 1,649 separately source-enumerated members, 283 paths /
 462 method entries, 1,097 supported-object method contexts, and 183 functions
 across 54 objects. The function catalogs declare 581 field occurrences /
 580 unique qualified members; one repeated `user_name` declaration in
 `fileop.creategcpuser` is retained as a source gap, not repaired.
 Preview manifest scope remains 19 categories / 278 expected objects.
 These counts must not be summed into one API or validation denominator.
+
+### Exact structure-member accounting checkpoint
+
+Read-only reconciliation of the preserved2.13.7
+`current/10.113.21.71/wapidoc/additional/structs.html` found254top-level
+structure sections,1,649member-definition blocks and1,649anchored definition
+IDs. Their structure-anchor set and every per-structure count match the
+generated metadata; no duplicate definition IDs or empty structures were
+observed. This measures preserved-source definitions, not OpenAPI properties.
+
+CP-03-STRUCT-MEMBERS-01 adds
+`new/sources/wapi-2.13.7.structure-members.json` and the separate
+`structure-member-entries` population. Structured parsing and focused checks
+reconciled all254parents/1,649anchored definitions/1,649unique qualified authored
+names, with zero duplicate DT IDs, duplicate-name groups or missing names.
+All254existing structure IDs remain stable and reference their exact members.
+Integrated validation passed; OpenAPI/API member correspondence remains unknown.
+
+The machine-readable `sourceNameGapCount` retains1,023DT-prefix spelling
+differences across162structures, all kind
+`DT-prefix-differs-from-structure-name`. For example, authored structure
+`admingroup:adminsetcommands` contains definition
+`admingroup.adminsetcommands.disable_all`. Structural containment establishes
+the source parent; no colon/dot normalization or API mapping is guessed.
+These are not1,023missing members or established documentation defects.
+All member names remain present. OpenAPI/API/schema/runtime correspondence
+is unknown, and no schema or preserved-source edits were made.
+
+Nineteen focused inventory/population tests and both artifact generation/
+check pairs passed. Focused evidence:
+`new/test-results/evidence-inventory/validation/pass49-focused-attempt-20261222T213616Z/`.
+
+The full suite completed before a host/plugin interruption:1,469passed,
+three skipped, zero failed. Both artifact checkers passed. The continuation
+verified all six checkpoint inputs against their captured pre-test hashes,
+then completed provenance, full validation, sealed-evidence and integrity
+checks without rerunning tests. All2,019protected paths matched baseline
+`7f1f2618`; source, metadata, OpenAPI, old stages and private evidence remained
+unchanged. Interruption was not a test failure.
+
+Suite evidence:
+`new/test-results/evidence-inventory/validation/pass49-final-attempt-20261222T215109Z/`.
+Remaining checks and reuse proofs:
+`new/test-results/evidence-inventory/validation/pass49-resume-attempt-20261223T064258Z/`.
 
 Focused population tests passed 7/7; real generation/check passed.
 The reconciled full suite reported 1,412 passes / three skips / zero failures,

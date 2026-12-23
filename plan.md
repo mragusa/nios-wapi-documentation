@@ -108,6 +108,14 @@ unsupported languages remain unknown. Mock eligibility, request parity and
 runtime remain separate stages. Do not execute extracted programs or SDK
 imports, fetch dependencies, or expand live scope to obtain syntax results.
 
+The bounded source/parser/static-contract/CLI-shim checkpoints now provide
+separate evidence rather than a blanket runnability claim. Next prioritize
+CP-03-STRUCT-MEMBERS-01: derive exact preserved2.13.7member identities for
+254structures, reconcile all1,649declared definitions, and extend the existing
+population bridge. Keep source/member accounting separate from unverified
+OpenAPI correspondence and runtime eligibility; do not modify active schemas
+or the preserved source to force matching counts.
+
 Parallel research may proceed while schema approval is pending. Writers must
 have non-overlapping file scopes; an integration owner serializes shared
 generator, status-document and `new/dist/` changes. Do not run overlapping
